@@ -1,4 +1,4 @@
-import { initializeApp, getApps, getApp } from 'firebase/app';
+import { initializeApp, getApps, getApp, type FirebaseApp } from 'firebase/app';
 import {
   initializeFirestore,
   getFirestore,
@@ -27,13 +27,14 @@ import {
 } from 'firebase/firestore';
 import { 
   getAuth, 
+  type Auth,
   GoogleAuthProvider, 
-  signInWithPopup, 
-  signInWithRedirect,
-  getRedirectResult,
-  signOut, 
-  onAuthStateChanged,
-  signInWithCustomToken,
+  signInWithPopup as firebaseSignInWithPopup, 
+  signInWithRedirect as firebaseSignInWithRedirect,
+  getRedirectResult as firebaseGetRedirectResult,
+  signOut as firebaseSignOut, 
+  onAuthStateChanged as firebaseOnAuthStateChanged,
+  signInWithCustomToken as firebaseSignInWithCustomToken,
   User 
 } from 'firebase/auth';
 
@@ -47,34 +48,86 @@ const firebaseConfig = {
   measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID,
 };
 
-if (!firebaseConfig.apiKey || !firebaseConfig.projectId) {
-  throw new Error(
-    'Missing Firebase config. Set NEXT_PUBLIC_FIREBASE_* env vars in .env (see .env.example / README).'
-  );
+const MISSING_FIREBASE_CONFIG_MESSAGE =
+  'Missing Firebase config. Set NEXT_PUBLIC_FIREBASE_* env vars in .env or Vercel Project Settings.';
+
+export const isFirebaseConfigured = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
+
+// Initialize Firebase only when public env vars are present so Next.js static prerendering
+// (`next build`) never crashes on pages when build-time env vars have not been configured yet.
+let app: FirebaseApp;
+let db: Firestore;
+let auth: Auth;
+let googleProvider: GoogleAuthProvider;
+
+if (isFirebaseConfigured) {
+  app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+  // ignoreUndefinedProperties: order/cash-drawer/loyalty writes across this app build their payload
+  // with optional fields like `payments: overrides?.payments` — plain JS `undefined` when that
+  // override wasn't passed. The Firestore SDK rejects ANY undefined field value outright by
+  // default ("Unsupported field value: undefined"), which used to fail silently behind a
+  // console.warn and now correctly throws and blocks the save — so this must actually be handled,
+  // not just logged. This tells the SDK to drop undefined fields instead of rejecting the write,
+  // which is what every one of those call sites already assumed was happening.
+  // initializeFirestore throws if this module re-runs against an app that already has a Firestore
+  // instance (Next.js Fast Refresh) — falling back to getFirestore(app) picks up that same instance.
+  try {
+    db = initializeFirestore(app, { ignoreUndefinedProperties: true });
+  } catch {
+    db = getFirestore(app);
+  }
+  auth = getAuth(app);
+  googleProvider = new GoogleAuthProvider();
+  googleProvider.setCustomParameters({
+    prompt: 'select_account'
+  });
+} else {
+  if (typeof window !== 'undefined') {
+    console.error(MISSING_FIREBASE_CONFIG_MESSAGE);
+  }
+  app = undefined as unknown as FirebaseApp;
+  db = undefined as unknown as Firestore;
+  auth = undefined as unknown as Auth;
+  googleProvider = undefined as unknown as GoogleAuthProvider;
 }
 
-// Initialize Firebase safely
-const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
-// ignoreUndefinedProperties: order/cash-drawer/loyalty writes across this app build their payload
-// with optional fields like `payments: overrides?.payments` — plain JS `undefined` when that
-// override wasn't passed. The Firestore SDK rejects ANY undefined field value outright by
-// default ("Unsupported field value: undefined"), which used to fail silently behind a
-// console.warn and now correctly throws and blocks the save — so this must actually be handled,
-// not just logged. This tells the SDK to drop undefined fields instead of rejecting the write,
-// which is what every one of those call sites already assumed was happening.
-// initializeFirestore throws if this module re-runs against an app that already has a Firestore
-// instance (Next.js Fast Refresh) — falling back to getFirestore(app) picks up that same instance.
-let db: Firestore;
-try {
-  db = initializeFirestore(app, { ignoreUndefinedProperties: true });
-} catch {
-  db = getFirestore(app);
+function requireAuth(authInstance: Auth | undefined): Auth {
+  if (!authInstance) throw new Error(MISSING_FIREBASE_CONFIG_MESSAGE);
+  return authInstance;
 }
-const auth = getAuth(app);
-const googleProvider = new GoogleAuthProvider();
-googleProvider.setCustomParameters({
-  prompt: 'select_account'
-});
+
+const signInWithPopup: typeof firebaseSignInWithPopup = (authInstance, provider, resolver) =>
+  firebaseSignInWithPopup(requireAuth(authInstance), provider, resolver);
+
+const signInWithRedirect: typeof firebaseSignInWithRedirect = (authInstance, provider, resolver) =>
+  firebaseSignInWithRedirect(requireAuth(authInstance), provider, resolver);
+
+const signInWithCustomToken: typeof firebaseSignInWithCustomToken = (authInstance, customToken) =>
+  firebaseSignInWithCustomToken(requireAuth(authInstance), customToken);
+
+const getRedirectResult: typeof firebaseGetRedirectResult = (authInstance, resolver) => {
+  if (!authInstance) return Promise.resolve(null);
+  return firebaseGetRedirectResult(authInstance, resolver);
+};
+
+const signOut: typeof firebaseSignOut = (authInstance) => {
+  if (!authInstance) return Promise.resolve();
+  return firebaseSignOut(authInstance);
+};
+
+const onAuthStateChanged: typeof firebaseOnAuthStateChanged = ((
+  authInstance: Auth,
+  nextOrObserver: Parameters<typeof firebaseOnAuthStateChanged>[1],
+  error?: Parameters<typeof firebaseOnAuthStateChanged>[2],
+  completed?: Parameters<typeof firebaseOnAuthStateChanged>[3],
+) => {
+  if (!authInstance) {
+    if (typeof nextOrObserver === 'function') nextOrObserver(null);
+    else nextOrObserver?.next?.(null);
+    return () => {};
+  }
+  return firebaseOnAuthStateChanged(authInstance, nextOrObserver, error, completed);
+}) as typeof firebaseOnAuthStateChanged;
 
 export { 
   app, 
