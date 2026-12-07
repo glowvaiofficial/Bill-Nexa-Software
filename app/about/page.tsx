@@ -3,8 +3,8 @@ import { SiteHeader, SiteFooter, Eyebrow, BrandMark, FloatingWhatsApp } from '@/
 import { SITE, siteStyles } from '@/components/site/siteConfig';
 
 export const metadata = {
-  title: 'About — Vyapar Deepam',
-  description: 'Vyapar Deepam Consultancy Services builds practical software for food businesses.',
+  title: 'About — Bill Nexa',
+  description: 'Glowvai builds practical software for food businesses with Bill Nexa.',
 };
 
 const VALUES = [

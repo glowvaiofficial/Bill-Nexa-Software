@@ -24,7 +24,7 @@ const order = {
   status: 'completed',
 } as unknown as Order;
 
-const details = { name: 'Vyapar Deepam Cafe', address: 'Palasa', phone: '9441782469' };
+const details = { name: 'Bill Nexa Cafe', address: 'Palasa', phone: '9441782469' };
 
 describe('text size controls how many characters fit on a line', () => {
   it('large fits fewest characters, so each one is biggest; compact fits the most', () => {
@@ -93,7 +93,7 @@ describe('direct ESC/POS printing honours the font and size settings', () => {
   });
 
   it('KOT honours the font setting as well', () => {
-    const compact = bytesOf(generateKOTESCPOS(order, '80mm', 'Vyapar Deepam Cafe', { font: 'compact-sans', size: 'large' }));
+    const compact = bytesOf(generateKOTESCPOS(order, '80mm', 'Bill Nexa Cafe', { font: 'compact-sans', size: 'large' }));
     expect(hasSeq(compact, [0x1b, 0x4d, 0x01])).toBe(true);
   });
 });

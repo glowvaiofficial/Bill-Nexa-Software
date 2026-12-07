@@ -23,7 +23,7 @@ export function DemoForm({ businesses, interests, whatsappNumber }: { businesses
     if (!/^[6-9]\d{9}$/.test(digits)) return setError('Please enter a 10-digit mobile number.');
     setError('');
     const lines = [
-      'Hi Vyapar Deepam, I would like a demo.',
+      'Hi Bill Nexa, I would like a demo.',
       `Name: ${name.trim()}`,
       `Mobile: ${digits}`,
       outlet.trim() && `Outlet: ${outlet.trim()}`,

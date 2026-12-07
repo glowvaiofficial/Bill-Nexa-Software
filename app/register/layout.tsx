@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Create Account — Vyapar Deepam',
-  description: 'Create your free Vyapar Deepam restaurant POS account with Google.',
+  title: 'Create Account — Bill Nexa',
+  description: 'Create your free Bill Nexa restaurant POS account with Google.',
 };
 
 export default function RegisterLayout({ children }: { children: React.ReactNode }) {

@@ -7,7 +7,7 @@ import { SITE } from '@/components/site/siteConfig';
 import { GUIDES, GUIDE_CATEGORIES } from '@/lib/marketing/guides';
 
 export const metadata: Metadata = {
-  title: 'Help centre | Vyapar Deepam',
+  title: 'Help centre | Bill Nexa',
   description: 'Step-by-step guides for setting up your outlet, loading your menu, printing, billing, tables, the kitchen display, cash, khata, staff and Theft Control.',
   alternates: { canonical: '/help' },
 };

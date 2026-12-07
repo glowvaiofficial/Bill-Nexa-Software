@@ -23,7 +23,7 @@ export const GUIDES: Guide[] = [
     minutes: 5,
     intro: 'Create your outlet and fill in the details that print on every bill.',
     steps: [
-      { title: 'Sign in with Google', text: 'Open vyaparadeepam.in and choose Start free. Sign in with the Google account you want to own the outlet. Your seven free days start now.' },
+      { title: 'Sign in with Google', text: 'Open Bill Nexa and choose Start free. Sign in with the Google account you want to own the outlet. Your seven free days start now.' },
       { title: 'Fill in outlet setup', text: 'Enter your name, mobile number, outlet name, type of business, address, state, 14-digit FSSAI number, the order types you take, the number of tables, your UPI ID and your printer’s paper width. Each field is checked as you type.' },
       { title: 'Add optional details', text: 'In Settings, add your GSTIN and GST rate, an invoice prefix, a message for the foot of the bill, and your loyalty and service-charge settings.' },
       { title: 'Open the dashboard', text: 'The dashboard shows today’s sales, orders, kitchen orders, cash and expenses. A sample menu is ready so you can try a bill straight away.' },

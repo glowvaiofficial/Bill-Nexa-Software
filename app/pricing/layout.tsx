@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Pricing — Vyapar Deepam',
+  title: 'Pricing — Bill Nexa',
   description: 'Start free. Paid plans for growing food outlets. See what each plan includes.',
 };
 

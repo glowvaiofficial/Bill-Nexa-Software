@@ -12,10 +12,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const i = INDUSTRY_BY_SLUG[slug];
   if (!i) return {};
   return {
-    title: `${i.name} billing software and POS | Vyapar Deepam`,
+    title: `${i.name} billing software and POS | Bill Nexa`,
     description: i.intro,
     alternates: { canonical: `/industries/${i.slug}` },
-    openGraph: { title: `${i.name} billing and POS | Vyapar Deepam`, description: i.short, ...(i.shot ? { images: [`/site/shots/${i.shot}.webp`] } : {}) },
+    openGraph: { title: `${i.name} billing and POS | Bill Nexa`, description: i.short, ...(i.shot ? { images: [`/site/shots/${i.shot}.webp`] } : {}) },
   };
 }
 

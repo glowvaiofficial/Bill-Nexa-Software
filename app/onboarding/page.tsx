@@ -177,7 +177,7 @@ export default function OnboardingPage() {
       <div className="w-full max-w-2xl space-y-3 text-center">
         <div className="inline-flex items-center space-x-2">
           <BrandMark size={44} />
-          <span className="font-black text-xl text-[#111827]">Vyapar Deepam</span>
+          <span className="font-black text-xl text-[#111827]">Bill Nexa</span>
         </div>
         <h1 className="text-2xl font-black text-[#111827]">{editing ? 'Edit your outlet details' : 'Set up your outlet'}</h1>
         <p className="mx-auto max-w-xl text-sm font-semibold text-gray-700">

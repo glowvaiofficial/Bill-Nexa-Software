@@ -3,6 +3,7 @@ import { Playfair_Display, Plus_Jakarta_Sans, JetBrains_Mono, Bebas_Neue } from 
 import "./globals.css";
 import { AppStateProvider } from "@/lib/store";
 import { AppShell } from "@/components/layout/AppShell";
+import { SITE_URL } from "@/lib/constants";
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
@@ -30,11 +31,8 @@ const bebas = Bebas_Neue({
 });
 
 export const metadata: Metadata = {
-  // The actual Vercel hosting URL/domain is left as-is — renaming the brand name doesn't rename
-  // where the app is actually deployed, and pointing this at a URL that doesn't exist would break
-  // Open Graph link previews.
-  metadataBase: new URL('https://vyaparadeepam.in'),
-  title: "Vyapar Deepam — Restaurant POS for food outlets",
+  metadataBase: new URL(SITE_URL),
+  title: "Bill Nexa — Restaurant POS for food outlets",
   description: "Counter billing, kitchen tickets, table QR ordering, stock and money tracking for restaurants, cafés and food outlets in India. Call +91 99127 99855",
   keywords: "restaurant billing software india, POS system restaurant, cafe billing app, thermal printer billing, restaurant management app",
   // The favicon/OG image still points at the old logo file (hfc_red_logo.png) — it has "HFC"
@@ -45,10 +43,10 @@ export const metadata: Metadata = {
     apple: "/hfc_red_logo.png",
   },
   openGraph: {
-    title: "Vyapar Deepam — Restaurant POS Software India",
+    title: "Bill Nexa — Restaurant POS Software India",
     description: "Billing, kitchen tickets, table and online ordering, stock, cash, khata and staff control for food outlets. 7 days free.",
-    url: "https://vyaparadeepam.in",
-    siteName: "Vyapar Deepam",
+    url: SITE_URL,
+    siteName: "Bill Nexa",
     locale: "en_IN",
     type: "website",
   },

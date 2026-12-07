@@ -13,7 +13,7 @@ export default function ContactPage() {
   // No server stores enquiries yet, so the form opens WhatsApp with the details filled in.
   const handleSend = (e: React.FormEvent) => {
     e.preventDefault();
-    const text = `Hi Vyapar Deepam, I am ${name || '-'} from ${outlet || '-'} (${phone || '-'}).\n\n${message || ''}`;
+    const text = `Hi Bill Nexa, I am ${name || '-'} from ${outlet || '-'} (${phone || '-'}).\n\n${message || ''}`;
     window.open(`https://wa.me/919912799855?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };
 

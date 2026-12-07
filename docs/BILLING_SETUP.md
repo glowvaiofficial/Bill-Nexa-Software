@@ -48,7 +48,7 @@ Set in `.env` for local work and in Vercel (Production) for the live site. Value
 
 **Razorpay Dashboard → Settings → Webhooks → Add New Webhook**
 
-- **URL:** `https://vyaparadeepam.in/api/billing/razorpay-webhook`
+- **URL:** `https://<your-vercel-domain>/api/billing/razorpay-webhook`
 - **Secret:** the value of `RAZORPAY_WEBHOOK_SECRET` (copy it exactly)
 - **Events:** `payment_link.paid`, `payment_link.partially_paid`, `payment_link.expired`, `payment_link.cancelled`, `payment.failed`, `invoice.paid`, and the `subscription.*` events if legacy subscriptions are still in use.
 

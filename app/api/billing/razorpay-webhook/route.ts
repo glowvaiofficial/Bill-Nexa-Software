@@ -7,7 +7,7 @@ import { syncPaymentLink } from '@/lib/billingPrepaid';
 export const runtime = 'nodejs';
 
 // Razorpay posts every subscription change here. Configure this URL in the Razorpay dashboard:
-//   Settings → Webhooks → Add New Webhook → https://vyaparadeepam.in/api/billing/razorpay-webhook
+//   Settings → Webhooks → Add New Webhook → https://<your-vercel-domain>/api/billing/razorpay-webhook
 // with the secret stored in RAZORPAY_WEBHOOK_SECRET and the events listed in docs/BILLING_SETUP.md.
 //
 // Each call is checked against the signature over the raw body, and each event id is recorded so a

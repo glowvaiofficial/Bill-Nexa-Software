@@ -1,4 +1,6 @@
-# Vyapar Deepam Billing Software
+# Bill Nexa Billing Software
+
+Built by **Glowvai** ([glowvaiofficial/Bill-Nexa-Software](https://github.com/glowvaiofficial/Bill-Nexa-Software)).
 
 A multi-tenant billing and operations platform for restaurants, cafes, kitchens and retail counters. Each outlet signs in with Google; its staff sign in with a personal link and PIN. It covers counter billing with GST, table QR and online ordering, a kitchen screen, cash drawer and shifts, stock and expiry, returns, loyalty, reports, thermal printing from the browser, and subscription billing.
 
@@ -39,6 +41,7 @@ Set these in `.env` locally and in the Vercel project settings for production. `
 | `RAZORPAY_WEBHOOK_SECRET` | Verifying Razorpay webhooks |
 | `CRON_SECRET` | The scheduled payment sync (`/api/billing/cron-sync`) |
 | `GEMINI_API_KEY`, `GEMINI_API_KEY_1` to `_5` | Menu photo import |
+| `NEXT_PUBLIC_SITE_URL` | Optional public base URL when a custom domain is connected (defaults to Vercel deployment URL) |
 
 ## Commands
 

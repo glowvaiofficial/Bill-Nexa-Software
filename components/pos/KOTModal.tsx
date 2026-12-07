@@ -186,7 +186,7 @@ export const KOTModal: React.FC<KOTModalProps> = ({ order, items, isOpen, onClos
           {/* Powered by HFC Subtle Watermark Footer */}
           <div className="text-center pt-1.5 border-t border-dotted border-gray-400 font-sans">
             <p className="text-[9px] font-bold text-gray-700 uppercase tracking-widest">
-                      — POWERED BY VYAPAR DEEPAM —
+                      — POWERED BY BILL NEXA —
             </p>
           </div>
         </div>

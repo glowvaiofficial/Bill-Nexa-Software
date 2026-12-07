@@ -145,7 +145,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, setMobileOpen }) =
 
   const bottomNavItems: NavItem[] = [
     { name: 'Notifications', path: '/notifications', icon: Bell, badge: alertCount > 0 ? (alertCount > 99 ? '99+' : String(alertCount)) : undefined },
-    { name: 'Contact Vyapar Deepam', path: '/contact', icon: Phone },
+    { name: 'Contact Bill Nexa', path: '/contact', icon: Phone },
     { name: 'Settings', path: '/settings', icon: Settings },
   ];
 

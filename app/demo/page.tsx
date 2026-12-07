@@ -8,8 +8,8 @@ import { SITE } from '@/components/site/siteConfig';
 import { INDUSTRIES, FEATURE_GROUPS } from '@/lib/marketing/catalog';
 
 export const metadata: Metadata = {
-  title: 'Book a free demo | Vyapar Deepam',
-  description: 'See Vyapar Deepam running for your outlet. Tell us what you sell and we will show you the parts that matter to you.',
+  title: 'Book a free demo | Bill Nexa',
+  description: 'See Bill Nexa running for your outlet. Tell us what you sell and we will show you the parts that matter to you.',
   alternates: { canonical: '/demo' },
 };
 

@@ -214,7 +214,7 @@ export const FEATURES: Feature[] = [
       { title: 'Reports', text: 'Platform sales are part of your daily figures.' },
     ],
     faqs: [
-      { q: 'Do Zomato and Swiggy orders come in automatically?', a: 'No. Vyapar Deepam is not connected to Zomato or Swiggy. Someone at the counter enters each order from the platform’s app. It takes a few taps, and the duplicate check stops the same order going in twice.' },
+      { q: 'Do Zomato and Swiggy orders come in automatically?', a: 'No. Bill Nexa is not connected to Zomato or Swiggy. Someone at the counter enters each order from the platform’s app. It takes a few taps, and the duplicate check stops the same order going in twice.' },
       { q: 'Why enter them at all?', a: 'So your kitchen works from one screen, your sales and stock include platform orders, and you can see how much commission you paid today.' },
       { q: 'Can I change the commission?', a: 'Yes. It is entered with each order, so different rates are recorded correctly.' },
     ],
@@ -283,7 +283,7 @@ export const FEATURES: Feature[] = [
       { title: 'GSTR-1 style JSON', text: 'B2C sales in the GSTR-1 format, for your accountant to check.' },
     ],
     faqs: [
-      { q: 'Does Vyapar Deepam file my GST return?', a: 'No. It gives you the figures and the export files. Filing stays with you or your accountant, who should check them before filing.' },
+      { q: 'Does Bill Nexa file my GST return?', a: 'No. It gives you the figures and the export files. Filing stays with you or your accountant, who should check them before filing.' },
       { q: 'Can I bill without GST?', a: 'Yes. Set the rate to 0 and leave the GSTIN off the bill.' },
       { q: 'Does it support IGST?', a: 'Bills are made for sales within your state, with CGST and SGST. Inter-state IGST invoices are not supported.' },
     ],
@@ -1215,10 +1215,10 @@ export const MEGA_MENU = {
   ],
 };
 
-// What Vyapar Deepam connects to. Each one is something the product really uses today.
+// What Bill Nexa connects to. Each one is something the product really uses today.
 export const INTEGRATIONS: { slug: string; name: string; what: string; detail: string }[] = [
   { slug: 'google-sign-in', name: 'Google sign-in', what: 'No password to keep', detail: 'Owners sign in with their Google account. There is no password for us to store and none for you to forget.' },
-  { slug: 'razorpay', name: 'Razorpay', what: 'Plan payments', detail: 'Plans are paid through Razorpay’s payment page. Vyapar Deepam never sees or stores card or UPI details.' },
+  { slug: 'razorpay', name: 'Razorpay', what: 'Plan payments', detail: 'Plans are paid through Razorpay’s payment page. Bill Nexa never sees or stores card or UPI details.' },
   { slug: 'upi-qr', name: 'UPI QR on bills', what: 'Customers scan and pay', detail: 'Your UPI ID prints on the bill as a QR code, so customers can pay straight from their phone.' },
   { slug: 'whatsapp-bills', name: 'WhatsApp', what: 'Bills, offers and support', detail: 'Send bills, campaign messages and the day’s summary from your own WhatsApp, and reach our team there.' },
   { slug: 'printing', name: 'Thermal printers', what: 'USB and Bluetooth, 58 to 80 mm', detail: 'ESC/POS printers print directly from Chrome or Edge, and any printer works through the browser’s print window.' },

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { PageShell, PageHero, Band, ClosingCTA, JsonLd } from '@/components/site/PageShell';
 
 export const metadata: Metadata = {
-  title: 'FAQ | Vyapar Deepam',
+  title: 'FAQ | Bill Nexa',
   description: 'Answers about setup, pricing, internet, printers, devices, menus, orders, staff, payments and your data.',
   alternates: { canonical: '/faq' },
 };
@@ -11,7 +11,7 @@ const GROUPS: { title: string; items: { q: string; a: string }[] }[] = [
   {
     title: 'Getting started',
     items: [
-      { q: 'Do I need to install anything?', a: 'No. Vyapar Deepam runs in the browser. Sign in with Google on a computer, tablet or phone. Guests scanning a table code need nothing at all.' },
+      { q: 'Do I need to install anything?', a: 'No. Bill Nexa runs in the browser. Sign in with Google on a computer, tablet or phone. Guests scanning a table code need nothing at all.' },
       { q: 'How long does setup take?', a: 'Most outlets are billing the same day: sign in, load the menu, pair the printer, and start. The setup form asks for the details that print on every bill, such as address, FSSAI number and UPI ID.' },
       { q: 'What does it cost?', a: 'The first 7 days are free, with no card needed. After that it is ₹499 for a month or ₹4,999 for twelve months, paid in advance. Every feature is included, and nothing renews by itself.' },
       { q: 'Does it work without internet?', a: 'No. Bills are saved to the cloud as they are made, so the counter needs an internet connection. A phone hotspot is enough.' },

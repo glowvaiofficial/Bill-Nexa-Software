@@ -152,7 +152,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
         <div className="max-w-md w-full bg-white rounded-3xl border border-black/10 p-8 text-center space-y-5">
           <div className="mx-auto w-14 h-14 rounded-full bg-red-50 text-[#DC2626] flex items-center justify-center"><Lock className="w-6 h-6" /></div>
           <h1 className="font-display text-3xl">Account on hold</h1>
-          <p className="text-sm text-gray-600 leading-relaxed">This outlet&rsquo;s access is paused. Call Vyapar Deepam on <a href="tel:+919912799855" className="font-bold text-[#DC2626]">+91 99127 99855</a> to restore it.</p>
+          <p className="text-sm text-gray-600 leading-relaxed">This outlet&rsquo;s access is paused. Call Bill Nexa on <a href="tel:+919912799855" className="font-bold text-[#DC2626]">+91 99127 99855</a> to restore it.</p>
         </div>
       </div>
     );
@@ -167,7 +167,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
           <div className="mx-auto w-14 h-14 rounded-full bg-red-50 text-[#DC2626] flex items-center justify-center"><Lock className="w-6 h-6" /></div>
           <h1 className="font-display text-3xl">Account {status}</h1>
           <p className="text-sm text-gray-600 leading-relaxed">{STATUS_MESSAGE[status]}</p>
-          <p className="text-sm text-gray-600">Call Vyapar Deepam on <a href="tel:+919912799855" className="font-bold text-[#DC2626]">+91 99127 99855</a>.</p>
+          <p className="text-sm text-gray-600">Call Bill Nexa on <a href="tel:+919912799855" className="font-bold text-[#DC2626]">+91 99127 99855</a>.</p>
         </div>
       </div>
     );

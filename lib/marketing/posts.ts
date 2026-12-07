@@ -35,7 +35,7 @@ export const POSTS: Post[] = [
       '## 5. Meals and favours',
       'Staff meals and free food for friends are not theft when they are agreed, but unrecorded they make your stock and food cost impossible to read. Log staff meals like any other item, so the evening stock count matches the sales.',
       '## Make the record the habit',
-      'None of this needs suspicion of your team. It needs a record that everyone knows exists. In Vyapar Deepam, voids, larger discounts and cash out can require a manager’s PIN, every sensitive action goes into an audit log that cannot be edited, and Theft Control flags unusual patterns, such as a high void rate or a falling cash share, once there is enough data to be fair.',
+      'None of this needs suspicion of your team. It needs a record that everyone knows exists. In Bill Nexa, voids, larger discounts and cash out can require a manager’s PIN, every sensitive action goes into an audit log that cannot be edited, and Theft Control flags unusual patterns, such as a high void rate or a falling cash share, once there is enough data to be fair.',
     ],
   },
   {
@@ -48,7 +48,7 @@ export const POSTS: Post[] = [
     body: [
       'A second printer for the kitchen is a luxury for many outlets. With one printer, the bill and the kitchen order ticket (KOT) come out of the same slot, one after the other, and the cashier tears them apart. Done badly, the two run into each other and the kitchen gets half a bill.',
       '## Cut between them, and pause',
-      'The simplest fix is a cut after the bill and a short pause before the ticket. In Vyapar Deepam, direct printing ends the bill with a cut, waits four seconds so the bill can be torn off, and then prints the kitchen ticket. The cashier hands the bill to the customer and the ticket to the kitchen.',
+      'The simplest fix is a cut after the bill and a short pause before the ticket. In Bill Nexa, direct printing ends the bill with a cut, waits four seconds so the bill can be torn off, and then prints the kitchen ticket. The cashier hands the bill to the customer and the ticket to the kitchen.',
       '## Make the ticket readable from a distance',
       'A kitchen ticket is read by someone holding a ladle. Use large text, put the table number at the top, and print special requests such as “less spicy” where they cannot be missed.',
       '## Choose the right paper width',
@@ -69,7 +69,7 @@ export const POSTS: Post[] = [
       '## Paper width',
       '80 mm rolls give a clearer bill with longer item names on one line, and they suit a restaurant counter. 58 mm printers are smaller and often run on a battery, which suits a stall, a food truck or a second counter. 72 mm sits between them.',
       '## Connection',
-      'A USB printer is the most dependable choice for a fixed counter with a computer. A Bluetooth printer pairs with a phone or tablet and needs no cable. In Vyapar Deepam, both connect directly from Chrome or Edge; on iPhone and iPad, the browser does not allow this, so plan on an Android device or a computer if you want direct printing.',
+      'A USB printer is the most dependable choice for a fixed counter with a computer. A Bluetooth printer pairs with a phone or tablet and needs no cable. In Bill Nexa, both connect directly from Chrome or Edge; on iPhone and iPad, the browser does not allow this, so plan on an Android device or a computer if you want direct printing.',
       '## An auto-cutter',
       'A cutter saves the tearing and lets the bill and kitchen ticket come out cleanly one after the other. For a restaurant using one printer for both, it is worth paying for.',
       '## ESC/POS support',
@@ -107,7 +107,7 @@ export const POSTS: Post[] = [
     body: [
       'Credit for regular customers is part of how business works in India: the office that settles at month end, the hostel that orders every day, the family that has eaten with you for years. The problem is rarely the customer. It is the notebook.',
       '## Write it once, at the counter',
-      'When the credit is recorded at the moment of billing, there is nothing to copy later. In Vyapar Deepam, choosing khata at checkout adds the bill to that customer’s due.',
+      'When the credit is recorded at the moment of billing, there is nothing to copy later. In Bill Nexa, choosing khata at checkout adds the bill to that customer’s due.',
       '## Set a limit for each customer',
       'A credit limit protects you from a due that grows quietly. Agree it with the customer when you open their account.',
       '## Record part payments',
@@ -132,7 +132,7 @@ export const POSTS: Post[] = [
       '## Compare with your own channel',
       'Your own online ordering page, shared with regulars on WhatsApp and Instagram, carries no commission. Knowing what the platforms cost each day tells you how much it is worth moving your regulars to it.',
       '## A note on how this works',
-      'Vyapar Deepam does not receive orders from Zomato or Swiggy automatically. The order is entered once at the counter, and the same platform order ID cannot be entered twice.',
+      'Bill Nexa does not receive orders from Zomato or Swiggy automatically. The order is entered once at the counter, and the same platform order ID cannot be entered twice.',
     ],
   },
 ];

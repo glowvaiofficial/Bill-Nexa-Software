@@ -127,7 +127,7 @@ export default function TableQRManagementPage() {
                 />
               </div>
 
-              <p className="text-[11px] text-[#9CA3AF] font-medium">Scan to open Vyapar Deepam Digital Menu & Order</p>
+              <p className="text-[11px] text-[#9CA3AF] font-medium">Scan to open Bill Nexa Digital Menu & Order</p>
 
               {/* Actions */}
               <div className="w-full pt-2 border-t border-[#E5E7EB] grid grid-cols-2 gap-2">

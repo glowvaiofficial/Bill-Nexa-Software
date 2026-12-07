@@ -10,14 +10,14 @@ import { INDUSTRIES, FEATURES } from '@/lib/marketing/catalog';
 
 // Text wordmark badge, used everywhere the old hfc_red_logo.png image was — that image had "HFC"
 // baked into the picture itself, not editable text, so it couldn't be renamed. This renders the
-// same circular badge treatment with "VD" in the site's own display face instead of an image file.
+// same circular badge treatment with "BN" in the site's own display face instead of an image file.
 export function BrandMark({ size = 40 }: { size?: number }) {
   return (
     <span
       className="relative flex shrink-0 items-center justify-center rounded-full bg-[#C8102E] text-white ring-1 ring-black/5"
       style={{ width: size, height: size }}
     >
-      <span className="font-display tracking-tight" style={{ fontSize: size * 0.42 }}>VD</span>
+      <span className="font-display tracking-tight" style={{ fontSize: size * 0.42 }}>BN</span>
     </span>
   );
 }

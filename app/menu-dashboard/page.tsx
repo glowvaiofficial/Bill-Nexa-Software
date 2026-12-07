@@ -484,7 +484,7 @@ export default function MenuDashboardPage() {
 
             <div className="space-y-2 pt-1">
               <a
-                href="https://wa.me/919666777465?text=Hi%2C%20I%20want%20to%20upgrade%20my%20Vyapar%20Deepam%20Software%20Subscription%20Plan!"
+                href="https://wa.me/919666777465?text=Hi%2C%20I%20want%20to%20upgrade%20my%20Bill%20Nexa%20Software%20Subscription%20Plan!"
                 target="_blank"
                 rel="noreferrer"
                 className="w-full py-3 bg-[#2563EB] hover:bg-blue-700 text-white font-extrabold text-xs rounded-xl transition-colors flex items-center justify-center space-x-2 shadow-xs block"

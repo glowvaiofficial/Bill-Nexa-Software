@@ -1,6 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { shot, type ShotName } from '@/lib/marketing/shots';
+import { SITE_URL } from '@/lib/constants';
 
 // A real screenshot of the app, framed as a browser window (desktop screens) or a phone (guest and phone screens).
 export function Shot({
@@ -45,7 +46,7 @@ export function Shot({
         <span className="h-2.5 w-2.5 rounded-full bg-[#E8B23F]/70" />
         <span className="h-2.5 w-2.5 rounded-full bg-[#5FAE6B]/70" />
         <span className="ml-3 hidden min-w-0 flex-1 truncate rounded-full bg-white px-3 py-1 font-mono text-[11px] text-[#17130F]/50 sm:block">
-          vyaparadeepam.in{s.path}
+          {new URL(SITE_URL).host}{s.path}
         </span>
       </div>
       <Image

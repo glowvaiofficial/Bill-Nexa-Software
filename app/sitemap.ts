@@ -2,8 +2,9 @@ import type { MetadataRoute } from 'next';
 import { INDUSTRIES, FEATURES } from '@/lib/marketing/catalog';
 import { POSTS } from '@/lib/marketing/posts';
 import { GUIDES } from '@/lib/marketing/guides';
+import { SITE_URL } from '@/lib/constants';
 
-const BASE = 'https://vyaparadeepam.in';
+const BASE = SITE_URL;
 
 // The public pages. The app itself (dashboard, POS, admin) is not listed.
 export default function sitemap(): MetadataRoute.Sitemap {

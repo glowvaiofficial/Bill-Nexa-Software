@@ -3,7 +3,7 @@ import { INDUSTRIES, INDUSTRY_GROUPS } from '@/lib/marketing/catalog';
 import { PageShell, PageHero, Band, SectionTitle, TopicCard, ClosingCTA } from '@/components/site/PageShell';
 
 export const metadata: Metadata = {
-  title: 'Industries | Vyapar Deepam',
+  title: 'Industries | Bill Nexa',
   description: 'Billing and POS for restaurants, fine dining, QSR, cafés, bars, cloud kitchens, tiffin centres, caterers, bakeries, sweet shops, ice cream parlours, juice bars, food trucks and kirana stores.',
   alternates: { canonical: '/industries' },
 };
@@ -14,7 +14,7 @@ export default function IndustriesPage() {
       <PageHero
         eyebrow={`Industries · ${INDUSTRIES.length} kinds of outlet`}
         title={<>One system, <em className="text-[#C8102E]">every</em> kind of food outlet.</>}
-        intro="From a table-service restaurant to a tiffin counter, a sweet shop or a kirana store. Pick your business and see how Vyapar Deepam fits it."
+        intro="From a table-service restaurant to a tiffin counter, a sweet shop or a kirana store. Pick your business and see how Bill Nexa fits it."
         artSlug="restaurant"
         artLabel="Restaurant billing"
         shot="floor"

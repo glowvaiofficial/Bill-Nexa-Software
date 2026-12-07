@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const g = GUIDE_BY_SLUG[slug];
   if (!g) return {};
-  return { title: `${g.title} | Help | Vyapar Deepam`, description: g.intro, alternates: { canonical: `/help/${g.slug}` } };
+  return { title: `${g.title} | Help | Bill Nexa`, description: g.intro, alternates: { canonical: `/help/${g.slug}` } };
 }
 
 export default async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {

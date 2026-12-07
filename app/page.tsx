@@ -8,6 +8,7 @@ import { Shot } from '@/components/site/Shot';
 import { INDUSTRIES, INDUSTRY_GROUPS, FEATURES, FEATURE_GROUPS, SETUP_STEPS, PLAN } from '@/lib/marketing/catalog';
 import type { ShotName } from '@/lib/marketing/shots';
 import { TESTIMONIALS } from '@/lib/marketing/posts';
+import { SITE_URL } from '@/lib/constants';
 
 const FACTS = [
   { value: String(FEATURES.length), label: 'features, all in one plan' },
@@ -70,7 +71,7 @@ const WHY = [
 ];
 
 const FAQS = [
-  { q: 'Do I need to install anything?', a: 'No. Vyapar Deepam runs in the browser. Sign in with Google on a computer, tablet or phone. Guests scanning a table code need nothing at all.' },
+  { q: 'Do I need to install anything?', a: 'No. Bill Nexa runs in the browser. Sign in with Google on a computer, tablet or phone. Guests scanning a table code need nothing at all.' },
   { q: 'Does it work without internet?', a: 'No. Bills are saved to the cloud as they are made, so the counter needs an internet connection. A phone hotspot is enough.' },
   { q: 'What does it cost?', a: `The first ${PLAN.trialDays} days are free, with no card needed. After that it is ₹${PLAN.monthly} for a month or ₹${PLAN.yearly.toLocaleString('en-IN')} for twelve months, paid in advance. Every feature is included, and nothing renews by itself.` },
   { q: 'Which printers work?', a: 'Thermal printers that use the standard ESC/POS commands, on 58, 72 or 80 mm paper, over USB or Bluetooth from Chrome or Edge. Any printer works through the browser’s print window.' },
@@ -84,7 +85,7 @@ export default function HomePage() {
     <main className="min-h-screen overflow-x-clip bg-[#F3EEE4] text-[#17130F] font-sans antialiased selection:bg-[#C8102E] selection:text-white">
       <style dangerouslySetInnerHTML={{ __html: siteStyles }} />
       <JsonLd data={[
-        { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.company, brand: SITE.name, url: 'https://vyaparadeepam.in', logo: 'https://vyaparadeepam.in/hfc_red_logo.png', telephone: '+91-99127-99855', areaServed: 'IN' },
+        { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.company, brand: SITE.name, url: SITE_URL, logo: `${SITE_URL}/hfc_red_logo.png`, telephone: '+91-99127-99855', areaServed: 'IN' },
         {
           '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: SITE.name, applicationCategory: 'BusinessApplication', operatingSystem: 'Web browser',
           description: 'Billing, kitchen tickets, table QR ordering, stock, cash, khata, reports and theft control for restaurants and food outlets in India.',
@@ -268,7 +269,7 @@ export default function HomePage() {
 
       {/* WHY */}
       <section className="mx-auto max-w-[1320px] px-6 py-28 lg:px-12">
-        <Eyebrow>Why Vyapar Deepam</Eyebrow>
+        <Eyebrow>Why Bill Nexa</Eyebrow>
         <h2 className="mt-6 max-w-[860px] font-display text-[clamp(40px,5vw,72px)] leading-[0.95] tracking-tight">Built for how a counter <em className="text-[#C8102E]">really</em> runs.</h2>
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {WHY.map((w) => (
@@ -298,7 +299,7 @@ export default function HomePage() {
               </ul>
             </div>
             <div className="rounded-3xl bg-[#C8102E] p-8">
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/70">With Vyapar Deepam</p>
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/70">With Bill Nexa</p>
               <ul className="mt-5 space-y-3 text-[17px] leading-snug text-white">
                 <li>Bills in a few taps, printed and cut, or sent on WhatsApp</li>
                 <li>Kitchen tickets and a kitchen screen the moment an order is placed</li>

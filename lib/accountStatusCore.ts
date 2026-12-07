@@ -9,9 +9,9 @@ export const ACCOUNT_STATUSES = ['active', 'paused', 'banned', 'locked'] as cons
 export type AccountStatus = (typeof ACCOUNT_STATUSES)[number];
 
 export const STATUS_MESSAGE: Record<Exclude<AccountStatus, 'active'>, string> = {
-  paused: 'This outlet account is paused. Contact Vyapar Deepam support to restart it.',
-  banned: 'This outlet account has been suspended. Contact Vyapar Deepam support.',
-  locked: 'This outlet account is locked. Contact Vyapar Deepam support.',
+  paused: 'This outlet account is paused. Contact Bill Nexa support to restart it.',
+  banned: 'This outlet account has been suspended. Contact Bill Nexa support.',
+  locked: 'This outlet account is locked. Contact Bill Nexa support.',
 };
 
 export function accountStatusOf(data: object | null | undefined): AccountStatus {

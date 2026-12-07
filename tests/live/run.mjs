@@ -4,7 +4,7 @@
 // Run:  npm run test:live
 // Needs (environment, or a .env file in the project root):
 //   FIREBASE_SERVICE_ACCOUNT_JSON, NEXT_PUBLIC_FIREBASE_API_KEY
-// Optional: LIVE_BASE_URL (default https://vyaparadeepam.in)
+// Optional: LIVE_BASE_URL (default https://bill-nexa-software.vercel.app)
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { initializeApp, cert } from 'firebase-admin/app';
@@ -25,7 +25,7 @@ if (missing.length) {
   process.exit(2);
 }
 
-const BASE = process.env.LIVE_BASE_URL || 'https://vyaparadeepam.in';
+const BASE = process.env.LIVE_BASE_URL || 'https://bill-nexa-software.vercel.app';
 const PROJECT = 'hfc-billing-software';
 const KEY = process.env.NEXT_PUBLIC_FIREBASE_API_KEY;
 const app = initializeApp({ credential: cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON)) }, 'live-' + Date.now());

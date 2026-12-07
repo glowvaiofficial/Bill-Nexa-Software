@@ -4,7 +4,7 @@ import { FEATURES, FEATURE_GROUPS } from '@/lib/marketing/catalog';
 import { PageShell, PageHero, Band, SectionTitle, TopicCard, ClosingCTA } from '@/components/site/PageShell';
 
 export const metadata: Metadata = {
-  title: 'Features | Vyapar Deepam',
+  title: 'Features | Bill Nexa',
   description: 'Counter billing, GST bills, kitchen tickets and display, table QR and online ordering, Zomato and Swiggy entry, menu from a photo, stock, purchases, cash, khata, reports, loyalty, campaigns and Theft Control.',
   alternates: { canonical: '/features' },
 };

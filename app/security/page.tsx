@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { PageShell, PageHero, Band, SectionTitle, CheckList, ClosingCTA } from '@/components/site/PageShell';
 
 export const metadata: Metadata = {
-  title: 'Security | Vyapar Deepam',
-  description: 'How Vyapar Deepam protects your outlet’s data and money: Google sign-in, separate outlets, staff PINs, approvals and an audit trail.',
+  title: 'Security | Bill Nexa',
+  description: 'How Bill Nexa protects your outlet’s data and money: Google sign-in, separate outlets, staff PINs, approvals and an audit trail.',
 };
 
 const BLOCKS: { kicker: string; title: string; points: string[] }[] = [
@@ -31,7 +31,7 @@ const BLOCKS: { kicker: string; title: string; points: string[] }[] = [
     points: [
       'A manager’s PIN can be required to void a bill, give a large discount, or take cash out',
       'Three wrong PINs lock approvals for five minutes, and the owner is alerted',
-      'Plan payments are handled by Razorpay; Vyapar Deepam never sees or stores card or UPI details',
+      'Plan payments are handled by Razorpay; Bill Nexa never sees or stores card or UPI details',
     ],
   },
   {

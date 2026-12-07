@@ -8,7 +8,7 @@ import { SITE } from '@/components/site/siteConfig';
 import { FEATURES, FEATURE_GROUPS, PLAN } from '@/lib/marketing/catalog';
 
 export const metadata: Metadata = {
-  title: 'Pricing | Vyapar Deepam',
+  title: 'Pricing | Bill Nexa',
   description: `${PLAN.trialDays} days free, then ₹${PLAN.monthly} a month or ₹${PLAN.yearly.toLocaleString('en-IN')} a year. Every feature included, paid in advance, nothing renews by itself.`,
   alternates: { canonical: '/pricing' },
 };

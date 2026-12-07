@@ -82,7 +82,7 @@ export default function RegisterPage() {
           <div className="group-hover:scale-105 transition-transform">
             <BrandMark size={48} />
           </div>
-          <span className="font-black text-2xl text-[#111827]">Vyapar Deepam</span>
+          <span className="font-black text-2xl text-[#111827]">Bill Nexa</span>
         </Link>
         <h2 className="text-2xl font-black text-[#111827]">Register New Restaurant Account</h2>
         <p className="text-xs text-gray-500 font-semibold">

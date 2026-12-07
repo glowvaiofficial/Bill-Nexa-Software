@@ -5,13 +5,14 @@ import { createHmac, timingSafeEqual } from 'crypto';
 import { adminDb } from '@/lib/firebaseAdmin';
 import { razorpay, razorpayKeys } from '@/lib/billing';
 import { refreshPaymentTotals } from '@/lib/billingSync';
+import { SITE_URL } from '@/lib/constants';
 
 export const MONTH_OPTIONS = [1, 3, 6, 12] as const;
 export type MonthOption = (typeof MONTH_OPTIONS)[number];
 
 const MONTHLY_RATE_PAISE = 49900; // ₹499 a month
 const YEARLY_PAISE = 499900; // ₹4,999 for twelve months
-const BASE_URL = 'https://vyaparadeepam.in';
+const BASE_URL = SITE_URL;
 
 // Price for a number of months, in paise. Twelve months is the yearly price.
 export function priceFor(months: number): number {
@@ -62,7 +63,7 @@ export async function createPaymentLink(args: { ownerUid: string; months: number
     amount,
     currency: 'INR',
     accept_partial: false,
-    description: `Vyapar Deepam: ${paidPlanLabel(args.months)}`,
+    description: `Bill Nexa: ${paidPlanLabel(args.months)}`,
     reference_id: ref,
     customer: { name: args.name.slice(0, 80) || 'Outlet owner', ...(/^[6-9]\d{9}$/.test(args.phone) ? { contact: `+91${args.phone}` } : {}), ...(args.email ? { email: args.email } : {}) },
     notify: { sms: false, email: false },

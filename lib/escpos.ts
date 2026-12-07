@@ -266,7 +266,7 @@ export function generateReceiptESCPOS(
   builder.bold(true);
   builder.line(details.footer || `Thank you for visiting ${restaurantName}!`);
   builder.line('Please Visit Us Again!');
-  builder.line('--- POWERED BY VYAPAR DEEPAM ---');
+  builder.line('--- POWERED BY BILL NEXA ---');
 
   // Cut paper
   builder.cut();
@@ -375,7 +375,7 @@ export function generateTestPrintESCPOS(paperWidth: '58mm' | '72mm' | '80mm' | s
   builder.bold(true);
   builder.line('SUCCESS! PRINTER READY FOR LIVE POS');
   builder.bold(false);
-  builder.line('--- POWERED BY VYAPAR DEEPAM ---');
+  builder.line('--- POWERED BY BILL NEXA ---');
   builder.cut();
 
   return builder.getBytes();

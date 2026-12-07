@@ -22,7 +22,7 @@ Never add a secret with the `NEXT_PUBLIC_` prefix: those values are sent to ever
 ```bash
 npx tsc --noEmit && npm test && npx next build   # must pass
 git push origin main                             # GitHub
-vercel --prod --yes                              # production (vyaparadeepam.in)
+vercel --prod --yes                              # production (Vercel deployment)
 firebase deploy --only firestore:rules --project hfc-billing-software   # when rules change
 firebase deploy --only firestore:indexes --project hfc-billing-software # when indexes change
 ```
@@ -40,7 +40,7 @@ Each run records its time, source and result in `system/payments_sweep`, which t
 
 ## 4. Webhooks
 
-Razorpay → Webhooks → `https://vyaparadeepam.in/api/billing/razorpay-webhook`. Events and secret: see BILLING_SETUP.md. A signature mismatch returns 400 and records nothing, so check the delivery log in Razorpay if payments don't appear.
+Razorpay → Webhooks → `https://<your-vercel-domain>/api/billing/razorpay-webhook`. Events and secret: see BILLING_SETUP.md. A signature mismatch returns 400 and records nothing, so check the delivery log in Razorpay if payments don't appear.
 
 ## 5. Rate limits
 

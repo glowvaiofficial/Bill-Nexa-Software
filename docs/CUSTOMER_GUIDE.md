@@ -1,12 +1,12 @@
-# Vyapar Deepam — Customer Guide
+# Bill Nexa — Customer Guide
 
 This guide takes you from your first sign-in to running a full day of billing, kitchen orders, stock and reports. Read the **Getting started** part once. After that, use the section for whatever you need that day.
 
 ---
 
-## 1. What Vyapar Deepam does
+## 1. What Bill Nexa does
 
-Vyapar Deepam is the point-of-sale (POS) system for food outlets: restaurants, cafés, cloud kitchens, bars and bakeries. In one place it covers:
+Bill Nexa is the point-of-sale (POS) system for food outlets: restaurants, cafés, cloud kitchens, bars and bakeries. In one place it covers:
 
 - **Billing** at the counter, with bills and kitchen tickets printed on a thermal printer.
 - **Table orders** from guests who scan a QR code at their table.
@@ -25,7 +25,7 @@ Everything you record is stored against your outlet's account. Nothing is kept o
 
 ### 2.1 Sign in
 
-1. Open **vyaparadeepam.in** and choose **Sign in**.
+1. Open **Bill Nexa** in your browser and choose **Sign in**.
 2. Sign in with the Google account you want to own the outlet account. Use an account you will keep. The owner account is the one that can see every report and change every setting.
 3. Your first sign-in creates the account. You are then taken to setup.
 
@@ -344,7 +344,7 @@ Changes apply everywhere at once. Save after each change.
 
 ---
 
-## 16. How to make the most of Vyapar Deepam
+## 16. How to make the most of Bill Nexa
 
 - **Fill in the optional details.** Your UPI ID and receipt footer make every bill more useful, and they raise your profile percentage.
 - **Print the table QR codes.** Guests can browse and order from their table without waiting to flag someone down.
@@ -358,5 +358,5 @@ Changes apply everywhere at once. Save after each change.
 
 ## 17. Getting help
 
-- Contact Vyapar Deepam Consultancy Services from the contact page on **vyaparadeepam.in**.
+- Contact Glowvai support from the Bill Nexa contact page.
 - Have your outlet name and the bill number ready when you write to us.

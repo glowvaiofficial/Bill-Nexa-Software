@@ -186,7 +186,7 @@ export default function Admin2006Page() {
               uid: user.uid,
               email: user.email,
               owner_name: user.displayName || 'Super Admin',
-              restaurant_name: 'Vyapar Deepam Headquarters',
+              restaurant_name: 'Bill Nexa Headquarters',
               is_super_admin: true,
               role: 'super_admin'
             }, { merge: true });
@@ -883,7 +883,7 @@ export default function Admin2006Page() {
           </div>
 
           <div className="space-y-1">
-            <h1 className="text-2xl font-black text-[#111827]">Vyapar Deepam Super Admin Engine</h1>
+            <h1 className="text-2xl font-black text-[#111827]">Bill Nexa Super Admin Engine</h1>
             <p className="text-xs text-gray-700 font-semibold">
               Restricted to accounts flagged <code>is_super_admin</code> in Firestore.
             </p>
@@ -947,7 +947,7 @@ export default function Admin2006Page() {
           <div className="flex items-center space-x-3 px-2 pt-2">
             <BrandMark size={40} />
             <div>
-              <h2 className="font-black text-base text-[#111827] leading-tight">Vyapar Deepam Admin Engine</h2>
+              <h2 className="font-black text-base text-[#111827] leading-tight">Bill Nexa Admin Engine</h2>
               <span className="text-xs font-extrabold text-red-600 bg-red-50 px-2 py-0.5 rounded-full uppercase border border-red-100">
                 Super Admin
               </span>
@@ -1098,7 +1098,7 @@ export default function Admin2006Page() {
       <div className="lg:hidden bg-white border-b border-gray-200 p-4 flex items-center justify-between">
         <div className="flex items-center space-x-2">
           <BrandMark size={32} />
-          <h1 className="font-black text-base text-[#111827]">Vyapar Deepam Admin Panel</h1>
+          <h1 className="font-black text-base text-[#111827]">Bill Nexa Admin Panel</h1>
         </div>
 
         <button

@@ -8,6 +8,7 @@ import { Shot } from './Shot';
 import type { ShotName } from '@/lib/marketing/shots';
 import type { Fact, QA, Section } from '@/lib/marketing/catalog';
 import { PLAN } from '@/lib/marketing/catalog';
+import { SITE_URL } from '@/lib/constants';
 
 // Shared frame for the public pages: header, footer, WhatsApp button and the site's own styling.
 export function PageShell({ children }: { children: React.ReactNode }) {
@@ -41,7 +42,7 @@ export function Breadcrumbs({ items }: { items: { label: string; href?: string }
       <JsonLd data={{
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
-        itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.label, ...(it.href ? { item: `https://vyaparadeepam.in${it.href}` } : {}) })),
+        itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.label, ...(it.href ? { item: `${SITE_URL}${it.href}` } : {}) })),
       }} />
     </>
   );

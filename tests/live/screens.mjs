@@ -25,7 +25,7 @@ if (missing.length) {
   process.exit(2);
 }
 
-const BASE = process.env.LIVE_BASE_URL || 'https://vyaparadeepam.in';
+const BASE = process.env.LIVE_BASE_URL || 'https://bill-nexa-software.vercel.app';
 const webConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
   authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,

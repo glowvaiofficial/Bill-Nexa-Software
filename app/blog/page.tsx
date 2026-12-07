@@ -6,7 +6,7 @@ import { Art } from '@/components/site/Art';
 import { Shot } from '@/components/site/Shot';
 
 export const metadata: Metadata = {
-  title: 'Blog | Vyapar Deepam',
+  title: 'Blog | Bill Nexa',
   description: 'Practical notes for restaurant and food business owners: billing, kitchens, stock and cash.',
   alternates: { canonical: '/blog' },
 };

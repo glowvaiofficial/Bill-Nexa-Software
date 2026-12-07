@@ -4,8 +4,8 @@ import { Smartphone, Tablet, Laptop, Printer, ScanBarcode, Tv, X, Check } from '
 import { PageShell, PageHero, Band, SectionTitle, FAQList, ClosingCTA } from '@/components/site/PageShell';
 
 export const metadata: Metadata = {
-  title: 'Hardware that works | Vyapar Deepam',
-  description: 'Phones, tablets, computers, thermal printers, barcode scanners and kitchen screens that work with Vyapar Deepam, and what does not.',
+  title: 'Hardware that works | Bill Nexa',
+  description: 'Phones, tablets, computers, thermal printers, barcode scanners and kitchen screens that work with Bill Nexa, and what does not.',
   alternates: { canonical: '/hardware' },
 };
 
@@ -45,7 +45,7 @@ export default function HardwarePage() {
       <PageHero
         eyebrow="Hardware"
         title={<>Use the devices <em className="text-[#C8102E]">you already have</em>.</>}
-        intro="Vyapar Deepam runs in the browser, so there is nothing to install. Here is what works for billing, printing, scanning and the kitchen, and what does not yet."
+        intro="Bill Nexa runs in the browser, so there is nothing to install. Here is what works for billing, printing, scanning and the kitchen, and what does not yet."
         artSlug="printing"
         artLabel="Thermal printer"
         shot="settings"

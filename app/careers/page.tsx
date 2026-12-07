@@ -5,8 +5,8 @@ import { SITE } from '@/components/site/siteConfig';
 import { PageShell, PageHero, Band, SectionTitle } from '@/components/site/PageShell';
 
 export const metadata: Metadata = {
-  title: 'Careers | Vyapar Deepam',
-  description: 'Work with Vyapar Deepam Consultancy Services on practical software for food businesses.',
+  title: 'Careers | Bill Nexa',
+  description: 'Work with Glowvai on Bill Nexa — practical software for food businesses.',
 };
 
 export default function CareersPage() {

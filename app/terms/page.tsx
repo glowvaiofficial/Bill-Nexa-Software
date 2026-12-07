@@ -3,8 +3,8 @@ import { LegalPage, type LegalSection } from '@/components/site/LegalPage';
 import { SITE } from '@/components/site/siteConfig';
 
 export const metadata: Metadata = {
-  title: 'Terms of Service | Vyapar Deepam',
-  description: 'The terms for using Vyapar Deepam: your account, your data, payments, acceptable use and limits.',
+  title: 'Terms of Service | Bill Nexa',
+  description: 'The terms for using Bill Nexa: your account, your data, payments, acceptable use and limits.',
 };
 
 const SECTIONS: LegalSection[] = [
@@ -25,7 +25,7 @@ const SECTIONS: LegalSection[] = [
   {
     heading: 'What the service does',
     paragraphs: [
-      'Vyapar Deepam helps you take orders, print bills and kitchen tickets, track stock, cash and credit, and see reports. It is a tool for your business. You remain responsible for your own tax filings, GST invoices, licences and legal compliance. Reports from the app help you, but are not tax or legal advice.',
+      'Bill Nexa helps you take orders, print bills and kitchen tickets, track stock, cash and credit, and see reports. It is a tool for your business. You remain responsible for your own tax filings, GST invoices, licences and legal compliance. Reports from the app help you, but are not tax or legal advice.',
     ],
   },
   {
@@ -89,7 +89,7 @@ export default function TermsPage() {
   return (
     <LegalPage
       title="Terms of Service"
-      intro="The rules for using Vyapar Deepam, written to be read."
+      intro="The rules for using Bill Nexa, written to be read."
       sections={SECTIONS}
     />
   );

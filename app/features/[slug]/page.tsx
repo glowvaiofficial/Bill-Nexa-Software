@@ -13,10 +13,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const f = FEATURE_BY_SLUG[slug];
   if (!f) return {};
   return {
-    title: `${f.name} for restaurants and shops | Vyapar Deepam`,
+    title: `${f.name} for restaurants and shops | Bill Nexa`,
     description: f.intro,
     alternates: { canonical: `/features/${f.slug}` },
-    openGraph: { title: `${f.name} | Vyapar Deepam`, description: f.short, ...(f.shot ? { images: [`/site/shots/${f.shot}.webp`] } : {}) },
+    openGraph: { title: `${f.name} | Bill Nexa`, description: f.short, ...(f.shot ? { images: [`/site/shots/${f.shot}.webp`] } : {}) },
   };
 }
 

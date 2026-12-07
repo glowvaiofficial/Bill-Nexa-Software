@@ -3,8 +3,8 @@ import { LegalPage, type LegalSection } from '@/components/site/LegalPage';
 import { SITE } from '@/components/site/siteConfig';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | Vyapar Deepam',
-  description: 'What information Vyapar Deepam keeps, why, who can see it, and how to ask for it to be removed.',
+  title: 'Privacy Policy | Bill Nexa',
+  description: 'What information Bill Nexa keeps, why, who can see it, and how to ask for it to be removed.',
 };
 
 const SECTIONS: LegalSection[] = [
@@ -94,7 +94,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      intro="A plain description of what Vyapar Deepam keeps about your outlet, why, and what you can ask us to do."
+      intro="A plain description of what Bill Nexa keeps about your outlet, why, and what you can ask us to do."
       sections={SECTIONS}
     />
   );

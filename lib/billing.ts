@@ -2,7 +2,7 @@ import { createHmac, timingSafeEqual } from 'crypto';
 import { adminAuth, adminDb } from '@/lib/firebaseAdmin';
 import { TRIAL_DAYS } from '@/lib/billingAccess';
 
-// Razorpay subscriptions for the single Vyapar Deepam plan (monthly or yearly). Server only: the
+// Razorpay subscriptions for the single Bill Nexa plan (monthly or yearly). Server only: the
 // key secret and webhook secret never reach the browser.
 
 export type BillingPeriod = 'monthly' | 'yearly';
@@ -53,12 +53,12 @@ export async function planIdFor(period: BillingPeriod): Promise<string> {
     period: plan.period,
     interval: 1,
     item: {
-      name: `Vyapar Deepam ${plan.label}`,
-      description: `Vyapar Deepam restaurant POS, billed ${plan.period}`,
+      name: `Bill Nexa ${plan.label}`,
+      description: `Bill Nexa restaurant POS, billed ${plan.period}`,
       amount: plan.amount,
       currency: 'INR',
     },
-    notes: { product: 'vyapar-glow', period },
+    notes: { product: 'bill-nexa', period },
   });
   await ref.set({ [period]: created.id, updated_at: new Date().toISOString() }, { merge: true });
   return created.id;

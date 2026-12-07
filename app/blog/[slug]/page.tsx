@@ -6,6 +6,7 @@ import { FEATURE_BY_SLUG } from '@/lib/marketing/catalog';
 import { PageShell, Band, ClosingCTA, Breadcrumbs, JsonLd } from '@/components/site/PageShell';
 import { Art } from '@/components/site/Art';
 import { Shot } from '@/components/site/Shot';
+import { SITE_URL } from '@/lib/constants';
 
 export function generateStaticParams() {
   return POSTS.map((p) => ({ slug: p.slug }));
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const post = POSTS.find((p) => p.slug === slug);
   return post
-    ? { title: `${post.title} | Vyapar Deepam`, description: post.summary, alternates: { canonical: `/blog/${post.slug}` }, openGraph: { type: 'article', title: post.title, description: post.summary, ...(post.shot ? { images: [`/site/shots/${post.shot}.webp`] } : {}) } }
+    ? { title: `${post.title} | Bill Nexa`, description: post.summary, alternates: { canonical: `/blog/${post.slug}` }, openGraph: { type: 'article', title: post.title, description: post.summary, ...(post.shot ? { images: [`/site/shots/${post.shot}.webp`] } : {}) } }
     : {};
 }
 
@@ -31,8 +32,8 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     <PageShell>
       <JsonLd data={{
         '@context': 'https://schema.org', '@type': 'Article', headline: post.title, description: post.summary, datePublished: post.date,
-        author: { '@type': 'Organization', name: 'Vyapar Deepam' }, publisher: { '@type': 'Organization', name: 'Vyapar Deepam Consultancy Services' },
-        mainEntityOfPage: `https://vyaparadeepam.in/blog/${post.slug}`,
+        author: { '@type': 'Organization', name: 'Bill Nexa' }, publisher: { '@type': 'Organization', name: 'Glowvai' },
+        mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
       }} />
       <article className="pt-[124px]">
         <div className="mx-auto max-w-[760px] px-6">
@@ -52,7 +53,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           )}
           {feature && (
             <p className="mt-10 rounded-3xl border border-[#17130F]/10 bg-[#FBF8F2] p-6 text-[16px]">
-              In Vyapar Deepam: <Link href={`/features/${feature.slug}`} className="text-[#C8102E] underline underline-offset-4">{feature.name}</Link>. {feature.short}
+              In Bill Nexa: <Link href={`/features/${feature.slug}`} className="text-[#C8102E] underline underline-offset-4">{feature.name}</Link>. {feature.short}
             </p>
           )}
         </div>

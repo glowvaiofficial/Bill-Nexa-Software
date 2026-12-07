@@ -4,7 +4,7 @@ import { SITE } from '@/components/site/siteConfig';
 import { PLAN } from '@/lib/marketing/catalog';
 
 export const metadata: Metadata = {
-  title: 'Cancellation & Refund Policy | Vyapar Deepam',
+  title: 'Cancellation & Refund Policy | Bill Nexa',
   description: 'How plans are paid for, how to stop, and when a payment is refunded.',
   alternates: { canonical: '/refund-policy' },
 };
@@ -42,7 +42,7 @@ const SECTIONS: LegalSection[] = [
   {
     heading: 'Delivery of the service',
     paragraphs: [
-      'Vyapar Deepam is an online service. Your paid period starts as soon as the payment is confirmed, and nothing is shipped.',
+      'Bill Nexa is an online service. Your paid period starts as soon as the payment is confirmed, and nothing is shipped.',
     ],
   },
 ];
@@ -51,7 +51,7 @@ export default function RefundPolicyPage() {
   return (
     <LegalPage
       title="Cancellation & Refund Policy"
-      intro="How you pay for Vyapar Deepam, how to stop, and when a payment is refunded."
+      intro="How you pay for Bill Nexa, how to stop, and when a payment is refunded."
       sections={SECTIONS}
     />
   );

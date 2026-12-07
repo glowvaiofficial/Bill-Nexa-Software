@@ -1001,7 +1001,7 @@ export default function SettingsPage() {
                   const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({ orders, menuItems, cashDrawer, expenses, customers, rawMaterials }, null, 2));
                   const downloadAnchor = document.createElement('a');
                   downloadAnchor.setAttribute("href", dataStr);
-                  downloadAnchor.setAttribute("download", `VyaparDeepam_Backup_${new Date().toISOString().slice(0,10)}.json`);
+                  downloadAnchor.setAttribute("download", `BillNexa_Backup_${new Date().toISOString().slice(0,10)}.json`);
                   document.body.appendChild(downloadAnchor);
                   downloadAnchor.click();
                   downloadAnchor.remove();

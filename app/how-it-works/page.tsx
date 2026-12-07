@@ -5,7 +5,7 @@ import { Art } from '@/components/site/Art';
 import { Shot } from '@/components/site/Shot';
 
 export const metadata: Metadata = {
-  title: 'How it works | Vyapar Deepam',
+  title: 'How it works | Bill Nexa',
   description: 'From sign-in to your first bill in six steps: outlet details, menu, printer, staff and billing.',
   alternates: { canonical: '/how-it-works' },
 };

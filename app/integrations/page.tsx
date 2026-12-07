@@ -5,7 +5,7 @@ import { PageShell, PageHero, Band, SectionTitle, ClosingCTA } from '@/component
 import { Art } from '@/components/site/Art';
 
 export const metadata: Metadata = {
-  title: 'Integrations | Vyapar Deepam',
+  title: 'Integrations | Bill Nexa',
   description: 'Google sign-in, Razorpay, UPI QR on bills, WhatsApp, thermal printers, Google Gemini, Zomato and Swiggy entry, barcode scanners and CSV and GSTR-1 export.',
   alternates: { canonical: '/integrations' },
 };

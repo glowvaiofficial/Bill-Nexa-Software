@@ -1,6 +1,6 @@
 # Admin guide
 
-The admin panel is for Vyapar Deepam super admins. It shows every outlet's data for monitoring. It never opens an outlet's workspace.
+The admin panel is for Bill Nexa super admins. It shows every outlet's data for monitoring. It never opens an outlet's workspace.
 
 Sign in at `/admin2006` with a super admin's Google account. The panel signs out after the idle time set in **Security**.
 

@@ -4,14 +4,14 @@ import { siteStyles } from '@/components/site/siteConfig';
 import { Bluetooth, Usb, Monitor, Ruler, Copy, Scissors } from 'lucide-react';
 
 export const metadata = {
-  title: 'Thermal printing — Vyapar Deepam',
+  title: 'Thermal printing — Bill Nexa',
   description: 'Print bills and kitchen tickets from Chrome or Edge using Bluetooth LE or USB thermal printers.',
 };
 
 const STEPS = [
-  { t: 'Open Vyapar Deepam in Chrome or Edge', d: 'Printing needs Google Chrome or Microsoft Edge on a computer, tablet or Android phone.' },
+  { t: 'Open Bill Nexa in Chrome or Edge', d: 'Printing needs Google Chrome or Microsoft Edge on a computer, tablet or Android phone.' },
   { t: 'Switch the printer on', d: 'Turn on your thermal printer and load paper. For Bluetooth, make sure it is in pairing mode.' },
-  { t: 'Pair it', d: 'In Vyapar Deepam, open printer setup and choose a Bluetooth LE or USB printer. Classic Bluetooth SPP printers need an OS print path or supported bridge.' },
+  { t: 'Pair it', d: 'In Bill Nexa, open printer setup and choose a Bluetooth LE or USB printer. Classic Bluetooth SPP printers need an OS print path or supported bridge.' },
   { t: 'Print a test page', d: 'Send a short test print to confirm the connection, paper width and cut.' },
 ];
 
@@ -36,7 +36,7 @@ export default function PrintingPage() {
             <p className="font-mono text-[11.5px] uppercase tracking-[0.2em] text-white/70">Thermal printing</p>
             <h1 className="font-display text-[clamp(44px,7vw,100px)] leading-[0.95] tracking-tight">The printer is part of the system.</h1>
             <p className="text-lg text-white/80 leading-[1.6] max-w-xl">
-              Bills and kitchen tickets go from Vyapar Deepam straight to your thermal printer. You do not install a driver, and you do not need a separate print app.
+              Bills and kitchen tickets go from Bill Nexa straight to your thermal printer. You do not install a driver, and you do not need a separate print app.
             </p>
             <div className="flex flex-wrap gap-4 pt-2">
               <PrimaryCTA href="/register">Start free</PrimaryCTA>
@@ -110,8 +110,8 @@ export default function PrintingPage() {
             {[
               'Printing requires Google Chrome or Microsoft Edge. Other browsers can use the screen print option instead.',
               'Check the paper width on your printer’s box or manual and choose the same width in Settings.',
-              'Printers that speak the standard ESC/POS command set work with Vyapar Deepam. Most thermal POS printers do.',
-              'Keep the printer within Bluetooth range of the device running Vyapar Deepam, or connect it by USB.',
+              'Printers that speak the standard ESC/POS command set work with Bill Nexa. Most thermal POS printers do.',
+              'Keep the printer within Bluetooth range of the device running Bill Nexa, or connect it by USB.',
             ].map((pt) => (
               <li key={pt} className="flex gap-4 border-b border-[#17130F]/10 pb-4 last:border-0">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C8102E]" />

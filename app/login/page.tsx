@@ -93,7 +93,7 @@ function LoginFormContent() {
           <div className="group-hover:scale-105 transition-transform">
             <BrandMark size={48} />
           </div>
-          <span className="font-black text-2xl text-[#111827]">Vyapar Deepam</span>
+          <span className="font-black text-2xl text-[#111827]">Bill Nexa</span>
         </Link>
 
         <h2 className="text-2xl font-black text-[#111827]">Sign In to Your Restaurant POS</h2>
@@ -147,7 +147,7 @@ function LoginFormContent() {
             <p>Your outlet&rsquo;s records stay in your own account, protected by Google sign-in.</p>
             <p>
               Need help?{' '}
-              <a href="https://wa.me/919912799855?text=Hi%20Vyapar%20Deepam%2C%20I%20need%20help%20signing%20in" target="_blank" rel="noopener noreferrer" className="font-bold text-[#16A34A] hover:underline">
+              <a href="https://wa.me/919912799855?text=Hi%20Bill%20Nexa%2C%20I%20need%20help%20signing%20in" target="_blank" rel="noopener noreferrer" className="font-bold text-[#16A34A] hover:underline">
                 WhatsApp +91 99127 99855
               </a>
             </p>
