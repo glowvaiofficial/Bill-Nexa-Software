@@ -1,0 +1,361 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #111827;
+
+  /* Typography Variables */
+  --font-playfair: 'Playfair Display', Georgia, serif;
+  --font-jakarta: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+  --font-bebas: 'Bebas Neue', sans-serif;
+
+  /* Backgrounds */
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F8F7F4;
+  --bg-dark: #0F0F0F;
+  --bg-card: #FFFFFF;
+  --bg-muted: #F2F0EC;
+
+  /* Brand Colors */
+  --brand-blue: #1E40AF;
+  --brand-blue-light: #DBEAFE;
+  --brand-red: #DC2626;
+  --brand-green: #15803D;
+  --brand-amber: #D97706;
+
+  /* Text Colors */
+  --text-primary: #0A0A0A;
+  --text-secondary: #525252;
+  --text-muted: #A3A3A3;
+  --text-on-dark: #F5F5F5;
+  --text-accent: #1E40AF;
+
+  /* Borders & Shadows */
+  --border-light: #E8E6E1;
+  --border-medium: #C9C5BD;
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+  --shadow-float: 0 8px 32px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-hero-card: 0 24px 64px rgba(0,0,0,0.12), 0 4px 16px rgba(0,0,0,0.08);
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography Utility Classes */
+.font-playfair {
+  font-family: var(--font-playfair), Georgia, serif !important;
+}
+
+.font-jakarta {
+  font-family: var(--font-font-jakarta), 'Plus Jakarta Sans', system-ui, sans-serif !important;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono), 'JetBrains Mono', monospace !important;
+}
+
+.font-bebas {
+  font-family: var(--font-bebas), 'Bebas Neue', sans-serif !important;
+}
+
+/* Global Typography Enforcement */
+h2, h3, .heading-playfair {
+  font-family: var(--font-playfair), Georgia, serif !important;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.eyebrow-label {
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif !important;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+p, .body-text {
+  font-family: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  line-height: 1.7;
+  color: #525252;
+}
+
+.price-text {
+  font-family: var(--font-mono), 'JetBrains Mono', monospace !important;
+  font-weight: 700;
+}
+
+.stat-number {
+  font-family: var(--font-bebas), 'Bebas Neue', sans-serif !important;
+}
+
+@keyframes waPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #ffffff;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e5e7eb;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d1d5db;
+}
+
+/* Hide scrollbar for Chrome, Safari, Edge and Firefox */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Thermal receipt & KOT printable styles (Buvvas 80mm roll, 72mm print width) */
+/* Thermal typography utilities */
+.font-clean-sans {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+
+.font-compact-sans {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  letter-spacing: -0.02em !important;
+}
+
+.font-receipt-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
+}
+
+.receipt-size-normal {
+  font-size: 11px !important;
+  line-height: 1.3 !important;
+}
+
+.receipt-size-large {
+  font-size: 12.5px !important;
+  line-height: 1.35 !important;
+}
+
+.receipt-size-compact {
+  font-size: 10px !important;
+  line-height: 1.25 !important;
+}
+
+/* Thermal receipt & KOT printable styles (Zero Top Margin, Universal Adapting) */
+@media print {
+  @page {
+    size: auto;
+    margin: 0mm !important;
+  }
+  
+  html, body {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide background web app elements during printing */
+  body > * {
+    visibility: hidden !important;
+  }
+
+  /* Make printable modals visible */
+  #printable-receipt,
+  #printable-receipt *,
+  #printable-kot,
+  #printable-kot *,
+  #printable-table-qr,
+  #printable-table-qr *,
+  #printable-tax-summary,
+  #printable-tax-summary * {
+    visibility: visible !important;
+    overflow: visible !important;
+    max-height: none !important;
+    height: auto !important;
+  }
+
+  /* Strip modal backdrop flex centering during print to eliminate top paper waste & scroll truncation */
+  div.fixed.inset-0,
+  div.fixed.inset-0 > div,
+  div.fixed.inset-0 * {
+    position: static !important;
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    visibility: visible !important;
+  }
+
+  #printable-receipt,
+  #printable-kot {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    display: block !important;
+    width: 72mm !important;
+    max-width: 72mm !important;
+    max-height: none !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    padding: 0mm 1mm 6mm 1mm !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11px !important;
+    line-height: 1.3 !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+    -webkit-font-smoothing: antialiased !important;
+    text-rendering: optimizeLegibility !important;
+  }
+
+  /* The table QR standees print on ordinary paper, full width from the top of the page. They were left out of the list
+     above, so everything inside them stayed hidden and the printout was blank. */
+  #printable-table-qr,
+  #printable-tax-summary {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  /* Thermal Printer Hardware Auto-Cut Page Break */
+  .thermal-page-break,
+  .page-break-always {
+    display: block !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    page-break-before: auto !important;
+    break-before: auto !important;
+    clear: both !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+  }
+
+  #printable-receipt.print-retsol-rtp80,
+  #printable-kot.print-retsol-rtp80 {
+    width: 76mm !important;
+    max-width: 76mm !important;
+    padding-bottom: 8mm !important;
+  }
+
+  #printable-receipt.print-auto-fit,
+  #printable-kot.print-auto-fit {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-bottom: 6mm !important;
+  }
+
+  #printable-receipt.print-58mm,
+  #printable-kot.print-58mm {
+    width: 48mm !important;
+    max-width: 48mm !important;
+    padding-bottom: 5mm !important;
+  }
+
+  #printable-receipt.print-72mm,
+  #printable-kot.print-72mm {
+    width: 68mm !important;
+    max-width: 68mm !important;
+    padding-bottom: 6mm !important;
+  }
+
+  #printable-receipt.print-80mm,
+  #printable-kot.print-80mm {
+    width: 76mm !important;
+    max-width: 76mm !important;
+    padding-bottom: 8mm !important;
+  }
+
+  #printable-receipt img,
+  #printable-kot img {
+    max-width: 100% !important;
+    height: auto !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Ultra High-Contrast Crisp QR Code for Thermal Printers (203 DPI) */
+  #printable-receipt img.qr-code-img,
+  #printable-kot img.qr-code-img {
+    width: 44mm !important;
+    height: 44mm !important;
+    max-width: 44mm !important;
+    object-fit: contain !important;
+    image-rendering: pixelated !important;
+    image-rendering: -moz-crisp-edges !important;
+    image-rendering: crisp-edges !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    filter: grayscale(100%) contrast(800%) brightness(80%) !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    margin: 0 auto !important;
+    display: block !important;
+  }
+
+  #printable-receipt div,
+  #printable-kot div,
+  #printable-receipt p,
+  #printable-kot p,
+  #printable-receipt section,
+  #printable-kot section {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Hide print action buttons and close controls */
+  button, .no-print, header, sidebar, nav, footer, input, select {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}

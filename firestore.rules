@@ -1,0 +1,560 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedGoogleOwner() {
+      return isSignedIn()
+        && request.auth.token.get('email_verified', false) == true
+        && request.auth.token.firebase.get('sign_in_provider', '') == 'google.com'
+        && request.auth.token.get('owner_id', null) == null
+        && request.auth.token.get('staff_id', null) == null;
+    }
+
+    // An outlet's owner signs in with Google (no owner_id claim). Staff sign in with a
+    // custom token that carries the outlet's id and their role.
+    //
+    // request.auth.token.owner_id is read with .get(key, default) everywhere in this file, never
+    // with plain dot access. A Google-signed-in owner's token has no owner_id claim at all, and
+    // reading a missing key with dot access (request.auth.token.owner_id) throws in these rules'
+    // evaluator instead of returning null — which denies the whole request, not just that check.
+    // .get() is the documented safe way to read a custom claim that may not be set.
+    function isOwner(ownerId) {
+      return isSignedIn() && ((request.auth.uid == ownerId && isVerifiedGoogleOwner()) || request.auth.token.get('owner_id', null) == ownerId)
+        && request.auth.token.get('account_status', 'active') == 'active';
+    }
+
+    // The outlet's owner or staff, whatever the account status: used only to read the outlet's own profile,
+    // so a paused or banned outlet can still see why it is stopped.
+    function isOwnerRaw(ownerId) {
+      return isSignedIn() && ((request.auth.uid == ownerId && isVerifiedGoogleOwner()) || request.auth.token.get('owner_id', null) == ownerId);
+    }
+
+    // Owner (no owner_id claim) or a staff member with the owner or manager role.
+    // A group owner may read a branch only while that branch has linked to them (branch_links/{branchUid}).
+    function isGroupOwnerOf(ownerId) {
+      return isVerifiedGoogleOwner() &&
+        exists(/databases/$(database)/documents/branch_links/$(ownerId)) &&
+        get(/databases/$(database)/documents/branch_links/$(ownerId)).data.group_owner_uid == request.auth.uid;
+    }
+
+    function isManager() {
+      return isSignedIn() && (request.auth.token.get('owner_id', null) == null || request.auth.token.get('role', null) in ['owner', 'manager']);
+    }
+
+    function isSuperAdmin() {
+      // Same .get(key, default) reasoning as isOwner/isManager above: an ordinary owner's
+      // document has no is_super_admin field at all, and reading a missing document field
+      // without a default also throws in these rules, not just a missing token claim does.
+      return isSignedIn() &&
+        isVerifiedGoogleOwner() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('is_super_admin', false) == true;
+    }
+
+    // The admin panel client bootstraps these two accounts' super-admin flag on first sign-in
+    // (app/admin2006/page.tsx) — this mirrors that same allowlist so the bootstrap write is
+    // actually possible before either account has an is_super_admin doc yet.
+    // The email must be verified AND come from a Google sign-in, so an unverified email/password account
+    // registered with one of these addresses can never self-grant super admin.
+    function isBootstrapSuperAdminEmail() {
+      return isVerifiedGoogleOwner()
+        && request.auth.token.get('email', '') in ['sathveek12345@gmail.com', 'signalglowtrader@gmail.com'];
+    }
+
+    // Outlet profile. The outlet's owner or a super admin; staff can read their own outlet's profile.
+    //
+    // CRITICAL: `allow write: if isOwner(userId) || isSuperAdmin();` alone lets any signed-in
+    // owner write ANY field on their own doc — including setting is_super_admin: true on
+    // themselves, self-granting full platform admin access to every restaurant's data. Verified
+    // exploitable against production before this fix. A plain owner's write may now only ever
+    // set is_super_admin to false (or leave it unset); only an existing super admin, or the two
+    // accounts above on their first-ever sign-in, may set it to true.
+    // Required outlet details (the same list lib/outletProfile.ts enforces in the app). An owner
+    // cannot save a blank or malformed one: any write that changes these fields must leave all of
+    // them filled in. Sign-in bookkeeping writes touch none of them and are not affected.
+    function profileKeys() {
+      return ['restaurant_name', 'owner_name', 'phone', 'address', 'business_type'];
+    }
+
+    function outletDetailsComplete(d) {
+      return d.get('restaurant_name', null) is string && d.get('restaurant_name', '').matches('.*\\S.*')
+        && d.get('owner_name', null) is string && d.get('owner_name', '').size() >= 2
+        && d.get('owner_name', '') != 'owner' && d.get('owner_name', '') != 'Owner'
+        && d.get('phone', null) is string && d.get('phone', '').matches('^[6-9][0-9]{9}$')
+        && d.get('address', null) is string && d.get('address', '').size() >= 10
+        && d.get('business_type', null) is string && d.get('business_type', '').matches('.*\\S.*');
+    }
+
+    // Billing fields are written only by the server (app/api/outlet/setup and the admin panel),
+    // so an owner's browser can never start, restart, extend or change a plan or trial.
+    // Every subscription, payment and account-state field on the outlet profile. If it is not listed here an
+    // owner can write it from the browser (e.g. push subscription_current_end into the future for a free
+    // period), so any new billing field written by the server must be added to this list.
+    function billingKeys() {
+      return [
+        'plan', 'subscription_status', 'trial_started_at', 'trial_ends_at', 'subscription_expires_at',
+        'subscription_current_end', 'subscription_current_start', 'subscription_start_at', 'subscription_id', 'subscription_source',
+        'razorpay_subscription_id', 'razorpay_plan', 'razorpay_status', 'razorpay_updated_at', 'razorpay_payment_id',
+        'razorpay_signature', 'razorpay_last_payment_id', 'razorpay_last_event', 'razorpay_short_url',
+        'razorpay_payment_link_id', 'razorpay_payment_link_status', 'razorpay_payment_link_reference_id',
+        'last_paid_at', 'paid_total_paise', 'paid_plan_label', 'paid_invoices', 'payment_pending_ref',
+        'trial_extended_days', 'account_status', 'is_frozen'
+      ];
+    }
+
+    match /users/{userId} {
+      allow get: if isOwnerRaw(userId) || isSuperAdmin();
+      allow create: if isSuperAdmin()
+        || (isBootstrapSuperAdminEmail() && isOwner(userId))
+        || (isOwner(userId) && isManager()
+            && request.resource.data.get('is_super_admin', false) == false
+            && !request.resource.data.keys().hasAny(billingKeys()));
+      allow update: if isSuperAdmin()
+        || (isBootstrapSuperAdminEmail() && isOwner(userId))
+        || (isOwner(userId) && isManager()
+            && request.resource.data.get('is_super_admin', false) == false
+            && !request.resource.data.diff(resource.data).affectedKeys().hasAny(billingKeys())
+            // Owner policy: only the owner's own session may change the permission matrix, the discount limit or the
+            // void rule. A manager signed in through the owner's outlet cannot loosen them.
+            && (!isStaffSession()
+                || !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role_permissions', 'discount_limit', 'void_approval', 'alert_settings', 'upi_id', 'gstin']))
+            && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(profileKeys())
+                || outletDetailsComplete(request.resource.data)));
+      allow delete: if isSuperAdmin();
+      allow list: if isSuperAdmin();
+    }
+
+    // Staff discounts. A staff member may give a discount up to the outlet's discount_limit on their own.
+    // Above the limit, the order must carry an approval id issued by the server after a manager's PIN
+    // (app/api/theft/discount-approval). The owner's own session is not limited.
+    function isStaffSession() {
+      return request.auth.token.get('staff_id', null) != null;
+    }
+
+    // Only reached for a staff session that gives a discount, so owners never pay for these reads.
+    // A staff member's outlet always has a users doc, so a missing one fails closed (the order is refused).
+    // An approval is bound to one document (target, e.g. 'orders/ord-123') and one exact discount amount,
+    // and it expires. So it cannot be reused on another bill, table or amount.
+    // The owner's roles & permissions matrix (users/{ownerId}.role_permissions). Defaults match lib/staffPermissions.ts.
+    function staffRoleCanDiscount(ownerId) {
+      let role = request.auth.token.get('role', '');
+      let perms = get(/databases/$(database)/documents/users/$(ownerId)).data.get('role_permissions', {});
+      return perms.get(role, {}).get('apply_discounts', role in ['manager', 'cashier']);
+    }
+
+    function staffDiscountAllowed(ownerId, discount, approvalId, target) {
+      let limit = get(/databases/$(database)/documents/users/$(ownerId)).data.get('discount_limit', null);
+      return staffRoleCanDiscount(ownerId)
+        && (limit == null
+        || discount <= limit
+        || (approvalId != null
+            && exists(/databases/$(database)/documents/discount_approvals/$(approvalId))
+            && get(/databases/$(database)/documents/discount_approvals/$(approvalId)).data.owner_id == ownerId
+            && get(/databases/$(database)/documents/discount_approvals/$(approvalId)).data.target == target
+            && get(/databases/$(database)/documents/discount_approvals/$(approvalId)).data.amount == discount
+            && get(/databases/$(database)/documents/discount_approvals/$(approvalId)).data.expires_ms > request.time.toMillis()));
+    }
+
+    function discountWithinRules(d, target) {
+      return !isStaffSession()
+        || d.get('discount', 0) <= 0
+        || staffDiscountAllowed(d.get('owner_id', ''), d.get('discount', 0), d.get('discount_approval_id', null), target);
+    }
+
+    match /orders/{orderId} {
+      // Staff bills are saved by the server (app/api/pos/order), which applies the role, discount and approval rules
+      // and writes the audit record. The owner's own session may still write directly.
+      // Guest table/online orders are written by the server (Admin SDK, which bypasses these rules); there is
+      // deliberately no unauthenticated create here.
+      allow create: if isOwner(request.resource.data.owner_id) && !isStaffSession() && discountWithinRules(request.resource.data, 'orders/' + orderId);
+      // A staff session may only move a saved order along (status / payment fields). It can never rewrite the items,
+      // totals, discount or owner of a bill. Real edits and voids go through the server (app/api/pos/order, app/api/theft/void).
+      // The owner's own session keeps full edit rights but can never re-assign an order to another outlet.
+      allow update: if isSuperAdmin()
+        || (isOwner(resource.data.owner_id)
+            && request.resource.data.owner_id == resource.data.owner_id
+            && (!isStaffSession()
+                || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'payment_method', 'payment_status', 'paid_at'])));
+      allow read: if isOwner(resource.data.owner_id) || isSuperAdmin();
+      // Deleting a bill is owner-only. A staff session (any role) cannot erase a sale; it must use the void route,
+      // which needs a manager PIN and writes the audit trail.
+      allow delete: if (isOwner(resource.data.owner_id) && !isStaffSession()) || isSuperAdmin();
+    }
+
+    // Staff record manual cash in/out through the server (app/api/theft/cash-entry), which applies the outlet's
+    // approval rule and writes the audit record. From the browser, a staff session may only add the automatic
+    // cash-sale entries made at checkout, and may not change or delete any entry.
+    match /cash_drawer/{entryId} {
+      allow create: if isOwner(request.resource.data.owner_id)
+        && (!isStaffSession()
+            || (request.resource.data.get('source', '') == 'auto' && request.resource.data.get('type', '') == 'in'));
+      allow read: if isOwner(resource.data.owner_id) || isSuperAdmin();
+      allow update, delete: if (isOwner(resource.data.owner_id) && !isStaffSession()) || isSuperAdmin();
+    }
+
+    // Money received from customers who owe (khata): written by the server only (app/api/dues/settle), never edited.
+    match /due_payments/{paymentId} {
+      allow read: if isOwner(resource.data.owner_id) || isSuperAdmin();
+      allow create, update, delete: if false;
+    }
+
+    match /customers/{customerId} {
+      allow create: if isOwner(request.resource.data.owner_id);
+      allow read, update, delete: if isOwner(resource.data.owner_id) || isSuperAdmin();
+    }
+
+    // Shared sequence counters (invoice numbers). The doc id starts with the outlet's owner uid.
+    match /counters/{id} {
+      allow read, write: if isSignedIn() && (id.split('_')[0] == request.auth.uid || id.split('_')[0] == request.auth.token.get('owner_id', null));
+    }
+
+    // Menu catalogue. Guests never read it directly: the online ordering and table QR pages load it
+    // through app/api/public-menu (rate limited per IP and outlet). Only the outlet's own signed-in
+    // owner or staff, and a super admin, can read the collection here.
+    match /menu_items/{itemId} {
+      allow read: if isSignedIn() && (isOwner(resource.data.owner_id) || isSuperAdmin());
+      allow create: if isOwner(request.resource.data.owner_id) && isManager();
+      // Any staff may lower a dish's stock when a bill is saved (only the stock number, like products); everything else
+      // about a dish needs a manager.
+      allow update: if (isOwner(resource.data.owner_id) && (isManager() || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stock']))) || isSuperAdmin();
+      allow delete: if (isOwner(resource.data.owner_id) && isManager()) || isSuperAdmin();
+    }
+
+    match /menu_categories/{categoryId} {
+      allow read: if isSignedIn() && (isOwner(resource.data.owner_id) || isSuperAdmin());
+      allow create: if isOwner(request.resource.data.owner_id) && isManager();
+      allow update, delete: if (isOwner(resource.data.owner_id) && isManager()) || isSuperAdmin();
+    }
+
+    // Public dine-in sessions (guests have no account); guarded by the per-table session token in the API.
+    // Table sessions: a guest reads one session by its id (the table page). Nobody lists them, and only the
+    // outlet writes them; guest actions go through the server, which checks the guest's token.
+    match /table_sessions/{sessionId} {
+      // Read by the outlet only. A guest's screen gets its own session from app/api/table/check-lock, which checks their token, so
+      // nobody can read another table's bill by trying "<outlet id>_<table number>".
+      allow get, list: if isSignedIn() && (isOwner(resource.data.restaurant_id) || isSuperAdmin());
+      // Staff table discounts follow the same limit as bill discounts (see discountWithinRules).
+      // discount_set_by 'owner' lets the bill go through without an approval. Staff can never write it.
+      allow create: if isSignedIn() && isOwner(request.resource.data.restaurant_id)
+        && (!isStaffSession()
+            || (request.resource.data.get('discount_set_by', '') != 'owner'
+                && (request.resource.data.get('discount', 0) <= 0
+                    || staffDiscountAllowed(request.resource.data.restaurant_id, request.resource.data.get('discount', 0), request.resource.data.get('discount_approval_id', null), 'table_sessions/' + sessionId))));
+      // A staff member may not turn a table's marker into 'owner'. They may still work on an owner-set table.
+      allow update: if isSignedIn() && (isOwner(resource.data.restaurant_id) || isSuperAdmin())
+        && (!isStaffSession()
+            || (
+                (request.resource.data.get('discount_set_by', '') != 'owner' || resource.data.get('discount_set_by', '') == 'owner')
+                && (request.resource.data.get('discount', 0) == resource.data.get('discount', 0)
+                    || staffDiscountAllowed(resource.data.restaurant_id, request.resource.data.get('discount', 0), request.resource.data.get('discount_approval_id', null), 'table_sessions/' + sessionId))));
+      allow delete: if isSignedIn() && (isOwner(resource.data.restaurant_id) || isSuperAdmin());
+    }
+
+    // Public bill links: anyone with the link can read, and anyone can create.
+    // Public bill links: a customer with the link reads without signing in. Create used to be
+    // `if true` — anyone could write a forged doc under a real restaurant's owner_id, and the
+    // receipt page then overlays that restaurant's REAL name/address/UPI id on top of whatever
+    // fake items/total the forger chose, producing a convincing fake bill with a real UPI QR
+    // code for the wrong amount. Every real write path (placeCurrentOrder in lib/store.tsx,
+    // CartOverlay.tsx) is an authenticated owner/staff session saving their own order, so create
+    // only needs to allow that — not an arbitrary unauthenticated write.
+    // Receipts: a customer opens one by its id. Nobody lists receipts; only the outlet changes its own.
+    match /receipts/{receiptId} {
+      allow get: if true;
+      allow list: if isSignedIn() && (isOwner(resource.data.owner_id) || isSuperAdmin());
+      // New receipts must use a random 128-bit id (32 hex characters). The old short ids were the order number: they
+      // repeated between outlets, so one outlet's link could show another's bill, and they could be counted through.
+      // Receipts made with the old ids stay readable so links already sent keep working (scripts/privacy-cleanup.mjs
+      // removes the phone numbers from them).
+      allow create: if isOwner(request.resource.data.owner_id) && receiptId.matches('^[a-f0-9]{32}$');
+      allow update, delete: if isSignedIn() && (isOwner(resource.data.owner_id) || isSuperAdmin());
+    }
+
+    // A staff member's cash count that differs from the expected cash needs a manager's approval for this shift and amount.
+    // Approvals are written by the server only (app/api/theft/shift-approval).
+    function shiftApprovalOk(ownerId, difference, approvalId, target) {
+      return approvalId != null
+        && exists(/databases/$(database)/documents/shift_approvals/$(approvalId))
+        && get(/databases/$(database)/documents/shift_approvals/$(approvalId)).data.owner_id == ownerId
+        && get(/databases/$(database)/documents/shift_approvals/$(approvalId)).data.target == target
+        && get(/databases/$(database)/documents/shift_approvals/$(approvalId)).data.amount == difference
+        && get(/databases/$(database)/documents/shift_approvals/$(approvalId)).data.expires_ms > request.time.toMillis();
+    }
+
+    // An open shift for the day, opened with a counted float and a staff PIN. Written by the server only (app/api/theft/shift-open).
+    match /shift_sessions/{sessionId} {
+      // resource is null until the shift is opened; the listener on the day's shift must still be able to start.
+      allow read: if resource == null || isOwner(resource.data.owner_id) || isSuperAdmin();
+      allow create, update, delete: if false;
+    }
+
+    // The last stock count per outlet. Written by the server (app/api/theft/stock-count), owner-only, never by a staff session.
+    match /stock_state/{ownerId} {
+      allow read: if isOwner(ownerId) && !isStaffSession() || isSuperAdmin();
+      allow create, update, delete: if false;
+    }
+
+    // Staff meals are recorded by the server (app/api/theft/staff-meal) so the outlet's rule and the audit trail apply.
+    match /staff_meals/{mealId} {
+      allow read: if isOwner(resource.data.owner_id) || isSuperAdmin();
+      allow create, update, delete: if false;
+    }
+
+    // One record per outlet per day, written at sign-in. The admin panel's calendar reads them.
+    match /activity_days/{dayId} {
+      allow create: if isOwner(request.resource.data.owner_id);
+      // The existing record must already be this owner's, and stay theirs (ids are guessable: uid_date).
+      allow update: if isOwner(resource.data.owner_id) && request.resource.data.owner_id == resource.data.owner_id;
+      allow read: if isSuperAdmin();
+      allow delete: if false;
+    }
+
+    match /shift_approvals/{approvalId} {
+      allow read: if (isOwner(resource.data.owner_id) && !isStaffSession()) || isSuperAdmin();
+      allow create, update, delete: if false;
+    }
+
+    match /shifts/{shiftId} {
+      allow create: if isOwner(request.resource.data.owner_id)
+        && (!isStaffSession()
+            || request.resource.data.get('difference', null) == 0
+            || shiftApprovalOk(request.resource.data.owner_id, request.resource.data.get('difference', 0), request.resource.data.get('approval_id', null), 'shifts/' + shiftId));
+      allow read: if isOwner(resource.data.owner_id) || isSuperAdmin();
+      allow update, delete: if false;
+    }
+
+    // One doc per owner per date, holding that day's opening cash float — set (and possibly
+    // re-set) any time before the shift is closed, so both create and update need to be allowed.
+    // The opening float feeds the expected cash, so a staff session may not change it (a blind count would be defeated).
+    match /opening_balances/{id} {
+      allow create: if isOwner(request.resource.data.owner_id) && !isStaffSession();
+      // The existing record must already be this owner's, and stay theirs (ids are guessable: uid_date).
+      allow update: if isOwner(resource.data.owner_id) && !isStaffSession() && request.resource.data.owner_id == resource.data.owner_id;
+      allow read: if isOwner(resource.data.owner_id) || isSuperAdmin();
+      allow delete: if false;
+    }
+
+    match /voids/{voidId} {
+      allow create: if isOwner(request.resource.data.owner_id);
+      allow read: if isOwner(resource.data.owner_id) || isSuperAdmin();
+      allow update, delete: if false;
+    }
+
+    // Staff roster: name, role, phone, active. Staff sessions on the outlet can read it (the POS shows who is working).
+    // Nobody writes it from a browser at all, not even the owner: staff are created, changed, paused and removed by the
+    // server (app/api/staff/manage), which accepts only the owner's own session. That is what stops a manager giving
+    // themselves the owner role or choosing another person's PIN.
+    // PIN hashes and login codes are NOT on these documents any more. They live in staff_pins (no browser access) and
+    // staff_links (the owner's own session only), so a cashier can no longer read a manager's PIN hash.
+    match /staff/{staffId} {
+      allow read: if isOwner(resource.data.owner_id) || isSuperAdmin();
+      allow create: if false;
+      allow update, delete: if isSuperAdmin();
+    }
+
+    // Staff login links. Written by the server only; only the owner's own session (never a staff session) reads them,
+    // to show the owner the link to hand to each person.
+    match /staff_links/{staffId} {
+      allow read: if (isOwner(resource.data.owner_id) && !isStaffSession()) || isSuperAdmin();
+      allow write: if false;
+    }
+
+    // staff_pins/{id} (PIN hashes) has no rule on purpose: the default deny at the bottom blocks every browser.
+
+    match /employees/{employeeId} {
+      allow read: if isOwner(resource.data.owner_id) || isSuperAdmin();
+      allow create: if isOwner(request.resource.data.owner_id) && isManager();
+      allow update, delete: if (isOwner(resource.data.owner_id) && isManager()) || isSuperAdmin();
+    }
+
+    match /expenses/{expenseId} {
+      allow read: if isOwner(resource.data.owner_id) || isSuperAdmin();
+      allow create: if isOwner(request.resource.data.owner_id);
+      allow update, delete: if (isOwner(resource.data.owner_id) && isManager()) || isSuperAdmin();
+    }
+
+    match /raw_materials/{materialId} {
+      allow read: if isOwner(resource.data.owner_id) || isSuperAdmin();
+      allow create: if isOwner(request.resource.data.owner_id) && isManager();
+      allow update: if (isOwner(resource.data.owner_id) && (isManager() || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['quantity']))) || isSuperAdmin();
+      allow delete: if (isOwner(resource.data.owner_id) && isManager()) || isSuperAdmin();
+    }
+
+    match /stock_logs/{logId} {
+      allow read: if isOwner(resource.data.owner_id) || isSuperAdmin();
+      allow create: if isOwner(request.resource.data.owner_id);
+      allow update, delete: if (isOwner(resource.data.owner_id) && isManager()) || isSuperAdmin();
+    }
+
+    match /shift_logs/{logId} {
+      allow read: if isOwner(resource.data.owner_id) || isSuperAdmin();
+      allow create: if isOwner(request.resource.data.owner_id);
+      allow update, delete: if false;
+    }
+
+    // The outlet's floor plan: staff see it; owner or manager lays it out.
+    match /floor_tables/{tableId} {
+      allow read: if isOwner(resource.data.owner_id) || isSuperAdmin();
+      allow create: if isOwner(request.resource.data.owner_id) && isManager();
+      allow update, delete: if (isOwner(resource.data.owner_id) && isManager()) || isSuperAdmin();
+    }
+
+    // Kitchen tickets: created by POS (client) and by table/online orders (server, Admin SDK); the kitchen display reads and bumps them.
+    match /kitchen_tickets/{ticketId} {
+      allow create: if isOwner(request.resource.data.owner_id);
+      allow read, update: if isOwner(resource.data.owner_id) || isSuperAdmin();
+      allow delete: if (isOwner(resource.data.owner_id) && isManager()) || isSuperAdmin();
+    }
+
+    // Retail products: owner or manager manages; any staff may reduce stock when selling.
+    match /products/{productId} {
+      allow read: if isOwner(resource.data.owner_id) || isSuperAdmin();
+      allow create: if isOwner(request.resource.data.owner_id) && isManager();
+      allow update: if (isOwner(resource.data.owner_id) && (isManager() || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stock']))) || isSuperAdmin();
+      allow delete: if (isOwner(resource.data.owner_id) && isManager()) || isSuperAdmin();
+    }
+
+    // Suppliers and purchase bills: owner or manager only. Receiving a purchase updates product stock.
+    match /suppliers/{supplierId} {
+      // Owner or manager only: cashiers and other staff do not read suppliers.
+      allow read: if (isOwner(resource.data.owner_id) && (!isStaffSession() || request.auth.token.get('role', '') == 'manager')) || isSuperAdmin();
+      allow create: if isOwner(request.resource.data.owner_id) && isManager();
+      allow update, delete: if (isOwner(resource.data.owner_id) && isManager()) || isSuperAdmin();
+    }
+
+    match /purchases/{purchaseId} {
+      // Owner or manager only: cashiers and other staff do not read purchase bills.
+      allow read: if (isOwner(resource.data.owner_id) && (!isStaffSession() || request.auth.token.get('role', '') == 'manager')) || isSuperAdmin();
+      allow create: if isOwner(request.resource.data.owner_id) && isManager();
+      allow update, delete: if (isOwner(resource.data.owner_id) && isManager()) || isSuperAdmin();
+    }
+
+    // Refunds are recorded by the server only (app/api/returns), which checks the role, works out the amount from what the
+    // customer paid and refuses to refund more than was sold. They can be read and are never edited or erased.
+    match /returns/{returnId} {
+      allow create: if false;
+      allow read: if isOwner(resource.data.owner_id) || isSuperAdmin();
+      allow update, delete: if false;
+    }
+
+    // Stock batches with expiry dates. Any staff may create (receiving, returns) and use up stock on sale;
+    // only managers may remove a batch record.
+    match /batches/{batchId} {
+      allow read: if isOwner(resource.data.owner_id) || isSuperAdmin();
+      allow create: if isOwner(request.resource.data.owner_id);
+      allow update: if (isOwner(resource.data.owner_id) && (isManager() || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['qty_remaining']))) || isSuperAdmin();
+      allow delete: if (isOwner(resource.data.owner_id) && isManager()) || isSuperAdmin();
+    }
+
+    // Public storefront details (name, phone, address) for the online ordering page. Owner writes.
+    // Anyone with the outlet's id can read its public details (receipt and table pages); nobody can
+    // list every outlet from the browser. Writes are the outlet's owner or manager.
+    match /public_outlets/{outletId} {
+      allow get: if true;
+      allow list: if isSuperAdmin();
+      // upi_id and gstin are printed on every bill and shown on the payment screen, so only the owner's own session
+      // may set or change them (a manager could otherwise redirect customer payments to their own UPI id).
+      allow create: if isOwner(outletId) && isManager()
+        && (!isStaffSession() || (request.resource.data.get('upi_id', '') == '' && request.resource.data.get('gstin', '') == ''));
+      allow update: if isOwner(outletId) && isManager()
+        && (!isStaffSession() || !request.resource.data.diff(resource.data).affectedKeys().hasAny(['upi_id', 'gstin']));
+      allow delete: if isOwner(outletId) && isManager();
+    }
+
+    // Loyalty balances: any staff record earnings and redemptions; only owner or manager may remove a member.
+    match /loyalty/{memberId} {
+      allow read: if isOwner(resource.data.owner_id) || isSuperAdmin();
+      allow create: if isOwner(request.resource.data.owner_id) || isSuperAdmin();
+      // The existing record must already be this owner's, and stay theirs (ids are guessable: uid_phone).
+      allow update: if (isOwner(resource.data.owner_id) && request.resource.data.owner_id == resource.data.owner_id) || isSuperAdmin();
+      allow delete: if (isOwner(resource.data.owner_id) && isManager()) || isSuperAdmin();
+    }
+
+    // Marketing campaigns: staff on the outlet create and mark sends; owner or manager may delete.
+    match /campaigns/{campaignId} {
+      allow read: if isOwner(resource.data.owner_id) || isSuperAdmin();
+      allow create: if isOwner(request.resource.data.owner_id);
+      allow update: if isOwner(resource.data.owner_id) || isSuperAdmin();
+      allow delete: if (isOwner(resource.data.owner_id) && isManager()) || isSuperAdmin();
+    }
+
+    // Discount coupons: owner or manager manages; any staff on the outlet can apply them at billing.
+    match /coupons/{couponId} {
+      allow read: if isOwner(resource.data.owner_id) || isSuperAdmin();
+      allow create: if isOwner(request.resource.data.owner_id) && isManager();
+      allow update: if (isOwner(resource.data.owner_id) && (isManager() || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['uses']))) || isSuperAdmin();
+      allow delete: if (isOwner(resource.data.owner_id) && isManager()) || isSuperAdmin();
+    }
+
+    // Group owners read linked branches (read only). Branches create, change or cancel their own link.
+    match /orders/{orderId} { allow read: if isGroupOwnerOf(resource.data.owner_id); }
+    match /cash_drawer/{entryId} { allow read: if isGroupOwnerOf(resource.data.owner_id); }
+    match /returns/{returnId} { allow read: if isGroupOwnerOf(resource.data.owner_id); }
+    match /voids/{voidId} { allow read: if isGroupOwnerOf(resource.data.owner_id); }
+    match /shifts/{shiftId} { allow read: if isGroupOwnerOf(resource.data.owner_id); }
+
+    match /branch_links/{branchId} {
+      allow read: if isOwner(branchId) || isSuperAdmin() || (isSignedIn() && resource.data.group_owner_uid == request.auth.uid);
+      allow create: if isOwner(branchId) && isManager() && request.resource.data.branch_uid == branchId;
+      allow update, delete: if (isOwner(branchId) && isManager()) || isSuperAdmin();
+    }
+
+    // Theft control: the audit trail. Written by the server only; the owner reads their own records.
+    // Nobody can change or delete an entry from the browser.
+    match /audit_logs/{entryId} {
+      // Owner only: a staff session never reads the audit trail from the browser.
+      allow read: if (isOwner(resource.data.owner_id) && !isStaffSession()) || isSuperAdmin();
+      allow create, update, delete: if false;
+    }
+
+    // Theft alerts: the owner reads them and may mark them read. Written by the server only.
+    // Discount approvals are written only by the server (admin SDK) after a manager's PIN.
+    match /discount_approvals/{approvalId} {
+      allow read: if (isOwner(resource.data.owner_id) && !isStaffSession()) || isSuperAdmin();
+      allow create, update, delete: if false;
+    }
+
+    match /theft_alerts/{alertId} {
+      allow read: if (isOwner(resource.data.owner_id) && !isStaffSession()) || isSuperAdmin();
+      allow update: if isOwner(resource.data.owner_id) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['is_read']);
+      allow create, delete: if false;
+    }
+
+    // Approver PIN lockouts: server only (the default deny covers it).
+    // Billing history (subscription events and paid invoices), written only by the Razorpay webhook.
+    // The owner reads their own rows; nobody writes from the browser.
+    // Payment attempts (prepaid links): the owner reads their own; super admins read all. Written by the server only.
+    match /billing_payments/{referenceId} {
+      allow read: if isOwner(resource.data.owner_uid) || isSuperAdmin();
+      allow write: if false;
+    }
+
+    match /billing_ledger/{entryId} {
+      allow read: if isOwner(resource.data.owner_uid) || isSuperAdmin();
+      allow write: if false;
+    }
+
+    // Admin audit trail: super admins can append and read; nobody can edit or erase it.
+    match /admin_audit/{entryId} {
+      allow create, read: if isSuperAdmin();
+      allow update, delete: if false;
+    }
+
+    // Platform-wide announcement shown to every signed-in outlet; only super admins publish.
+    match /system/{docId} {
+      allow read: if isSignedIn();
+      allow write: if isSuperAdmin();
+    }
+
+    // Default deny everything else.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
+
