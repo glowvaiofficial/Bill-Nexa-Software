@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { BrandMark } from '@/components/site/Site';
+import { BrandMark, Wordmark } from '@/components/site/Site';
 import { CheckCircle2, LogOut } from 'lucide-react';
 import { useAppState } from '@/lib/store';
 import { auth } from '@/lib/firebase';
@@ -44,10 +44,12 @@ const EMPTY: Form = {
 };
 
 const inputClass = (bad: boolean) =>
-  `w-full px-3.5 py-2.5 bg-gray-50 border rounded-xl text-sm font-semibold text-[#111827] focus:bg-white focus:outline-none focus:ring-2 transition-colors ${
-    bad ? 'border-red-400 focus:border-red-500 focus:ring-red-100' : 'border-gray-300 focus:border-[#2563EB] focus:ring-blue-100'
+  `w-full rounded-xl border-[1.5px] bg-white px-3.5 py-3 text-[15px] font-semibold text-nx-ink outline-none transition-shadow ${
+    bad ? 'border-nx-coral focus:shadow-[3px_3px_0_#FF5C5C]' : 'border-nx-ink focus:shadow-[3px_3px_0_#3347FF]'
   }`;
-const labelClass = 'block text-xs font-bold text-gray-800 mb-1.5';
+const labelClass = 'mb-1.5 block text-[13.5px] font-bold text-nx-ink';
+
+const STEPS = ['Owner', 'Business', 'Orders and tables', 'Payments and printing'];
 
 export default function OnboardingPage() {
   const router = useRouter();
@@ -173,32 +175,40 @@ export default function OnboardingPage() {
   const invalidAttr = (k: SetupField) => (bad(k) ? 'true' : undefined);
 
   return (
-    <div className="min-h-screen bg-gray-50/60 font-sans text-[#111827] flex flex-col items-center py-10 px-4 sm:px-6">
-      <div className="w-full max-w-2xl space-y-3 text-center">
-        <div className="inline-flex items-center space-x-2">
-          <BrandMark size={44} />
-          <span className="font-black text-xl text-[#111827]">Bill Nexa</span>
-        </div>
-        <h1 className="text-2xl font-black text-[#111827]">{editing ? 'Edit your outlet details' : 'Set up your outlet'}</h1>
-        <p className="mx-auto max-w-xl text-sm font-semibold text-gray-700">
-          These details appear on every bill, KOT and your public ordering page. The FSSAI number, UPI ID and paper width are needed to print correct bills.
-        </p>
-        <div className="mx-auto max-w-md">
-          <div className="flex items-center justify-between text-xs font-bold text-gray-700">
-            <span>{doneCount} of {REQUIRED_FIELDS.length} required details done</span>
-            <span>{Math.round((doneCount / REQUIRED_FIELDS.length) * 100)}%</span>
+    <div className="nx-site nx-gridbg min-h-screen">
+      <div className="mx-auto grid max-w-[1180px] gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[340px_1fr] lg:gap-12 lg:py-12">
+        <aside className="lg:sticky lg:top-10 lg:self-start">
+          <div className="flex items-center gap-3">
+            <BrandMark size={42} />
+            <Wordmark />
           </div>
-          <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-gray-200">
-            <div className="h-full rounded-full bg-[#2563EB] transition-all" style={{ width: `${(doneCount / REQUIRED_FIELDS.length) * 100}%` }} />
+          <h1 className="mt-8 text-[clamp(30px,3.6vw,44px)] font-extrabold leading-[1.02]">{editing ? 'Edit your outlet details' : 'Set up your outlet'}</h1>
+          <p className="mt-4 text-[15.5px] leading-relaxed text-nx-ink/75">
+            These details appear on every bill, KOT and your public ordering page. The FSSAI number, UPI ID and paper width are needed to print correct bills.
+          </p>
+          <div className="nx-card mt-7 p-5">
+            <div className="flex items-center justify-between text-[13px] font-bold">
+              <span>{doneCount} of {REQUIRED_FIELDS.length} required details done</span>
+              <span className="rounded-md bg-nx-gold px-2 py-0.5">{Math.round((doneCount / REQUIRED_FIELDS.length) * 100)}%</span>
+            </div>
+            <div className="mt-3 h-3 w-full overflow-hidden rounded-md border-[1.5px] border-nx-ink bg-nx-canvas">
+              <div className="h-full bg-nx-blue transition-all" style={{ width: `${(doneCount / REQUIRED_FIELDS.length) * 100}%` }} />
+            </div>
+            <ol className="mt-5 hidden space-y-2.5 lg:block">
+              {STEPS.map((t, i) => (
+                <li key={t} className="flex items-center gap-3 text-[14.5px] font-semibold">
+                  <span className="grid h-7 w-7 place-items-center rounded-lg bg-nx-ink text-[13px] font-bold text-nx-gold">{i + 1}</span>{t}
+                </li>
+              ))}
+            </ol>
           </div>
-        </div>
-      </div>
+        </aside>
 
-      <form onSubmit={handleSubmit} noValidate className="mt-7 w-full max-w-2xl space-y-6 rounded-3xl border border-gray-200 bg-white px-6 py-7 shadow-xl sm:px-8">
-        {error && <div className="rounded-2xl border-2 border-red-400 bg-red-50 p-3.5 text-sm font-bold text-red-800" role="alert">{error}</div>}
+      <form onSubmit={handleSubmit} noValidate className="nx-card w-full space-y-8 px-5 py-7 sm:px-8 sm:py-9">
+        {error && <div className="rounded-xl border-[1.5px] border-nx-ink bg-nx-coral-tint p-3.5 text-sm font-bold text-nx-ink" role="alert">{error}</div>}
 
         <section className="space-y-4">
-          <h2 className="border-b border-gray-100 pb-2 text-sm font-black text-[#111827]">1. Owner</h2>
+          <h2 className="flex items-center gap-3 border-b-[1.5px] border-nx-ink pb-3 text-[19px] font-bold"><span className="grid h-8 w-8 place-items-center rounded-lg bg-nx-ink text-[14px] text-nx-gold">1</span>Owner</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label className={labelClass} htmlFor="owner_name">Your name *</label>
@@ -219,7 +229,7 @@ export default function OnboardingPage() {
         </section>
 
         <section className="space-y-4">
-          <h2 className="border-b border-gray-100 pb-2 text-sm font-black text-[#111827]">2. Business</h2>
+          <h2 className="flex items-center gap-3 border-b-[1.5px] border-nx-ink pb-3 text-[19px] font-bold"><span className="grid h-8 w-8 place-items-center rounded-lg bg-nx-ink text-[14px] text-nx-gold">2</span>Business</h2>
           <div>
             <label className={labelClass} htmlFor="restaurant_name">Restaurant or shop name *</label>
             <input id="restaurant_name" data-invalid={invalidAttr('restaurant_name')} className={inputClass(bad('restaurant_name'))} value={form.restaurant_name} onChange={(e) => setField('restaurant_name', e.target.value)} onBlur={() => touch('restaurant_name')} placeholder="e.g. Sathveek Biryani House" />
@@ -268,14 +278,14 @@ export default function OnboardingPage() {
         </section>
 
         <section className="space-y-4">
-          <h2 className="border-b border-gray-100 pb-2 text-sm font-black text-[#111827]">3. Orders and tables</h2>
+          <h2 className="flex items-center gap-3 border-b-[1.5px] border-nx-ink pb-3 text-[19px] font-bold"><span className="grid h-8 w-8 place-items-center rounded-lg bg-nx-ink text-[14px] text-nx-gold">3</span>Orders and tables</h2>
           <fieldset data-invalid={invalidAttr('order_types')}>
             <legend className={labelClass}>How do you take orders? *</legend>
             <div className="flex flex-wrap gap-2">
               {ORDER_TYPES.map((o) => {
                 const on = form.order_types.includes(o.id);
                 return (
-                  <label key={o.id} className={`flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm font-bold ${on ? 'border-[#2563EB] bg-blue-50 text-[#1D4ED8]' : 'border-gray-300 bg-white text-gray-800'}`}>
+                  <label key={o.id} className={`flex cursor-pointer items-center gap-2 rounded-xl border-[1.5px] px-4 py-2.5 text-sm font-bold ${on ? 'border-nx-ink bg-nx-blue text-white' : 'border-nx-ink bg-white text-nx-ink hover:bg-nx-gold-tint'}`}>
                     <input type="checkbox" className="sr-only" checked={on} onChange={() => toggleOrderType(o.id)} />
                     {on ? '✓ ' : ''}{o.label}
                   </label>
@@ -287,19 +297,19 @@ export default function OnboardingPage() {
           <div className="max-w-xs">
             <label className={labelClass} htmlFor="table_count">Number of tables *</label>
             <input id="table_count" type="number" min={0} max={999} inputMode="numeric" data-invalid={invalidAttr('table_count')} className={inputClass(bad('table_count'))} value={form.table_count} onChange={(e) => setField('table_count', e.target.value)} onBlur={() => touch('table_count')} placeholder="0 if you have none" />
-            <p className="mt-1 text-xs text-gray-700">Enter 0 for takeaway or delivery only. You can change tables later on the floor plan.</p>
+            <p className="mt-1 text-[12.5px] text-nx-ink/65">Enter 0 for takeaway or delivery only. You can change tables later on the floor plan.</p>
             <Err k="table_count" />
           </div>
         </section>
 
         <section className="space-y-4">
-          <h2 className="border-b border-gray-100 pb-2 text-sm font-black text-[#111827]">4. Payments and printing</h2>
+          <h2 className="flex items-center gap-3 border-b-[1.5px] border-nx-ink pb-3 text-[19px] font-bold"><span className="grid h-8 w-8 place-items-center rounded-lg bg-nx-ink text-[14px] text-nx-gold">4</span>Payments and printing</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label className={labelClass} htmlFor="upi_id">UPI ID *</label>
               <input id="upi_id" data-invalid={invalidAttr('upi_id')} className={inputClass(bad('upi_id'))} value={form.upi_id} onChange={(e) => setField('upi_id', e.target.value.trim())} onBlur={() => touch('upi_id')} placeholder="shop@okaxis" autoComplete="off" />
               <Err k="upi_id" />
-              <p className="mt-1 text-xs text-gray-700">Printed as a QR code on every bill so customers can pay you directly.</p>
+              <p className="mt-1 text-[12.5px] text-nx-ink/65">Printed as a QR code on every bill so customers can pay you directly.</p>
             </div>
             <div>
               <label className={labelClass} htmlFor="paper_width">Printer paper width *</label>
@@ -307,31 +317,28 @@ export default function OnboardingPage() {
                 {PAPER_WIDTHS.map((w) => <option key={w} value={w}>{w}{w === '80mm' ? ' (most common)' : ''}</option>)}
               </select>
               <Err k="paper_width" />
-              <p className="mt-1 text-xs text-gray-700">Check the roll on your printer. This is the default for this device.</p>
+              <p className="mt-1 text-[12.5px] text-nx-ink/65">Check the roll on your printer. This is the default for this device.</p>
             </div>
           </div>
         </section>
 
-        <button
-          type="submit"
-          disabled={saving}
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#2563EB] text-sm font-bold text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
-        >
+        <button type="submit" disabled={saving} className="nx-btn nx-btn-primary w-full disabled:cursor-not-allowed disabled:opacity-60">
           {saving ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" /> : <CheckCircle2 className="h-4 w-4" />}
           <span>{saving ? 'Saving your outlet…' : editing ? 'Save changes' : 'Save and open my workspace'}</span>
         </button>
 
         {!submitted && missing.length > 0 && (
-          <p className="text-center text-xs font-semibold text-gray-700">Still to do: {missing.map((k) => FIELD_LABEL[k]).join(', ')}.</p>
+          <p className="text-center text-[13px] font-semibold text-nx-ink/75">Still to do: {missing.map((k) => FIELD_LABEL[k]).join(', ')}.</p>
         )}
 
-        <div className="flex items-center justify-between border-t border-gray-100 pt-4 text-xs text-gray-700">
+        <div className="flex items-center justify-between border-t border-nx-line pt-4 text-[13px] text-nx-ink/70">
           <span>Signed in as {form.email || userProfile?.email}</span>
-          <button type="button" onClick={() => logoutUser()} className="inline-flex cursor-pointer items-center gap-1 font-bold text-gray-800 hover:text-[#111827]">
+          <button type="button" onClick={() => logoutUser()} className="inline-flex cursor-pointer items-center gap-1 font-bold text-nx-ink hover:text-nx-blue">
             <LogOut className="h-3.5 w-3.5" /> Sign out
           </button>
         </div>
       </form>
+      </div>
     </div>
   );
 }
