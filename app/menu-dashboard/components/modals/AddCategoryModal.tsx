@@ -40,12 +40,12 @@ export const AddCategoryModal: React.FC<AddCategoryModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white border border-[#E5E7EB] rounded-2xl max-w-sm w-full p-6 shadow-xl space-y-4 font-sans">
+      <div className="bg-white border border-gray-200 rounded-2xl max-w-sm w-full p-6 shadow-xl space-y-4 font-sans">
         
         {/* Title & Close */}
-        <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-3">
-          <h3 className="font-bold text-base text-[#111827]">Create New Category</h3>
-          <button onClick={onClose} className="text-[#9CA3AF] hover:text-[#111827]">
+        <div className="flex items-center justify-between border-b border-gray-200 pb-3">
+          <h3 className="font-bold text-base text-nx-ink">Create New Category</h3>
+          <button onClick={onClose} className="text-gray-400 hover:text-nx-ink">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -53,7 +53,7 @@ export const AddCategoryModal: React.FC<AddCategoryModalProps> = ({
         {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-[#4B5563] mb-1">
+            <label className="block text-xs font-semibold text-gray-600 mb-1">
               Category Name
             </label>
             <input
@@ -62,7 +62,7 @@ export const AddCategoryModal: React.FC<AddCategoryModalProps> = ({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. STARTERS, DESSERTS..."
-              className="w-full px-3 py-2 bg-white border border-[#D1D5DB] rounded-md text-sm text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#2563EB] uppercase font-semibold"
+              className="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-sm text-nx-ink focus:outline-none focus:ring-2 focus:ring-nx-blue uppercase font-semibold"
             />
           </div>
 
@@ -70,14 +70,14 @@ export const AddCategoryModal: React.FC<AddCategoryModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 bg-white border border-[#E5E7EB] rounded-xl text-xs font-semibold text-[#4B5563] hover:bg-gray-50"
+              className="px-4 py-2 bg-white border border-gray-200 rounded-xl text-xs font-semibold text-gray-600 hover:bg-gray-50"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="px-4 py-2 bg-[#2563EB] text-white rounded-xl text-xs font-bold hover:bg-blue-700 transition-colors shadow-xs disabled:opacity-60 disabled:cursor-not-allowed"
+              className="px-4 py-2 bg-nx-blue text-white rounded-xl text-xs font-bold hover:bg-blue-700 transition-colors shadow-xs disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {saving ? 'Saving…' : 'Create Category'}
             </button>

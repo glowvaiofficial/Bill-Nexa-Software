@@ -46,7 +46,7 @@ export function StockCountCard() {
 
   return (
     <section className="space-y-3 rounded-2xl border border-gray-200 bg-white p-5">
-      <h2 className="text-base font-black text-[#111827]">Stock count</h2>
+      <h2 className="text-base font-black text-nx-ink">Stock count</h2>
       <p className="text-xs font-semibold text-gray-700">
         Count the tracked items on the shelf. The next count is checked against the last count minus what was sold in between.
       </p>
@@ -81,7 +81,7 @@ export function StockCountCard() {
         </ul>
       )}
       {tracked.length > 0 && (
-        <button type="button" onClick={submit} disabled={busy} className="rounded-xl bg-[#2563EB] px-4 py-2 text-sm font-bold text-white hover:bg-blue-700 disabled:opacity-50 cursor-pointer">
+        <button type="button" onClick={submit} disabled={busy} className="rounded-xl bg-nx-blue px-4 py-2 text-sm font-bold text-white hover:bg-blue-700 disabled:opacity-50 cursor-pointer">
           {busy ? 'Saving…' : 'Save stock count'}
         </button>
       )}

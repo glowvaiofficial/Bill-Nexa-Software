@@ -87,10 +87,10 @@ export default function CampaignsPage() {
   const removeCampaign = (c: Campaign) => { if (confirm(`Delete "${c.title}"?`)) deleteDoc(doc(db, 'campaigns', c.id)); };
 
   const active = campaigns.find((c) => c.id === activeId) || null;
-  const field = 'w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-[#C8102E] focus:outline-none';
+  const field = 'w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-nx-blue focus:outline-none';
 
   return (
-    <div className="space-y-6 font-sans text-[#111827]">
+    <div className="space-y-6 font-sans text-nx-ink">
       <div className="border-b border-gray-200 pb-5">
         <h1 className="text-xl font-bold">WhatsApp Campaigns</h1>
         <p className="text-xs text-gray-500">Send an offer to your regulars. Each message opens in WhatsApp with the text filled in, and you tap send. Only message customers who have agreed to hear from you.</p>
@@ -114,7 +114,7 @@ export default function CampaignsPage() {
               <p className="font-semibold">{audience.length} recipient{audience.length === 1 ? '' : 's'}</p>
               {audience[0] && <p className="mt-1 text-xs text-gray-600">Preview: “{fill(message, { name: audience[0].name, points: audience[0].points }, outlet)}”</p>}
             </div>
-            <button type="button" onClick={saveCampaign} className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white">Save campaign</button>
+            <button type="button" onClick={saveCampaign} className="inline-flex items-center gap-2 rounded-xl bg-nx-blue px-4 py-2.5 text-sm font-semibold text-white">Save campaign</button>
           </div>
 
           <div className="rounded-2xl border border-gray-200 p-5">
@@ -163,7 +163,7 @@ export default function CampaignsPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => markSent(active, r.phone)}
-                      className="inline-flex items-center gap-2 rounded-xl bg-[#16A34A] px-3 py-2 text-sm font-semibold text-white"
+                      className="inline-flex items-center gap-2 rounded-xl bg-green-600 px-3 py-2 text-sm font-semibold text-white"
                     >
                       <MessageCircle className="h-4 w-4" />Send on WhatsApp
                     </a>

@@ -23,7 +23,7 @@ export const ConfirmReplaceMenuModal: React.FC<ConfirmReplaceMenuModalProps> = (
   return (
     <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
       <div 
-        className="bg-white rounded-2xl max-w-md w-full p-6 space-y-5 shadow-2xl animate-in zoom-in-95 duration-150 font-sans border border-[#E5E7EB]"
+        className="bg-white rounded-2xl max-w-md w-full p-6 space-y-5 shadow-2xl animate-in zoom-in-95 duration-150 font-sans border border-gray-200"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="w-12 h-12 rounded-full bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center">
@@ -31,15 +31,15 @@ export const ConfirmReplaceMenuModal: React.FC<ConfirmReplaceMenuModalProps> = (
         </div>
 
         <div className="space-y-2">
-          <h3 className="text-lg font-bold text-[#111827]">Replace {menuCard}?</h3>
-          <p className="text-xs text-[#4B5563] leading-relaxed">
+          <h3 className="text-lg font-bold text-nx-ink">Replace {menuCard}?</h3>
+          <p className="text-xs text-gray-600 leading-relaxed">
             This replaces items in {menuCard} only. Your other menu cards and their items will stay unchanged.
           </p>
         </div>
 
-        <div className="bg-[#F9FAFB] p-3 rounded-xl border border-[#E5E7EB] text-xs text-[#6B7280] space-y-1">
-          <div className="font-semibold text-[#111827] flex items-center space-x-1.5">
-            <Layers className="w-4 h-4 text-[#2563EB]" />
+        <div className="bg-gray-50 p-3 rounded-xl border border-gray-200 text-xs text-gray-500 space-y-1">
+          <div className="font-semibold text-nx-ink flex items-center space-x-1.5">
+            <Layers className="w-4 h-4 text-nx-blue" />
             <span>Other menu cards stay intact</span>
           </div>
           <p>
@@ -51,7 +51,7 @@ export const ConfirmReplaceMenuModal: React.FC<ConfirmReplaceMenuModalProps> = (
           <button
             type="button"
             onClick={onKeepPastMenu}
-            className="w-full py-2.5 bg-[#2563EB] text-white rounded-xl text-xs font-bold hover:bg-blue-700 transition-colors shadow-xs flex items-center justify-center space-x-2 cursor-pointer"
+            className="w-full py-2.5 bg-nx-blue text-white rounded-xl text-xs font-bold hover:bg-blue-700 transition-colors shadow-xs flex items-center justify-center space-x-2 cursor-pointer"
           >
             <Layers className="w-4 h-4" />
             <span>Keep Existing Items and Add</span>

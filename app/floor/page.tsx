@@ -115,10 +115,10 @@ export default function FloorPage() {
     }
   };
 
-  const field = 'rounded-xl border border-gray-300 px-3 py-2 text-sm focus:border-[#C8102E] focus:outline-none';
+  const field = 'rounded-xl border border-gray-300 px-3 py-2 text-sm focus:border-nx-blue focus:outline-none';
 
   return (
-    <div className="space-y-6 font-sans text-[#111827]">
+    <div className="space-y-6 font-sans text-nx-ink">
       <div className="flex flex-col gap-4 border-b border-gray-200 pb-5 md:flex-row md:items-end md:justify-between">
         <div>
           <h1 className="text-xl font-bold">Floor Plan</h1>
@@ -133,7 +133,7 @@ export default function FloorPage() {
 
       <div className="flex flex-wrap gap-2">
         {sections.map((s) => (
-          <button key={s} type="button" onClick={() => setSection(s)} className={`rounded-full px-4 py-1.5 text-sm font-semibold ${section === s ? 'bg-[#2563EB] text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}>{s}</button>
+          <button key={s} type="button" onClick={() => setSection(s)} className={`rounded-full px-4 py-1.5 text-sm font-semibold ${section === s ? 'bg-nx-blue text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}>{s}</button>
         ))}
       </div>
 
@@ -148,7 +148,7 @@ export default function FloorPage() {
               <div key={t.id} className="flex flex-col gap-2">
                 <button type="button" onClick={() => openTable(t)} className={`flex min-h-[132px] flex-1 flex-col justify-between rounded-2xl border-2 p-4 text-left transition hover:-translate-y-0.5 ${STATUS_STYLE[st]}`}>
                   <div className="flex items-start justify-between">
-                    <span className="font-display text-3xl">{t.table_number}</span>
+                    <span className="font-head text-3xl">{t.table_number}</span>
                     <span className="flex items-center gap-1 text-xs"><Users className="h-3.5 w-3.5" />{t.seats || 4}</span>
                   </div>
                   <div>
@@ -177,7 +177,7 @@ export default function FloorPage() {
               <input value={newSeats} onChange={(e) => setNewSeats(e.target.value.replace(/\D/g, ''))} placeholder="Seats" className={field} inputMode="numeric" />
             </div>
             {error && <p className="text-sm text-red-600">{error}</p>}
-            <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white"><Plus className="h-4 w-4" />Add table</button>
+            <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-nx-blue px-4 py-2.5 text-sm font-semibold text-white"><Plus className="h-4 w-4" />Add table</button>
           </form>
           <div className="rounded-2xl border border-gray-200 p-5">
             <p className="text-[11px] font-bold uppercase tracking-wide text-gray-500">Tables ({tables.length})</p>

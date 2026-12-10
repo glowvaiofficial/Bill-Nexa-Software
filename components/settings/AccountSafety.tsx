@@ -115,9 +115,9 @@ export function AccountSafety() {
   };
 
   return (
-    <div className="bg-white border border-[#E5E7EB] rounded-2xl p-6 shadow-xs space-y-5">
-      <div className="border-b border-[#E5E7EB] pb-3">
-        <h2 className="flex items-center gap-2 font-bold text-base text-[#111827]"><ShieldCheck className="h-5 w-5 text-[#2563EB]" /> Your Data & Account</h2>
+    <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-xs space-y-5">
+      <div className="border-b border-gray-200 pb-3">
+        <h2 className="flex items-center gap-2 font-bold text-base text-nx-ink"><ShieldCheck className="h-5 w-5 text-nx-blue" /> Your Data & Account</h2>
         <p className="text-xs text-gray-500">Keep a copy of your outlet&apos;s data, and sign out of devices you no longer use.</p>
       </div>
 
@@ -126,7 +126,7 @@ export function AccountSafety() {
           <p className="text-xs font-bold text-gray-900">Download a full backup</p>
           <p className="text-[11px] text-gray-500">A JSON file with your orders, menu, customers, stock, expenses, loyalty and campaigns. Staff PINs are not included.</p>
         </div>
-        <button type="button" onClick={downloadBackup} disabled={backingUp} className="flex shrink-0 items-center gap-2 rounded-xl bg-[#2563EB] px-4 py-2 text-xs font-bold text-white hover:bg-blue-700 disabled:opacity-60 cursor-pointer">
+        <button type="button" onClick={downloadBackup} disabled={backingUp} className="flex shrink-0 items-center gap-2 rounded-xl bg-nx-blue px-4 py-2 text-xs font-bold text-white hover:bg-blue-700 disabled:opacity-60 cursor-pointer">
           {backingUp ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
           {backingUp ? 'Preparing…' : 'Download backup'}
         </button>

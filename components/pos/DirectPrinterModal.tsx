@@ -98,7 +98,7 @@ export const DirectPrinterModal: React.FC<DirectPrinterModalProps> = ({ isOpen, 
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 select-none font-sans text-xs">
-      <div className="bg-white border border-[#E5E7EB] rounded-2xl max-w-md w-full p-5 shadow-2xl relative space-y-4">
+      <div className="bg-white border border-gray-200 rounded-2xl max-w-md w-full p-5 shadow-2xl relative space-y-4">
         
         {/* Header */}
         <div className="flex items-center justify-between border-b border-gray-100 pb-3">
@@ -107,7 +107,7 @@ export const DirectPrinterModal: React.FC<DirectPrinterModalProps> = ({ isOpen, 
               <Zap className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-extrabold text-sm text-[#111827]">Direct Web Hardware Printer</h3>
+              <h3 className="font-extrabold text-sm text-nx-ink">Direct Web Hardware Printer</h3>
               <p className="text-[10px] text-gray-500">Driverless • Watermark-Free • 0.05s Speed</p>
             </div>
           </div>

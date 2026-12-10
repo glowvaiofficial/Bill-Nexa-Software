@@ -212,14 +212,14 @@ export default function BillingPage() {
   return (
     <div className="max-w-4xl space-y-6">
       <div>
-        <h1 className="text-2xl font-black text-[#111827]">Billing plan</h1>
+        <h1 className="text-2xl font-black text-nx-ink">Billing plan</h1>
         <p className="text-sm text-gray-700">Pay for the months you need. Extra months are added to the end of your paid period.</p>
       </div>
 
       {missing.length > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-amber-400 bg-amber-50 px-4 py-3 text-sm">
           <span className="font-bold text-amber-900">Finish your outlet details to pay: {missing.join(', ')}.</span>
-          <Link href="/onboarding" className="rounded-xl bg-[#2563EB] px-4 py-2 text-xs font-bold text-white hover:bg-blue-700">Complete details</Link>
+          <Link href="/onboarding" className="rounded-xl bg-nx-blue px-4 py-2 text-xs font-bold text-white hover:bg-blue-700">Complete details</Link>
         </div>
       )}
 
@@ -242,7 +242,7 @@ export default function BillingPage() {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-gray-700">Current plan</p>
-            <h2 className="text-xl font-black text-[#111827]">{view.planName}</h2>
+            <h2 className="text-xl font-black text-nx-ink">{view.planName}</h2>
             <p className="mt-1 text-sm text-gray-700">{view.statusLine}</p>
           </div>
           <span className={`rounded-full border px-3 py-1 text-xs font-bold ${BADGE[payment]}`}>{PAYMENT_LABEL[payment]}</span>
@@ -282,7 +282,7 @@ export default function BillingPage() {
 
       {attempts.length > 0 && (
         <section className="space-y-3 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-          <h2 className="text-base font-black text-[#111827]">Your payment attempts</h2>
+          <h2 className="text-base font-black text-nx-ink">Your payment attempts</h2>
           <ul className="divide-y divide-gray-100">
             {attempts.map((a) => {
               const stamp = a.paid_at || a.created_at;
@@ -300,11 +300,11 @@ export default function BillingPage() {
               return (
                 <li key={a.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
                   <div>
-                    <p className="text-sm font-bold text-[#111827]">{what}</p>
+                    <p className="text-sm font-bold text-nx-ink">{what}</p>
                     <p className={'text-sm ' + tone}>{line}</p>
                   </div>
                   {(a.status === 'created' || a.status === 'partial') && a.short_url && (
-                    <a href={a.short_url} className="rounded-xl bg-[#2563EB] px-4 py-2 text-xs font-bold text-white hover:bg-blue-700">Continue to payment</a>
+                    <a href={a.short_url} className="rounded-xl bg-nx-blue px-4 py-2 text-xs font-bold text-white hover:bg-blue-700">Continue to payment</a>
                   )}
                   {(a.status === 'created' || a.status === 'partial') && (
                     <button
@@ -327,7 +327,7 @@ export default function BillingPage() {
       {/* Pay for months */}
       <section className="space-y-4 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
         <div>
-          <h2 className="text-base font-black text-[#111827]">Pay for more months</h2>
+          <h2 className="text-base font-black text-nx-ink">Pay for more months</h2>
           <p className="text-sm text-gray-700">One payment on Razorpay. You are sent back here once it is done, and then straight into the software.</p>
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -337,12 +337,12 @@ export default function BillingPage() {
               type="button"
               disabled={!!busy || missing.length > 0}
               onClick={() => pay(o.months)}
-              className="cursor-pointer rounded-xl border-2 border-[#2563EB] bg-white px-4 py-4 text-left hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-60"
+              className="cursor-pointer rounded-xl border-2 border-nx-blue bg-white px-4 py-4 text-left hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              <span className="block text-xs font-bold uppercase tracking-wider text-[#2563EB]">{o.label}</span>
-              <span className="block text-2xl font-black text-[#111827]">₹{o.price.toLocaleString('en-IN')}</span>
+              <span className="block text-xs font-bold uppercase tracking-wider text-nx-blue">{o.label}</span>
+              <span className="block text-2xl font-black text-nx-ink">₹{o.price.toLocaleString('en-IN')}</span>
               <span className="mt-1 block text-xs text-gray-700">{o.note}</span>
-              <span className="mt-3 block text-sm font-bold text-[#2563EB]">{busy === String(o.months) ? 'Opening Razorpay…' : 'Pay on Razorpay →'}</span>
+              <span className="mt-3 block text-sm font-bold text-nx-blue">{busy === String(o.months) ? 'Opening Razorpay…' : 'Pay on Razorpay →'}</span>
             </button>
           ))}
         </div>
@@ -358,7 +358,7 @@ function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-xl border border-gray-100 bg-gray-50 px-3 py-2">
       <dt className="text-xs font-bold uppercase tracking-wider text-gray-700">{label}</dt>
-      <dd className="font-semibold text-[#111827]">{value}</dd>
+      <dd className="font-semibold text-nx-ink">{value}</dd>
     </div>
   );
 }

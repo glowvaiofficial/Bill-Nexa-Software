@@ -101,7 +101,7 @@ export default function SalesReportsPage() {
 
   const sectionHead = (icon: React.ReactNode, title: string) => (
     <div>
-      <h2 className="text-sm font-bold text-[#2563EB] flex items-center space-x-1.5">
+      <h2 className="text-sm font-bold text-nx-blue flex items-center space-x-1.5">
         {icon}
         <span>{title}</span>
       </h2>
@@ -113,26 +113,26 @@ export default function SalesReportsPage() {
     <div className="space-y-4 bg-white min-h-screen pb-16 font-sans">
 
       {/* HEADER */}
-      <div className="flex items-center space-x-3 border-b border-[#E5E7EB] pb-3">
-        <h1 className="text-xl font-bold text-[#111827]">Sales Reports</h1>
+      <div className="flex items-center space-x-3 border-b border-gray-200 pb-3">
+        <h1 className="text-xl font-bold text-nx-ink">Sales Reports</h1>
       </div>
 
       {/* SECTION 1 — PERIOD */}
-      <div className="bg-[#F9FAFB] rounded-xl p-4 border border-[#E5E7EB] space-y-3">
-        <h2 className="text-sm font-bold text-[#2563EB] flex items-center space-x-1.5">
+      <div className="bg-gray-50 rounded-xl p-4 border border-gray-200 space-y-3">
+        <h2 className="text-sm font-bold text-nx-blue flex items-center space-x-1.5">
           <FileText className="w-4 h-4" />
           <span>Sales Report Period</span>
         </h2>
         <div className="bg-blue-50/80 rounded-xl p-3 border border-blue-100 space-y-2">
-          <label htmlFor="period" className="flex items-center space-x-1 text-xs font-bold text-[#111827]">
-            <Calendar className="w-3.5 h-3.5 text-[#2563EB]" />
+          <label htmlFor="period" className="flex items-center space-x-1 text-xs font-bold text-nx-ink">
+            <Calendar className="w-3.5 h-3.5 text-nx-blue" />
             <span>Select Period</span>
           </label>
           <select
             id="period"
             value={period}
             onChange={(e) => { setPeriod(e.target.value as PeriodKey); setChartChoice(null); }}
-            className="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-xs font-semibold text-[#111827] focus:outline-none cursor-pointer"
+            className="w-full bg-white border border-gray-300 rounded-lg px-3 py-2 text-xs font-semibold text-nx-ink focus:outline-none cursor-pointer"
           >
             {PERIODS.map((p) => <option key={p} value={p}>{p}</option>)}
           </select>
@@ -157,14 +157,14 @@ export default function SalesReportsPage() {
       </div>
 
       {/* SECTION 2 — SALES CHART CARD */}
-      <div className="bg-white rounded-xl border border-[#E5E7EB] p-4 shadow-xs space-y-3">
+      <div className="bg-white rounded-xl border border-gray-200 p-4 shadow-xs space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-2">
-            <BarChart2 className="w-5 h-5 text-[#2563EB]" />
-            <h2 className="text-lg font-bold text-[#111827]">Sales Chart</h2>
+            <BarChart2 className="w-5 h-5 text-nx-blue" />
+            <h2 className="text-lg font-bold text-nx-ink">Sales Chart</h2>
           </div>
 
-          <div className="flex items-center space-x-1 p-1 bg-[#F3F4F6] rounded-lg" role="group" aria-label="Chart grouping">
+          <div className="flex items-center space-x-1 p-1 bg-gray-100 rounded-lg" role="group" aria-label="Chart grouping">
             {CHART_MODES.map((mode) => (
               <button
                 key={mode.key}
@@ -172,7 +172,7 @@ export default function SalesReportsPage() {
                 aria-pressed={chartMode === mode.key}
                 onClick={() => setChartChoice(mode.key)}
                 className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                  chartMode === mode.key ? 'bg-[#2563EB] text-white shadow-xs' : 'text-gray-500 hover:text-gray-900'
+                  chartMode === mode.key ? 'bg-nx-blue text-white shadow-xs' : 'text-gray-500 hover:text-gray-900'
                 }`}
               >
                 {mode.label}
@@ -183,7 +183,7 @@ export default function SalesReportsPage() {
         <p className="text-[11px] text-gray-500">{label}</p>
 
         <div className="flex items-center justify-between pt-1">
-          <div className="text-sm font-bold text-[#2563EB]">Total: {money(summary.grandTotal)}</div>
+          <div className="text-sm font-bold text-nx-blue">Total: {money(summary.grandTotal)}</div>
           <div className="text-xs font-bold text-amber-600">Avg per bill: {money(summary.average)}</div>
         </div>
 
@@ -203,30 +203,30 @@ export default function SalesReportsPage() {
       </div>
 
       {/* SECTION 3 — SALES SUMMARY CARD */}
-      <div className="bg-white rounded-xl border border-[#E5E7EB] p-4 shadow-xs space-y-3">
+      <div className="bg-white rounded-xl border border-gray-200 p-4 shadow-xs space-y-3">
         {sectionHead(<DollarSign className="w-4 h-4" />, 'Sales Summary')}
 
         <div className="space-y-2 text-xs">
-          <div className="flex justify-between py-1.5 border-b border-[#E5E7EB]">
+          <div className="flex justify-between py-1.5 border-b border-gray-200">
             <span className="font-semibold text-gray-700">Total Bills</span>
-            <span className="font-bold text-[#111827]">{summary.count}</span>
+            <span className="font-bold text-nx-ink">{summary.count}</span>
           </div>
-          <div className="flex justify-between py-1.5 border-b border-[#E5E7EB]">
+          <div className="flex justify-between py-1.5 border-b border-gray-200">
             <span className="font-semibold text-gray-700">Items Total</span>
-            <span className="font-bold text-[#111827]">{money(summary.subtotal)}</span>
+            <span className="font-bold text-nx-ink">{money(summary.subtotal)}</span>
           </div>
           {summary.discount > 0 && (
-            <div className="flex justify-between py-1.5 border-b border-[#E5E7EB]">
+            <div className="flex justify-between py-1.5 border-b border-gray-200">
               <span className="font-semibold text-gray-700">Discounts</span>
-              <span className="font-bold text-[#111827]">− {money(summary.discount)}</span>
+              <span className="font-bold text-nx-ink">− {money(summary.discount)}</span>
             </div>
           )}
-          <div className="flex justify-between py-1.5 border-b border-[#E5E7EB]">
+          <div className="flex justify-between py-1.5 border-b border-gray-200">
             <span className="font-semibold text-gray-700">Taxable Value (after discount)</span>
-            <span className="font-bold text-[#111827]">{money(summary.taxable)}</span>
+            <span className="font-bold text-nx-ink">{money(summary.taxable)}</span>
           </div>
 
-          <div className="py-1.5 border-b border-[#E5E7EB] space-y-1">
+          <div className="py-1.5 border-b border-gray-200 space-y-1">
             <div className="font-semibold text-gray-700">GST Breakdown</div>
             {summary.byRate.length === 0 ? (
               <p className="pl-3 text-[11px] text-gray-400">No bills in this period.</p>
@@ -237,32 +237,32 @@ export default function SalesReportsPage() {
                 <div className="flex justify-between pl-3"><span>SGST ({r.rate / 2}%)</span><span>{money(r.sgst)}</span></div>
               </div>
             ))}
-            <div className="flex justify-between font-semibold text-[#2563EB] pt-1">
+            <div className="flex justify-between font-semibold text-nx-blue pt-1">
               <span>Total GST</span>
               <span>{money(summary.tax)}</span>
             </div>
           </div>
 
           {summary.extras > 0 && (
-            <div className="flex justify-between py-1.5 border-b border-[#E5E7EB]">
+            <div className="flex justify-between py-1.5 border-b border-gray-200">
               <span className="font-semibold text-gray-700">Extra charges and service charge</span>
-              <span className="font-bold text-[#111827]">{money(summary.extras)}</span>
+              <span className="font-bold text-nx-ink">{money(summary.extras)}</span>
             </div>
           )}
           {summary.tips > 0 && (
-            <div className="flex justify-between py-1.5 border-b border-[#E5E7EB]">
+            <div className="flex justify-between py-1.5 border-b border-gray-200">
               <span className="font-semibold text-gray-700">Tips {includeTips ? '(included below)' : '(not included below)'}</span>
-              <span className="font-bold text-[#111827]">{money(summary.tips)}</span>
+              <span className="font-bold text-nx-ink">{money(summary.tips)}</span>
             </div>
           )}
           {summary.other !== 0 && (
-            <div className="flex justify-between py-1.5 border-b border-[#E5E7EB]">
+            <div className="flex justify-between py-1.5 border-b border-gray-200">
               <span className="font-semibold text-gray-700">Rounding and other</span>
-              <span className="font-bold text-[#111827]">{money(summary.other)}</span>
+              <span className="font-bold text-nx-ink">{money(summary.other)}</span>
             </div>
           )}
 
-          <div className="flex justify-between items-center py-2 pt-3 text-base font-bold text-[#2563EB]">
+          <div className="flex justify-between items-center py-2 pt-3 text-base font-bold text-nx-blue">
             <span>GRAND TOTAL</span>
             <span className="text-lg">{money(summary.grandTotal)}</span>
           </div>
@@ -270,18 +270,18 @@ export default function SalesReportsPage() {
       </div>
 
       {/* SECTION 4 — MODE-WISE BREAKDOWN CARD */}
-      <div className="bg-white rounded-xl border border-[#E5E7EB] p-4 shadow-xs space-y-3">
+      <div className="bg-white rounded-xl border border-gray-200 p-4 shadow-xs space-y-3">
         {sectionHead(<BarChart2 className="w-4 h-4" />, 'Mode-wise Breakdown')}
 
         <div className="space-y-2 text-xs">
           {channelRows.map((c) => (
-            <div key={c.key} className="flex justify-between items-center py-1.5 border-b border-[#E5E7EB]">
+            <div key={c.key} className="flex justify-between items-center py-1.5 border-b border-gray-200">
               <span className="font-medium text-gray-800">{CHANNEL_LABEL[c.key] || `📦 ${c.key}`}</span>
               <span className="text-gray-500">{c.count} bills</span>
-              <span className="font-bold text-[#2563EB]">{money(c.amount)}</span>
+              <span className="font-bold text-nx-blue">{money(c.amount)}</span>
             </div>
           ))}
-          <div className="flex justify-between items-center py-2 font-bold text-xs text-[#2563EB]">
+          <div className="flex justify-between items-center py-2 font-bold text-xs text-nx-blue">
             <span>TOTAL</span>
             <span>{summary.count} bills</span>
             <span className="text-sm">{money(summary.grandTotal)}</span>
@@ -290,19 +290,19 @@ export default function SalesReportsPage() {
       </div>
 
       {/* SECTION 5 — PAYMENT MODE-WISE BREAKDOWN CARD */}
-      <div className="bg-white rounded-xl border border-[#E5E7EB] p-4 shadow-xs space-y-3">
+      <div className="bg-white rounded-xl border border-gray-200 p-4 shadow-xs space-y-3">
         {sectionHead(<DollarSign className="w-4 h-4" />, 'Payment Mode-wise Breakdown')}
         <p className="text-[11px] text-gray-500">Money billed, tips included. Split bills are counted by each part. Credit bills are not paid yet.</p>
 
         <div className="space-y-2 text-xs">
           {summary.byPayment.length === 0 && <p className="py-2 text-gray-400">No bills in this period.</p>}
           {summary.byPayment.map((p) => (
-            <div key={p.method} className="flex justify-between py-1.5 border-b border-[#E5E7EB]">
+            <div key={p.method} className="flex justify-between py-1.5 border-b border-gray-200">
               <span className="font-medium text-gray-800">{PAYMENT_LABEL[p.method] || p.method}</span>
-              <span className="font-bold text-[#2563EB]">{money(p.amount)}</span>
+              <span className="font-bold text-nx-blue">{money(p.amount)}</span>
             </div>
           ))}
-          <div className="flex justify-between py-2 font-bold text-xs text-[#2563EB]">
+          <div className="flex justify-between py-2 font-bold text-xs text-nx-blue">
             <span>TOTAL</span>
             <span className="text-sm">{money(summary.collected)}</span>
           </div>
@@ -310,10 +310,10 @@ export default function SalesReportsPage() {
       </div>
 
       {/* SECTION 6 — TOP SELLING ITEMS CARD */}
-      <div className="bg-white rounded-xl border border-[#E5E7EB] p-4 shadow-xs space-y-3">
+      <div className="bg-white rounded-xl border border-gray-200 p-4 shadow-xs space-y-3">
         {sectionHead(<Trophy className="w-4 h-4" />, 'Top Selling Items')}
 
-        <div className="divide-y divide-[#E5E7EB]">
+        <div className="divide-y divide-gray-200">
           {displayedTopItems.map((item, index) => {
             const rank = index + 1;
             const rankBadge = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `${rank}`;
@@ -322,11 +322,11 @@ export default function SalesReportsPage() {
                 <div className="flex items-center space-x-3">
                   <span className="w-6 text-center text-sm font-bold">{rankBadge}</span>
                   <div>
-                    <div className="font-bold text-[#111827]">{item.name}</div>
+                    <div className="font-bold text-nx-ink">{item.name}</div>
                     <div className="text-[11px] text-gray-400">{item.variant}</div>
                   </div>
                 </div>
-                <div className="font-bold text-[#2563EB]">{item.qty} sold</div>
+                <div className="font-bold text-nx-blue">{item.qty} sold</div>
               </div>
             );
           })}
@@ -337,33 +337,33 @@ export default function SalesReportsPage() {
         </div>
 
         {summary.topItems.length > 3 && (
-          <button type="button" onClick={() => setShowAllTopItems(!showAllTopItems)} className="text-xs font-bold text-[#2563EB] hover:underline pt-1 cursor-pointer block">
+          <button type="button" onClick={() => setShowAllTopItems(!showAllTopItems)} className="text-xs font-bold text-nx-blue hover:underline pt-1 cursor-pointer block">
             {showAllTopItems ? 'Show Less ▲' : 'Show More ▼'}
           </button>
         )}
       </div>
 
       {/* SECTION 7 — GST DETAILS CARD */}
-      <div className="bg-white rounded-xl border border-[#E5E7EB] p-4 shadow-xs space-y-3">
-        <h2 className="text-sm font-bold text-[#2563EB] flex items-center space-x-1.5">
+      <div className="bg-white rounded-xl border border-gray-200 p-4 shadow-xs space-y-3">
+        <h2 className="text-sm font-bold text-nx-blue flex items-center space-x-1.5">
           <ClipboardList className="w-4 h-4" />
           <span>GST Details</span>
         </h2>
 
         <div className="space-y-2 text-xs">
-          <div className="flex justify-between py-1 border-b border-[#E5E7EB]">
+          <div className="flex justify-between py-1 border-b border-gray-200">
             <span className="text-gray-600 font-medium">Outlet GSTIN</span>
             <span className="font-semibold text-gray-800">{gstin || 'Not configured (add it in Settings)'}</span>
           </div>
-          <div className="flex justify-between py-1 border-b border-[#E5E7EB]">
+          <div className="flex justify-between py-1 border-b border-gray-200">
             <span className="text-gray-600 font-medium">Default GST rate</span>
             <span className="font-semibold text-gray-800">{defaultRate ? `${defaultRate}%` : '0% (none set in Settings)'}</span>
           </div>
-          <div className="flex justify-between py-1 border-b border-[#E5E7EB]">
+          <div className="flex justify-between py-1 border-b border-gray-200">
             <span className="text-gray-600 font-medium">Rates in this period</span>
             <span className="font-semibold text-gray-800">{summary.byRate.length ? summary.byRate.map((r) => `${r.rate}%`).join(', ') : 'None'}</span>
           </div>
-          <div className="flex justify-between py-1 border-b border-[#E5E7EB]">
+          <div className="flex justify-between py-1 border-b border-gray-200">
             <span className="text-gray-600 font-medium">HSN/SAC</span>
             <span className="font-semibold text-gray-800">996331 applies to restaurant service. Retail items use their own HSN.</span>
           </div>
@@ -375,12 +375,12 @@ export default function SalesReportsPage() {
       </div>
 
       {/* SECTION 8 — EXPORT OPTIONS CARD */}
-      <div className="bg-white rounded-xl border border-[#E5E7EB] p-4 shadow-xs space-y-4">
+      <div className="bg-white rounded-xl border border-gray-200 p-4 shadow-xs space-y-4">
         {sectionHead(<Download className="w-4 h-4" />, 'Export Options')}
 
-        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-xl border border-[#E5E7EB]">
+        <div className="flex items-center justify-between p-3 bg-gray-50 rounded-xl border border-gray-200">
           <div>
-            <div className="text-xs font-bold text-[#111827]">Include Tips</div>
+            <div className="text-xs font-bold text-nx-ink">Include Tips</div>
             <div className="text-[10px] text-gray-500 leading-tight">
               Add tips to the Grand Total on this page, in the CSV and in the Tax Summary. Off by default.
             </div>
@@ -391,7 +391,7 @@ export default function SalesReportsPage() {
             aria-checked={includeTips}
             aria-label="Include tips"
             onClick={() => setIncludeTips(!includeTips)}
-            className={`w-10 h-6 rounded-full p-0.5 transition-colors cursor-pointer ${includeTips ? 'bg-[#2563EB]' : 'bg-gray-300'}`}
+            className={`w-10 h-6 rounded-full p-0.5 transition-colors cursor-pointer ${includeTips ? 'bg-nx-blue' : 'bg-gray-300'}`}
           >
             <div className={`w-5 h-5 bg-white rounded-full shadow-xs transform transition-transform ${includeTips ? 'translate-x-4' : 'translate-x-0'}`} />
           </button>
@@ -399,14 +399,14 @@ export default function SalesReportsPage() {
 
         <div className="space-y-2.5">
           <div>
-            <button onClick={handleExportCSV} className="w-full py-3 bg-[#16A34A] text-white rounded-xl text-xs font-bold hover:bg-emerald-700 transition-colors shadow-xs cursor-pointer">
+            <button onClick={handleExportCSV} className="w-full py-3 bg-green-600 text-white rounded-xl text-xs font-bold hover:bg-emerald-700 transition-colors shadow-xs cursor-pointer">
               ⬇ Export to Excel (CSV)
             </button>
             <p className="text-[10px] text-gray-400 text-center mt-1">Every bill in the period, with taxable value, CGST, SGST and how it was paid</p>
           </div>
 
           <div>
-            <button onClick={handleGenerateGSTR1} className="w-full py-3 bg-[#2563EB] text-white rounded-xl text-xs font-bold hover:bg-blue-700 transition-colors shadow-xs cursor-pointer">
+            <button onClick={handleGenerateGSTR1} className="w-full py-3 bg-nx-blue text-white rounded-xl text-xs font-bold hover:bg-blue-700 transition-colors shadow-xs cursor-pointer">
               📄 GSTR-1 draft (B2CS table)
             </button>
             <p className="text-[10px] text-gray-400 text-center mt-1">
@@ -415,7 +415,7 @@ export default function SalesReportsPage() {
           </div>
 
           <div>
-            <button onClick={() => window.print()} className="w-full py-3 bg-white border border-[#2563EB] text-[#2563EB] rounded-xl text-xs font-bold hover:bg-blue-50 transition-colors cursor-pointer">
+            <button onClick={() => window.print()} className="w-full py-3 bg-white border border-nx-blue text-nx-blue rounded-xl text-xs font-bold hover:bg-blue-50 transition-colors cursor-pointer">
               🧾 Tax Summary Report
             </button>
             <p className="text-[10px] text-gray-400 text-center mt-1">Print or save as PDF to share with your accountant</p>

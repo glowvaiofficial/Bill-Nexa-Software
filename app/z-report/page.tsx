@@ -104,7 +104,7 @@ export default function ZReportPage() {
   const label = 'text-[11px] font-bold uppercase tracking-wide text-gray-500';
 
   return (
-    <div className="space-y-6 font-sans text-[#111827]">
+    <div className="space-y-6 font-sans text-nx-ink">
       <div className="flex flex-col gap-4 border-b border-gray-200 pb-5 md:flex-row md:items-end md:justify-between">
         <div>
           <h1 className="text-xl font-bold">End-of-Day Z-Report</h1>
@@ -112,8 +112,8 @@ export default function ZReportPage() {
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <input type="date" value={dateKey} onChange={(e) => setDateKey(e.target.value)} className="rounded-xl border border-gray-300 px-3 py-2 text-sm" />
-          <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-4 py-2 text-sm font-semibold text-white"><Printer className="h-4 w-4" />Print</button>
-          <a href={`https://wa.me/?text=${encodeURIComponent(whatsappText)}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-[#16A34A] px-4 py-2 text-sm font-semibold text-white"><MessageCircle className="h-4 w-4" />Share summary</a>
+          <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-2 rounded-xl bg-nx-blue px-4 py-2 text-sm font-semibold text-white"><Printer className="h-4 w-4" />Print</button>
+          <a href={`https://wa.me/?text=${encodeURIComponent(whatsappText)}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-green-600 px-4 py-2 text-sm font-semibold text-white"><MessageCircle className="h-4 w-4" />Share summary</a>
         </div>
       </div>
 

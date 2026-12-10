@@ -139,8 +139,8 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   // workspace (dashboard) rendered for a moment before the setup redirect could run.
   if (isAuthLoading || !currentUser || !userProfile) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-red-600" />
+      <div className="nx-app min-h-screen flex items-center justify-center">
+        <div className="animate-spin rounded-full h-8 w-8 border-[3px] border-nx-ink/15 border-t-nx-blue" />
       </div>
     );
   }
@@ -148,11 +148,11 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   // Account lock: a super admin freezes an outlet from /admin2006, and the outlet's app stops here.
   if (userProfile?.is_frozen && !userProfile?.is_super_admin) {
     return (
-      <div className="min-h-screen bg-[#F3EEE4] flex items-center justify-center p-6 font-sans text-[#17130F]">
+      <div className="nx-app min-h-screen flex items-center justify-center p-6 text-nx-ink">
         <div className="max-w-md w-full bg-white rounded-3xl border border-black/10 p-8 text-center space-y-5">
-          <div className="mx-auto w-14 h-14 rounded-full bg-red-50 text-[#DC2626] flex items-center justify-center"><Lock className="w-6 h-6" /></div>
-          <h1 className="font-display text-3xl">Account on hold</h1>
-          <p className="text-sm text-gray-600 leading-relaxed">This outlet&rsquo;s access is paused. Call Bill Nexa on <a href="tel:+919912799855" className="font-bold text-[#DC2626]">+91 99127 99855</a> to restore it.</p>
+          <div className="mx-auto w-14 h-14 rounded-full bg-red-50 text-red-600 flex items-center justify-center"><Lock className="w-6 h-6" /></div>
+          <h1 className="font-head text-3xl">Account on hold</h1>
+          <p className="text-sm text-gray-600 leading-relaxed">This outlet&rsquo;s access is paused. Call Bill Nexa on <a href="tel:+919912799855" className="font-bold text-red-600">+91 99127 99855</a> to restore it.</p>
         </div>
       </div>
     );
@@ -162,12 +162,12 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   if (accountStatusOf(userProfile) !== 'active' && !userProfile?.is_super_admin) {
     const status = accountStatusOf(userProfile) as Exclude<AccountStatus, 'active'>;
     return (
-      <div className="min-h-screen bg-[#F3EEE4] flex items-center justify-center p-6 font-sans text-[#17130F]">
+      <div className="nx-app min-h-screen flex items-center justify-center p-6 text-nx-ink">
         <div className="max-w-md w-full bg-white rounded-3xl border border-black/10 p-8 text-center space-y-5">
-          <div className="mx-auto w-14 h-14 rounded-full bg-red-50 text-[#DC2626] flex items-center justify-center"><Lock className="w-6 h-6" /></div>
-          <h1 className="font-display text-3xl">Account {status}</h1>
+          <div className="mx-auto w-14 h-14 rounded-full bg-red-50 text-red-600 flex items-center justify-center"><Lock className="w-6 h-6" /></div>
+          <h1 className="font-head text-3xl">Account {status}</h1>
           <p className="text-sm text-gray-600 leading-relaxed">{STATUS_MESSAGE[status]}</p>
-          <p className="text-sm text-gray-600">Call Bill Nexa on <a href="tel:+919912799855" className="font-bold text-[#DC2626]">+91 99127 99855</a>.</p>
+          <p className="text-sm text-gray-600">Call Bill Nexa on <a href="tel:+919912799855" className="font-bold text-red-600">+91 99127 99855</a>.</p>
         </div>
       </div>
     );
@@ -177,21 +177,21 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   if (pathname === '/onboarding') {
     const editingSetup = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('edit') === '1';
     if (needsOnboarding || editingSetup) {
-      return <main className="min-h-screen bg-white font-sans">{children}</main>;
+      return <main className="min-h-screen">{children}</main>;
     }
     // Already set up and landed here directly: the redirect effect above sends them to the
     // dashboard; show the spinner for that one tick instead of flashing the onboarding form.
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-red-600" />
+      <div className="nx-app min-h-screen flex items-center justify-center">
+        <div className="animate-spin rounded-full h-8 w-8 border-[3px] border-nx-ink/15 border-t-nx-blue" />
       </div>
     );
   }
 
   if (needsOnboarding) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-red-600" />
+      <div className="nx-app min-h-screen flex items-center justify-center">
+        <div className="animate-spin rounded-full h-8 w-8 border-[3px] border-nx-ink/15 border-t-nx-blue" />
       </div>
     );
   }
@@ -202,12 +202,12 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
 
   if (activeStaff && !canOpen(activeStaff.role, pathname || '/')) {
     return (
-      <div className="min-h-screen bg-[#F3EEE4] flex items-center justify-center p-6 font-sans text-[#17130F]">
+      <div className="nx-app min-h-screen flex items-center justify-center p-6 text-nx-ink">
         <div className="max-w-md w-full rounded-3xl border border-black/10 bg-white p-8 text-center space-y-4">
-          <h1 className="font-display text-3xl">Not open to your role</h1>
+          <h1 className="font-head text-3xl">Not open to your role</h1>
           <p className="text-sm text-gray-600">{ROLE_LABEL[activeStaff.role]} accounts can&rsquo;t open this page. Ask the manager for access.</p>
           <div className="flex justify-center gap-4 text-sm">
-            <a href="/place-order" className="font-bold text-[#C8102E]">Go to POS</a>
+            <a href="/place-order" className="font-bold text-nx-blue">Go to POS</a>
             <button type="button" onClick={signOutStaff} className="font-bold text-gray-600">Switch staff</button>
           </div>
         </div>
@@ -218,18 +218,18 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   const showBroadcast = broadcast && broadcast.at !== dismissedAt;
 
   return (
-    <div className="min-h-screen bg-white flex flex-col lg:flex-row font-sans text-[#111827]">
+    <div className="nx-app min-h-screen flex flex-col lg:flex-row text-nx-ink">
       <Sidebar mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
-      <div className="flex-1 flex flex-col min-w-0 bg-white min-h-screen">
+      <div className="flex-1 flex flex-col min-w-0 min-h-screen">
         <Header onMenuClick={() => setMobileOpen(true)} />
         {showBroadcast && (
-          <div className="flex items-center gap-3 bg-[#C8102E] text-white px-5 py-3 text-sm">
-            <Megaphone className="w-4 h-4 shrink-0 text-white" />
+          <div className="flex items-center gap-3 bg-nx-gold text-nx-ink border-b-[1.5px] border-nx-ink px-5 py-3 text-sm font-semibold">
+            <Megaphone className="w-4 h-4 shrink-0" />
             <span className="flex-1">{broadcast!.message}</span>
             <button type="button" onClick={() => setDismissedAt(broadcast!.at)} className="text-xs opacity-70 hover:opacity-100">Dismiss</button>
           </div>
         )}
-        <main className={`flex-1 bg-white overflow-y-auto ${pathname === '/place-order' ? 'p-2 sm:p-3 lg:p-4' : 'p-4 md:p-6 lg:p-8'}`}>
+        <main className={`nx-app-main flex-1 overflow-y-auto ${pathname === '/place-order' ? 'p-2 sm:p-3 lg:p-4' : 'p-4 md:p-6 lg:p-8'}`}>
           {children}
         </main>
       </div>

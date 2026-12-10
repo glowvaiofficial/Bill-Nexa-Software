@@ -23,7 +23,7 @@ type Form = {
   ingredientEstimates: boolean;
 };
 
-const inputClass = 'w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-xl text-xs font-bold text-[#111827] focus:bg-white focus:border-[#2563EB] focus:outline-none';
+const inputClass = 'w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-xl text-xs font-bold text-nx-ink focus:bg-white focus:border-nx-blue focus:outline-none';
 
 const toNumber = (v: string, min: number, max: number): number | null => {
   const n = Number(v);
@@ -37,7 +37,7 @@ function Toggle({ label, hint, checked, onChange }: { label: string; hint: strin
         <span className="block text-xs font-bold text-gray-900">{label}</span>
         <span className="block text-[11px] text-gray-500">{hint}</span>
       </span>
-      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="mt-1 h-4 w-4 accent-[#2563EB]" />
+      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="mt-1 h-4 w-4 accent-nx-blue" />
     </label>
   );
 }
@@ -86,7 +86,7 @@ export function BusinessSettings() {
   if (!dataOwnerId || !userProfile) return null;
   if (!form) {
     return (
-      <div className="bg-white border border-[#E5E7EB] rounded-2xl p-6 text-xs text-gray-500">Loading business settings…</div>
+      <div className="bg-white border border-gray-200 rounded-2xl p-6 text-xs text-gray-500">Loading business settings…</div>
     );
   }
 
@@ -156,14 +156,14 @@ export function BusinessSettings() {
   };
 
   return (
-    <form onSubmit={save} className="bg-white border border-[#E5E7EB] rounded-2xl p-6 shadow-xs space-y-6">
-      <div className="border-b border-[#E5E7EB] pb-3">
-        <h2 className="font-bold text-base text-[#111827]">Business Preferences</h2>
+    <form onSubmit={save} className="bg-white border border-gray-200 rounded-2xl p-6 shadow-xs space-y-6">
+      <div className="border-b border-gray-200 pb-3">
+        <h2 className="font-bold text-base text-nx-ink">Business Preferences</h2>
         <p className="text-xs text-gray-500">These settings change how billing, the bill, online ordering, table QR ordering and alerts behave for your outlet.</p>
       </div>
 
       <section className="space-y-3">
-        <h3 className="flex items-center gap-2 text-sm font-extrabold text-gray-900"><Percent className="h-4 w-4 text-[#2563EB]" /> Billing controls</h3>
+        <h3 className="flex items-center gap-2 text-sm font-extrabold text-gray-900"><Percent className="h-4 w-4 text-nx-blue" /> Billing controls</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-bold text-gray-700 mb-1">Cashier discount limit (%)</label>
@@ -184,7 +184,7 @@ export function BusinessSettings() {
       </section>
 
       <section className="space-y-3">
-        <h3 className="flex items-center gap-2 text-sm font-extrabold text-gray-900"><Wallet className="h-4 w-4 text-[#2563EB]" /> Payments</h3>
+        <h3 className="flex items-center gap-2 text-sm font-extrabold text-gray-900"><Wallet className="h-4 w-4 text-nx-blue" /> Payments</h3>
         <div>
           <label className="block text-xs font-bold text-gray-700 mb-1">UPI ID for payment QR codes</label>
           <input className={inputClass} placeholder="yourname@bank" value={form.upiId} onChange={(e) => set('upiId', e.target.value)} />
@@ -193,7 +193,7 @@ export function BusinessSettings() {
       </section>
 
       <section className="space-y-3">
-        <h3 className="flex items-center gap-2 text-sm font-extrabold text-gray-900"><Receipt className="h-4 w-4 text-[#2563EB]" /> Loyalty & invoices</h3>
+        <h3 className="flex items-center gap-2 text-sm font-extrabold text-gray-900"><Receipt className="h-4 w-4 text-nx-blue" /> Loyalty & invoices</h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
             <label className="block text-xs font-bold text-gray-700 mb-1">Invoice prefix</label>
@@ -212,7 +212,7 @@ export function BusinessSettings() {
       </section>
 
       <section className="space-y-3">
-        <h3 className="flex items-center gap-2 text-sm font-extrabold text-gray-900"><ShoppingBag className="h-4 w-4 text-[#2563EB]" /> Online ordering & table QR</h3>
+        <h3 className="flex items-center gap-2 text-sm font-extrabold text-gray-900"><ShoppingBag className="h-4 w-4 text-nx-blue" /> Online ordering & table QR</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           <Toggle label="Accept online orders" hint="Turn off to pause your public ordering page." checked={form.acceptingOnline} onChange={(v) => set('acceptingOnline', v)} />
           <Toggle label="Offer delivery" hint="When off, customers can only choose pick up." checked={form.deliveryEnabled} onChange={(v) => set('deliveryEnabled', v)} />
@@ -225,7 +225,7 @@ export function BusinessSettings() {
       </section>
 
       <section className="space-y-3">
-        <h3 className="flex items-center gap-2 text-sm font-extrabold text-gray-900"><ShoppingBag className="h-4 w-4 text-[#2563EB]" /> Inventory</h3>
+        <h3 className="flex items-center gap-2 text-sm font-extrabold text-gray-900"><ShoppingBag className="h-4 w-4 text-nx-blue" /> Inventory</h3>
         <Toggle
           label="Estimate ingredient use when dishes sell"
           hint="Off by default. When on, selling a dish with rice, biryani, chicken, fried, noodles, chilli or curry in its name lowers the matching raw material by a fixed amount (rice 0.2, chicken 0.25, oil 0.05, masala 0.02 per dish). It is a rough estimate made for one kitchen, not a recipe. Leave it off unless that suits your menu, and count your stock to correct any difference."
@@ -235,7 +235,7 @@ export function BusinessSettings() {
       </section>
 
       <section className="space-y-3">
-        <h3 className="flex items-center gap-2 text-sm font-extrabold text-gray-900"><Bell className="h-4 w-4 text-[#2563EB]" /> Alert thresholds</h3>
+        <h3 className="flex items-center gap-2 text-sm font-extrabold text-gray-900"><Bell className="h-4 w-4 text-nx-blue" /> Alert thresholds</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-bold text-gray-700 mb-1">Warn about expiry this many days ahead</label>
@@ -252,7 +252,7 @@ export function BusinessSettings() {
 
       <div className="flex items-center justify-end gap-3">
         {saved && <span className="flex items-center gap-1 text-xs font-bold text-emerald-700"><CheckCircle2 className="h-4 w-4" /> Saved</span>}
-        <button type="submit" disabled={saving} className="flex items-center gap-2 rounded-xl bg-[#2563EB] px-4 py-2 text-xs font-bold text-white hover:bg-blue-700 disabled:opacity-60 cursor-pointer">
+        <button type="submit" disabled={saving} className="flex items-center gap-2 rounded-xl bg-nx-blue px-4 py-2 text-xs font-bold text-white hover:bg-blue-700 disabled:opacity-60 cursor-pointer">
           <Save className="h-4 w-4" /> {saving ? 'Saving…' : 'Save business preferences'}
         </button>
       </div>

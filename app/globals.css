@@ -459,3 +459,90 @@ p, .body-text {
   .nx-marquee-track, .nx-rise, .nx-pop, .nx-bob { animation: none !important; }
   .nx-btn, .nx-card-hover { transition: none; }
 }
+
+
+/* ------------------------------------------------------------------
+   Bill Nexa workspace layer: the signed-in app (wrapped in .nx-app).
+   Colours come from the retheme of Tailwind's gray / blue / indigo; this
+   block adds the shape language: outlined panels, offset shadows, new type.
+   ------------------------------------------------------------------ */
+.nx-app {
+  font-family: var(--font-body), system-ui, sans-serif;
+  background: #F4F6FC;
+  color: #0B1026;
+  font-variant-numeric: tabular-nums;
+}
+.nx-app h1, .nx-app h2, .nx-app h3, .nx-app h4 {
+  font-family: var(--font-head), system-ui, sans-serif !important;
+  letter-spacing: -0.03em;
+}
+:where(.nx-app) h1, :where(.nx-app) h2, :where(.nx-app) h3 { font-weight: 700; }
+:where(.nx-app) p { font-family: inherit; }
+.nx-app ::selection { background: #FFB81C; color: #0B1026; }
+
+/* panels: white boxes become outlined cards with a solid offset shadow */
+.nx-app .bg-white:is(.rounded-xl, .rounded-2xl, .rounded-3xl):not(button):not(input):not(select):not(textarea):not(label):not(a):not(span) {
+  border: 1.5px solid #0B1026;
+  border-radius: 14px;
+  box-shadow: 3px 3px 0 #0B1026;
+}
+/* cards that are links */
+.nx-app a.bg-white:is(.rounded-xl, .rounded-2xl)[class*="p-4"], .nx-app a.bg-white:is(.rounded-xl, .rounded-2xl)[class*="p-5"], .nx-app a.bg-white:is(.rounded-xl, .rounded-2xl)[class*="p-6"] {
+  border: 1.5px solid #0B1026; border-radius: 14px; box-shadow: 3px 3px 0 #0B1026;
+}
+/* a card inside a card stays quiet */
+.nx-app :is(.rounded-xl, .rounded-2xl, .rounded-3xl).bg-white :is(.rounded-xl, .rounded-2xl, .rounded-3xl).bg-white:not(button):not(input):not(select):not(textarea):not(label):not(a):not(span) {
+  border: 1px solid #DCE0F0;
+  box-shadow: none;
+  border-radius: 12px;
+}
+.nx-app .rounded-3xl { border-radius: 18px; }
+.nx-app .rounded-2xl { border-radius: 14px; }
+.nx-app .rounded-xl { border-radius: 11px; }
+.nx-app .rounded-lg { border-radius: 9px; }
+
+/* shadows become solid offsets */
+.nx-app .shadow-xs, .nx-app .shadow-2xs, .nx-app .shadow-sm { box-shadow: 0 1px 0 rgba(11,16,38,.14); }
+.nx-app .shadow, .nx-app .shadow-md, .nx-app .shadow-lg { box-shadow: 3px 3px 0 #0B1026; }
+.nx-app .shadow-xl, .nx-app .shadow-2xl { box-shadow: 6px 6px 0 #0B1026; }
+
+/* badges and buttons: pills become rounded rectangles; round icon buttons stay circular only when they have a fixed size */
+.nx-app :is(span, a, button, div).rounded-full[class*="px-"] { border-radius: 8px; }
+
+/* primary buttons */
+.nx-app :is(button, a).bg-nx-blue:not(:disabled),
+.nx-app :is(button, a).bg-blue-600:not(:disabled),
+.nx-app :is(button, a).bg-indigo-600:not(:disabled) {
+  border: 1.5px solid #0B1026;
+  box-shadow: 3px 3px 0 #0B1026;
+  font-weight: 700;
+  transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease;
+}
+.nx-app :is(button, a).bg-nx-blue:not(:disabled):hover,
+.nx-app :is(button, a).bg-blue-600:not(:disabled):hover,
+.nx-app :is(button, a).bg-indigo-600:not(:disabled):hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #0B1026; }
+.nx-app :is(button, a).bg-nx-blue:not(:disabled):active,
+.nx-app :is(button, a).bg-blue-600:not(:disabled):active,
+.nx-app :is(button, a).bg-indigo-600:not(:disabled):active { transform: translate(2px, 2px); box-shadow: 0 0 0 #0B1026; }
+
+/* fields */
+.nx-app :is(input, select, textarea).border:focus,
+.nx-app :is(input, select, textarea).border-gray-200:focus,
+.nx-app :is(input, select, textarea).border-gray-300:focus {
+  border-color: #3347FF;
+  box-shadow: 3px 3px 0 #3347FF;
+  outline: none;
+}
+.nx-app :is(input, select, textarea).border { border-radius: 10px; }
+
+/* tables */
+.nx-app thead, .nx-app thead tr { background: #EDEFF8; }
+.nx-app thead th {
+  background: #EDEFF8; color: #0B1026; font-weight: 700;
+  border-bottom: 1.5px solid #0B1026;
+}
+.nx-app table { font-variant-numeric: tabular-nums; }
+
+/* the shell */
+.nx-app-main { background-image: radial-gradient(rgba(11,16,38,.10) 1px, transparent 1px); background-size: 18px 18px; }
+.nx-app *::-webkit-scrollbar-thumb { background: #C3C9E0; }

@@ -344,10 +344,10 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
   return (
     <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex justify-end">
       {/* Drawer Overlay Panel */}
-      <div className="w-full md:w-[500px] lg:w-[540px] bg-white h-full flex flex-col justify-between shadow-2xl overflow-hidden font-sans border-l border-[#E5E7EB] animate-in slide-in-from-right duration-200">
+      <div className="w-full md:w-[500px] lg:w-[540px] bg-white h-full flex flex-col justify-between shadow-2xl overflow-hidden font-sans border-l border-gray-200 animate-in slide-in-from-right duration-200">
         
         {/* HEADER */}
-        <div className="p-4 border-b border-[#E5E7EB] bg-white flex items-center justify-between shrink-0 shadow-xs">
+        <div className="p-4 border-b border-gray-200 bg-white flex items-center justify-between shrink-0 shadow-xs">
           <div className="flex items-center space-x-2.5">
             <button
               onClick={onClose}
@@ -356,11 +356,11 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
               <ArrowLeft className="w-5 h-5" />
             </button>
             <div>
-              <h2 className="text-lg font-bold text-[#111827] flex items-center space-x-1.5">
-                <ShoppingCart className="w-5 h-5 text-[#2563EB]" />
+              <h2 className="text-lg font-bold text-nx-ink flex items-center space-x-1.5">
+                <ShoppingCart className="w-5 h-5 text-nx-blue" />
                 <span>Order Cart</span>
               </h2>
-              <p className="text-xs text-[#6B7280]">Review cart, discount, payment mode & customer bill</p>
+              <p className="text-xs text-gray-500">Review cart, discount, payment mode & customer bill</p>
             </div>
           </div>
 
@@ -383,13 +383,13 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
         </div>
 
         {/* SCROLLABLE BODY SECTIONS */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-[#F9FAFB]">
+        <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50">
           
           {/* SECTION 1 — CART ITEMS CARD */}
-          <div className="bg-[#EEF2FF] border border-indigo-100 rounded-2xl p-4 space-y-3.5 shadow-xs">
+          <div className="bg-nx-blue-tint border border-indigo-100 rounded-2xl p-4 space-y-3.5 shadow-xs">
             <div className="flex items-center justify-between border-b border-indigo-200/60 pb-2.5">
-              <h3 className="font-bold text-sm text-[#1E1B4B] flex items-center space-x-1.5">
-                <ShoppingCart className="w-4 h-4 text-[#2563EB]" />
+              <h3 className="font-bold text-sm text-nx-ink-2 flex items-center space-x-1.5">
+                <ShoppingCart className="w-4 h-4 text-nx-blue" />
                 <span>Cart Items ({cart.reduce((sum, i) => sum + i.qty, 0)})</span>
               </h3>
               {cart.length > 0 && (
@@ -405,7 +405,7 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
 
             {/* Items Table Header */}
             {cart.length > 0 && (
-              <div className="grid grid-cols-12 text-[11px] font-bold text-[#4338CA] uppercase border-b border-indigo-200/60 pb-1.5">
+              <div className="grid grid-cols-12 text-[11px] font-bold text-nx-blue uppercase border-b border-indigo-200/60 pb-1.5">
                 <span className="col-span-5">Item</span>
                 <span className="col-span-2 text-center">Price</span>
                 <span className="col-span-3 text-center">Qty</span>
@@ -425,13 +425,13 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
                     className="grid grid-cols-12 items-center py-2 px-3 bg-white rounded-xl border border-indigo-100 shadow-2xs text-xs"
                   >
                     <div className="col-span-5 pr-1">
-                      <div className="font-bold text-[#111827] line-clamp-2">{line.item.name}</div>
-                      <div className="text-[10px] font-medium text-[#4B5563]">
+                      <div className="font-bold text-nx-ink line-clamp-2">{line.item.name}</div>
+                      <div className="text-[10px] font-medium text-gray-600">
                         ({line.variantLabel || (line.variant === 'half' ? '1 Person' : '2 Persons')})
                       </div>
                     </div>
 
-                    <div className="col-span-2 text-center font-medium text-[#374151]">
+                    <div className="col-span-2 text-center font-medium text-gray-700">
                       ₹{unitPrice}
                     </div>
 
@@ -442,7 +442,7 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
                       >
                         <Minus className="w-3 h-3" />
                       </button>
-                      <span className="font-bold text-[#111827] w-4 text-center">{line.qty}</span>
+                      <span className="font-bold text-nx-ink w-4 text-center">{line.qty}</span>
                       <button
                         onClick={() => { const why = updateCartQty(line.item.id, line.variant, 1); if (why) showToast(why); }}
                         className="w-5 h-5 rounded-md border border-gray-300 bg-gray-50 flex items-center justify-center text-gray-700 hover:bg-gray-200 cursor-pointer"
@@ -458,7 +458,7 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
                       </button>
                     </div>
 
-                    <div className="col-span-2 text-right font-bold text-[#111827]">
+                    <div className="col-span-2 text-right font-bold text-nx-ink">
                       ₹{lineTotal.toFixed(2)}
                     </div>
                   </div>
@@ -466,7 +466,7 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
               })}
 
               {cart.length === 0 && (
-                <div className="text-center py-8 bg-white/70 rounded-xl border border-dashed border-indigo-200 text-[#6B7280] space-y-1">
+                <div className="text-center py-8 bg-white/70 rounded-xl border border-dashed border-indigo-200 text-gray-500 space-y-1">
                   <p className="text-xs font-semibold">Your cart is empty.</p>
                   <p className="text-[11px]">Select items from the menu grid to add to bill.</p>
                 </div>
@@ -477,35 +477,35 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
             <button
               type="button"
               onClick={() => setTempItemModalOpen(true)}
-              className="w-full py-2 bg-white border border-dashed border-[#2563EB] text-[#2563EB] rounded-xl text-xs font-bold hover:bg-blue-50 transition-colors flex items-center justify-center space-x-1.5 cursor-pointer shadow-2xs"
+              className="w-full py-2 bg-white border border-dashed border-nx-blue text-nx-blue rounded-xl text-xs font-bold hover:bg-blue-50 transition-colors flex items-center justify-center space-x-1.5 cursor-pointer shadow-2xs"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>+ Add Temporary Item</span>
             </button>
 
             {/* Bill Calculations Card Inside Section 1 */}
-            <div className="pt-3 border-t border-indigo-200/60 space-y-2 text-xs font-medium text-[#374151]">
-              <div className="flex justify-between text-[#4B5563]">
+            <div className="pt-3 border-t border-indigo-200/60 space-y-2 text-xs font-medium text-gray-700">
+              <div className="flex justify-between text-gray-600">
                 <span>Total Items Qty:</span>
-                <span className="font-bold text-[#111827]">{cart.reduce((sum, i) => sum + i.qty, 0)} items</span>
+                <span className="font-bold text-nx-ink">{cart.reduce((sum, i) => sum + i.qty, 0)} items</span>
               </div>
               
               <div className="flex justify-between font-semibold">
                 <span>Subtotal:</span>
-                <span className="font-bold text-[#111827]">₹{subtotal.toFixed(2)}</span>
+                <span className="font-bold text-nx-ink">₹{subtotal.toFixed(2)}</span>
               </div>
 
               {/* Special Discount Row */}
               <div className="pt-1 space-y-2">
-                <p className="text-xs font-bold text-[#4338CA]">Coupon code</p>
+                <p className="text-xs font-bold text-nx-blue">Coupon code</p>
                 <div className="flex items-center gap-2">
                   <input
                     value={couponInput}
                     onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
                     placeholder="e.g. WEEKEND15"
-                    className="flex-1 rounded-lg border border-gray-300 px-3 py-1.5 text-xs font-semibold uppercase focus:border-[#2563EB] focus:outline-none"
+                    className="flex-1 rounded-lg border border-gray-300 px-3 py-1.5 text-xs font-semibold uppercase focus:border-nx-blue focus:outline-none"
                   />
-                  <button type="button" onClick={applyCoupon} className="rounded-lg bg-[#2563EB] px-3 py-1.5 text-xs font-bold text-white">Apply</button>
+                  <button type="button" onClick={applyCoupon} className="rounded-lg bg-nx-blue px-3 py-1.5 text-xs font-bold text-white">Apply</button>
                   {appliedCoupon && (
                     <button type="button" onClick={() => { setAppliedCoupon(null); setCouponInput(''); setCouponMsg(''); }} className="text-[11px] font-semibold text-red-600">Remove</button>
                   )}
@@ -526,7 +526,7 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
 
               <div className="pt-1">
                 <div className="flex justify-between items-center">
-                  <span className="text-xs font-bold text-[#4338CA] flex items-center space-x-1">
+                  <span className="text-xs font-bold text-nx-blue flex items-center space-x-1">
                     <span>Special Discount</span>
                     {discountAmount > 0 && <span className="text-red-600">(-₹{discountAmount})</span>}
                   </span>
@@ -536,7 +536,7 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
                     <button
                       type="button"
                       onClick={() => setShowDiscountInline(true)}
-                      className="px-2 py-0.5 bg-white border border-indigo-300 text-[#4338CA] rounded-full text-[11px] font-bold hover:bg-indigo-50 cursor-pointer"
+                      className="px-2 py-0.5 bg-white border border-indigo-300 text-nx-blue rounded-full text-[11px] font-bold hover:bg-indigo-50 cursor-pointer"
                     >
                       + Add
                     </button>
@@ -561,7 +561,7 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
                         type="button"
                         onClick={() => setDiscountType('percentage')}
                         className={`flex-1 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                          discountType === 'percentage' ? 'bg-[#2563EB] text-white' : 'bg-gray-100 text-gray-700'
+                          discountType === 'percentage' ? 'bg-nx-blue text-white' : 'bg-gray-100 text-gray-700'
                         }`}
                       >
                         % Percentage
@@ -570,7 +570,7 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
                         type="button"
                         onClick={() => setDiscountType('fixed')}
                         className={`flex-1 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                          discountType === 'fixed' ? 'bg-[#2563EB] text-white' : 'bg-gray-100 text-gray-700'
+                          discountType === 'fixed' ? 'bg-nx-blue text-white' : 'bg-gray-100 text-gray-700'
                         }`}
                       >
                         ₹ Fixed Amount
@@ -590,7 +590,7 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
                         }
                         setDiscountValue(v);
                       }}
-                      className="w-full px-3 py-1.5 bg-white border border-gray-300 rounded-lg text-xs font-semibold focus:outline-none focus:border-[#2563EB]"
+                      className="w-full px-3 py-1.5 bg-white border border-gray-300 rounded-lg text-xs font-semibold focus:outline-none focus:border-nx-blue"
                     />
                   </div>
                 )}
@@ -606,14 +606,14 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
               {/* Extra Charges Row */}
               <div className="pt-1 border-t border-indigo-100">
                 <div className="flex justify-between items-center">
-                  <span className="text-xs font-bold text-[#4338CA]">
+                  <span className="text-xs font-bold text-nx-blue">
                     Extra Charges {extraAmount > 0 && <span className="text-emerald-700">(+{extraLabel}: ₹{extraAmount})</span>}
                   </span>
                   {!showExtraChargesInline ? (
                     <button
                       type="button"
                       onClick={() => setShowExtraChargesInline(true)}
-                      className="px-2 py-0.5 bg-white border border-indigo-300 text-[#4338CA] rounded-full text-[11px] font-bold hover:bg-indigo-50 cursor-pointer"
+                      className="px-2 py-0.5 bg-white border border-indigo-300 text-nx-blue rounded-full text-[11px] font-bold hover:bg-indigo-50 cursor-pointer"
                     >
                       + Add
                     </button>
@@ -638,7 +638,7 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
                       placeholder="Label (e.g. Packaging)"
                       value={extraLabel}
                       onChange={(e) => setExtraLabel(e.target.value)}
-                      className="px-2.5 py-1.5 bg-white border border-gray-300 rounded-lg text-xs font-semibold focus:outline-none focus:border-[#2563EB]"
+                      className="px-2.5 py-1.5 bg-white border border-gray-300 rounded-lg text-xs font-semibold focus:outline-none focus:border-nx-blue"
                     />
                     <input
                       type="number"
@@ -646,7 +646,7 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
                       placeholder="Amount (₹)"
                       value={extraAmount || ''}
                       onChange={(e) => setExtraAmount(Math.max(0, Number(e.target.value) || 0))}
-                      className="px-2.5 py-1.5 bg-white border border-gray-300 rounded-lg text-xs font-semibold focus:outline-none focus:border-[#2563EB]"
+                      className="px-2.5 py-1.5 bg-white border border-gray-300 rounded-lg text-xs font-semibold focus:outline-none focus:border-nx-blue"
                     />
                   </div>
                 )}
@@ -655,14 +655,14 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
               {/* Tips Row */}
               <div className="pt-1 border-t border-indigo-100">
                 <div className="flex justify-between items-center">
-                  <span className="text-xs font-bold text-[#4338CA]">
+                  <span className="text-xs font-bold text-nx-blue">
                     Tips {tipAmount > 0 && <span className="text-emerald-700">(+₹{tipAmount})</span>}
                   </span>
                   {!showTipsInline ? (
                     <button
                       type="button"
                       onClick={() => setShowTipsInline(true)}
-                      className="px-2 py-0.5 bg-white border border-indigo-300 text-[#4338CA] rounded-full text-[11px] font-bold hover:bg-indigo-50 cursor-pointer"
+                      className="px-2 py-0.5 bg-white border border-indigo-300 text-nx-blue rounded-full text-[11px] font-bold hover:bg-indigo-50 cursor-pointer"
                     >
                       + Add
                     </button>
@@ -689,7 +689,7 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
                           type="button"
                           onClick={() => setTipAmount(amt)}
                           className={`flex-1 py-1 rounded-lg text-xs font-bold cursor-pointer ${
-                            tipAmount === amt ? 'bg-[#2563EB] text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                            tipAmount === amt ? 'bg-nx-blue text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                           }`}
                         >
                           ₹{amt}
@@ -702,29 +702,29 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
                       placeholder="Or enter custom tip amount (₹)"
                       value={tipAmount || ''}
                       onChange={(e) => setTipAmount(Math.max(0, Number(e.target.value) || 0))}
-                      className="w-full px-3 py-1.5 bg-white border border-gray-300 rounded-lg text-xs font-semibold focus:outline-none focus:border-[#2563EB]"
+                      className="w-full px-3 py-1.5 bg-white border border-gray-300 rounded-lg text-xs font-semibold focus:outline-none focus:border-nx-blue"
                     />
                   </div>
                 )}
               </div>
 
               {/* Grand Total Row */}
-              <div className="flex justify-between items-center pt-2.5 border-t-2 border-indigo-300 text-base font-black text-[#1E1B4B]">
+              <div className="flex justify-between items-center pt-2.5 border-t-2 border-indigo-300 text-base font-black text-nx-ink-2">
                 <span>Grand Total:</span>
-                <span className="text-[#2563EB] text-lg">₹{grandTotal.toFixed(2)}</span>
+                <span className="text-nx-blue text-lg">₹{grandTotal.toFixed(2)}</span>
               </div>
             </div>
           </div>
 
           {/* SECTION 2 — PAYMENT MODE CARD */}
-          <div className="bg-[#EEF2FF] border border-indigo-100 rounded-2xl p-4 space-y-3 shadow-xs">
-            <h3 className="font-bold text-sm text-[#1E1B4B]">Payment Mode</h3>
+          <div className="bg-nx-blue-tint border border-indigo-100 rounded-2xl p-4 space-y-3 shadow-xs">
+            <h3 className="font-bold text-sm text-nx-ink-2">Payment Mode</h3>
 
             {/* Row 1: Credit / Due Customer Toggle */}
             <div className="flex items-center justify-between p-2.5 bg-white rounded-xl border border-indigo-100">
               <div>
-                <div className="text-xs font-bold text-[#111827]">Credit / Due Customer</div>
-                <div className="text-[10px] text-[#6B7280]">Add total amount to customer&apos;s due balance</div>
+                <div className="text-xs font-bold text-nx-ink">Credit / Due Customer</div>
+                <div className="text-[10px] text-gray-500">Add total amount to customer&apos;s due balance</div>
               </div>
               <label className="relative inline-flex items-center cursor-pointer">
                 <input
@@ -733,7 +733,7 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
                   onChange={(e) => setIsCreditCustomer(e.target.checked)}
                   className="sr-only peer"
                 />
-                <div className="w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#2563EB]"></div>
+                <div className="w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-nx-blue"></div>
               </label>
             </div>
 
@@ -741,8 +741,8 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
             {!isCreditCustomer && (
               <div className="flex items-center justify-between p-2.5 bg-white rounded-xl border border-indigo-100">
                 <div>
-                  <div className="text-xs font-bold text-[#111827]">Split Payment</div>
-                  <div className="text-[10px] text-[#6B7280]">Split bill across two payment modes</div>
+                  <div className="text-xs font-bold text-nx-ink">Split Payment</div>
+                  <div className="text-[10px] text-gray-500">Split bill across two payment modes</div>
                 </div>
                 <label className="relative inline-flex items-center cursor-pointer">
                   <input
@@ -751,7 +751,7 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
                     onChange={(e) => setIsSplitPayment(e.target.checked)}
                     className="sr-only peer"
                   />
-                  <div className="w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#2563EB]"></div>
+                  <div className="w-9 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-nx-blue"></div>
                 </label>
               </div>
             )}
@@ -811,14 +811,14 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
               /* Single Payment Mode Selector */
               <div className="space-y-2">
                 <div>
-                  <label className="block text-[11px] font-bold text-[#4B5563] mb-1">
+                  <label className="block text-[11px] font-bold text-gray-600 mb-1">
                     Payment Mode
                   </label>
                   <select
                     disabled={isCreditCustomer}
                     value={paymentMethod}
                     onChange={(e) => setPaymentMethod(e.target.value as PaymentMethod)}
-                    className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs font-semibold text-[#111827] focus:outline-none focus:border-[#2563EB]"
+                    className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs font-semibold text-nx-ink focus:outline-none focus:border-nx-blue"
                   >
                     <option value="cash">Cash</option>
                     <option value="upi">UPI / QR</option>
@@ -831,15 +831,15 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
                   placeholder="Payment Mode Details (Optional e.g. GPay - Rahul)"
                   value={paymentDetails}
                   onChange={(e) => setPaymentDetails(e.target.value)}
-                  className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs text-[#111827] focus:outline-none focus:border-[#2563EB]"
+                  className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs text-nx-ink focus:outline-none focus:border-nx-blue"
                 />
               </div>
             )}
           </div>
 
           {/* SECTION 3 — CUSTOMER DETAILS CARD */}
-          <div className="bg-[#EEF2FF] border border-indigo-100 rounded-2xl p-4 space-y-3 shadow-xs relative">
-            <h3 className="font-bold text-sm text-[#1E1B4B]">Customer Details</h3>
+          <div className="bg-nx-blue-tint border border-indigo-100 rounded-2xl p-4 space-y-3 shadow-xs relative">
+            <h3 className="font-bold text-sm text-nx-ink-2">Customer Details</h3>
 
             {/* Search Input with Live DB Suggestions */}
             <div className="relative">
@@ -852,7 +852,7 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
                   setCustomerSearch(e.target.value);
                   setShowCustomerDropdown(true);
                 }}
-                className="w-full pl-9 pr-3 py-2 bg-white border border-gray-300 rounded-xl text-xs text-[#111827] focus:outline-none focus:border-[#2563EB]"
+                className="w-full pl-9 pr-3 py-2 bg-white border border-gray-300 rounded-xl text-xs text-nx-ink focus:outline-none focus:border-nx-blue"
               />
 
               {showCustomerDropdown && customerSearch.length > 0 && (
@@ -886,7 +886,7 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
                   placeholder="e.g. 9876543210"
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
-                  className="w-full px-2.5 py-1.5 bg-white border border-gray-300 rounded-lg text-xs text-[#111827]"
+                  className="w-full px-2.5 py-1.5 bg-white border border-gray-300 rounded-lg text-xs text-nx-ink"
                 />
               </div>
 
@@ -897,7 +897,7 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
                   placeholder="e.g. Rahul Sharma"
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
-                  className="w-full px-2.5 py-1.5 bg-white border border-gray-300 rounded-lg text-xs text-[#111827]"
+                  className="w-full px-2.5 py-1.5 bg-white border border-gray-300 rounded-lg text-xs text-nx-ink"
                 />
               </div>
 
@@ -908,7 +908,7 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
                   placeholder="customer@email.com"
                   value={customerEmail}
                   onChange={(e) => setCustomerEmail(e.target.value)}
-                  className="w-full px-2.5 py-1.5 bg-white border border-gray-300 rounded-lg text-xs text-[#111827]"
+                  className="w-full px-2.5 py-1.5 bg-white border border-gray-300 rounded-lg text-xs text-nx-ink"
                 />
               </div>
 
@@ -919,30 +919,30 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
                   placeholder="Gachibowli, Hyderabad"
                   value={customerAddress}
                   onChange={(e) => setCustomerAddress(e.target.value)}
-                  className="w-full px-2.5 py-1.5 bg-white border border-gray-300 rounded-lg text-xs text-[#111827]"
+                  className="w-full px-2.5 py-1.5 bg-white border border-gray-300 rounded-lg text-xs text-nx-ink"
                 />
               </div>
             </div>
           </div>
 
           {/* SECTION 4 — SPECIAL REQUEST CARD */}
-          <div className="bg-[#EEF2FF] border border-indigo-100 rounded-2xl p-4 space-y-2 shadow-xs">
-            <h3 className="font-bold text-sm text-[#1E1B4B]">Special Request</h3>
+          <div className="bg-nx-blue-tint border border-indigo-100 rounded-2xl p-4 space-y-2 shadow-xs">
+            <h3 className="font-bold text-sm text-nx-ink-2">Special Request</h3>
             <textarea
               rows={2}
               placeholder="Special Request (Optional e.g. Less spicy, extra raita)"
               value={specialRequest}
               onChange={(e) => setSpecialRequest(e.target.value)}
-              className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs text-[#111827] focus:outline-none focus:border-[#2563EB]"
+              className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs text-nx-ink focus:outline-none focus:border-nx-blue"
             />
           </div>
 
           {/* SECTION 5 — PRINT COUNT CARD */}
-          <div className="bg-[#EEF2FF] border border-indigo-100 rounded-2xl p-4 space-y-2 shadow-xs">
+          <div className="bg-nx-blue-tint border border-indigo-100 rounded-2xl p-4 space-y-2 shadow-xs">
             <div className="flex justify-between items-center">
               <div>
-                <h3 className="font-bold text-sm text-[#1E1B4B]">Print Count</h3>
-                <p className="text-[11px] text-[#6B7280]">How many thermal print copies do you need?</p>
+                <h3 className="font-bold text-sm text-nx-ink-2">Print Count</h3>
+                <p className="text-[11px] text-gray-500">How many thermal print copies do you need?</p>
               </div>
               <div className="flex items-center space-x-2">
                 {[1, 2, 3, 4, 5].map((num) => (
@@ -952,7 +952,7 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
                     onClick={() => setPrintCount(num)}
                     className={`w-8 h-8 rounded-full text-xs font-bold transition-all cursor-pointer ${
                       printCount === num
-                        ? 'bg-[#2563EB] text-white shadow-xs scale-105'
+                        ? 'bg-nx-blue text-white shadow-xs scale-105'
                         : 'bg-white border border-gray-300 text-gray-700 hover:bg-gray-100'
                     }`}
                   >
@@ -965,7 +965,7 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
         </div>
 
         {/* FIXED BOTTOM ACTION BAR */}
-        <div className="p-4 border-t border-[#E5E7EB] bg-white space-y-2.5 shrink-0 shadow-lg">
+        <div className="p-4 border-t border-gray-200 bg-white space-y-2.5 shrink-0 shadow-lg">
           
           {/* 1. Send WhatsApp Bill & Order Button */}
           <button
@@ -1002,7 +1002,7 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
               type="button"
               disabled={cart.length === 0}
               onClick={handleFinalOrderSubmit}
-              className="py-2.5 bg-[#2563EB] text-white rounded-full text-xs font-bold hover:bg-blue-700 transition-colors flex items-center justify-center space-x-1 shadow-xs cursor-pointer disabled:opacity-50"
+              className="py-2.5 bg-nx-blue text-white rounded-full text-xs font-bold hover:bg-blue-700 transition-colors flex items-center justify-center space-x-1 shadow-xs cursor-pointer disabled:opacity-50"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>🖨️ Order</span>

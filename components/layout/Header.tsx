@@ -17,18 +17,18 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
   const { userProfile } = useAppState();
 
   return (
-    <header className="bg-white border-b border-[#E5E7EB] sticky top-0 z-30 px-4 py-3 flex items-center justify-between lg:hidden">
+    <header className="bg-nx-ink text-white border-b-[1.5px] border-nx-ink sticky top-0 z-30 px-4 py-3 flex items-center justify-between lg:hidden">
       <div className="flex items-center space-x-3">
         <button 
           onClick={onMenuClick}
-          className="p-2 rounded-lg border border-[#E5E7EB] hover:bg-[#F9FAFB] text-[#4B5563]"
+          className="p-2 rounded-lg border border-white/25 hover:bg-white/10 text-white"
           aria-label="Open Sidebar"
         >
           <Menu className="w-5 h-5" />
         </button>
         <div className="flex items-center space-x-2">
           <BrandMark size={28} />
-          <span className="font-bold text-[#111827] text-sm truncate">
+          <span className="font-bold text-white text-sm truncate font-head">
             {outletName(userProfile) || 'Set your restaurant name'}
           </span>
         </div>
@@ -38,7 +38,7 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
       <div className="flex items-center space-x-2">
         <Link
           href="/place-order"
-          className="px-3 py-1.5 bg-[#4338CA] text-white rounded-lg text-xs font-semibold flex items-center space-x-1.5 hover:bg-indigo-800 transition-colors"
+          className="px-3 py-1.5 bg-nx-gold text-nx-ink rounded-lg text-xs font-extrabold flex items-center space-x-1.5 hover:brightness-95 transition"
         >
           <ShoppingCart className="w-3.5 h-3.5" />
           <span>New Order</span>

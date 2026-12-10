@@ -68,7 +68,7 @@ export function BillingHistory() {
   return (
     <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm space-y-4">
       <div>
-        <h2 className="font-bold text-base text-[#111827]">Billing history</h2>
+        <h2 className="font-bold text-base text-nx-ink">Billing history</h2>
         <p className="text-xs text-gray-500">Every subscription payment and change, with its invoice.</p>
       </div>
 
@@ -93,7 +93,7 @@ export function BillingHistory() {
               {rows.map((r) => (
                 <tr key={r.id} className="border-b border-gray-100 align-top">
                   <td className="py-2.5 pr-4 text-gray-700 whitespace-nowrap">{when(r.event_at || r.created_at)}</td>
-                  <td className="py-2.5 pr-4 font-semibold text-[#111827]">
+                  <td className="py-2.5 pr-4 font-semibold text-nx-ink">
                     {EVENT_LABEL[r.type] || r.type}
                     {r.plan && <span className="block text-xs font-normal text-gray-700">{r.plan}</span>}
                     {r.period_start && r.period_end && (
@@ -102,12 +102,12 @@ export function BillingHistory() {
                       </span>
                     )}
                   </td>
-                  <td className="py-2.5 pr-4 font-bold text-[#111827] whitespace-nowrap">
+                  <td className="py-2.5 pr-4 font-bold text-nx-ink whitespace-nowrap">
                     {typeof r.amount_paid === 'number' && r.amount_paid > 0 ? money(r.amount_paid) : '—'}
                   </td>
                   <td className="py-2.5 pr-4">
                     {r.invoice_url ? (
-                      <a href={r.invoice_url} target="_blank" rel="noopener noreferrer" className="font-bold text-[#2563EB] hover:underline">
+                      <a href={r.invoice_url} target="_blank" rel="noopener noreferrer" className="font-bold text-nx-blue hover:underline">
                         {r.invoice_number || 'View invoice'}
                       </a>
                     ) : (

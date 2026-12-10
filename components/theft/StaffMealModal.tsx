@@ -64,7 +64,7 @@ export function StaffMealModal({ onClose, onRecorded }: { onClose: () => void; o
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4">
       <div role="dialog" aria-modal="true" aria-labelledby="staff-meal-title" className="w-full max-w-sm space-y-4 rounded-2xl bg-white p-6 shadow-2xl">
-        <h2 id="staff-meal-title" className="text-base font-black text-[#111827]">Staff meal</h2>
+        <h2 id="staff-meal-title" className="text-base font-black text-nx-ink">Staff meal</h2>
         {error && <div role="alert" className="rounded-xl border-2 border-red-400 bg-red-50 px-3 py-2 text-sm font-bold text-red-800">{error}</div>}
         <div>
           <label htmlFor="meal-items" className="mb-1 block text-xs font-bold text-gray-800">What was served</label>
@@ -76,7 +76,7 @@ export function StaffMealModal({ onClose, onRecorded }: { onClose: () => void; o
         </div>
         <div className="flex gap-3">
           <button type="button" onClick={onClose} className="flex-1 rounded-xl border border-gray-300 bg-white py-2.5 text-sm font-bold text-gray-800 hover:bg-gray-50 cursor-pointer">Cancel</button>
-          <button type="button" onClick={submit} className="flex-1 rounded-xl bg-[#2563EB] py-2.5 text-sm font-bold text-white hover:bg-blue-700 cursor-pointer">Record</button>
+          <button type="button" onClick={submit} className="flex-1 rounded-xl bg-nx-blue py-2.5 text-sm font-bold text-white hover:bg-blue-700 cursor-pointer">Record</button>
         </div>
       </div>
     </div>

@@ -83,8 +83,8 @@ export default function OrderHistoryPage() {
     <div className="space-y-4 bg-white min-h-screen pb-16 font-sans select-none">
       
       {/* HEADER */}
-      <div className="flex items-center space-x-3 border-b border-[#E5E7EB] pb-3">
-        <h1 className="text-xl font-bold text-[#111827]">Order History</h1>
+      <div className="flex items-center space-x-3 border-b border-gray-200 pb-3">
+        <h1 className="text-xl font-bold text-nx-ink">Order History</h1>
       </div>
 
       {/* 4 FILTER DROPDOWNS ROW */}
@@ -94,7 +94,7 @@ export default function OrderHistoryPage() {
         <select
           value={modeFilter}
           onChange={(e) => setModeFilter(e.target.value)}
-          className="bg-white border border-[#D1D5DB] text-[#111827] px-3 py-1.5 rounded-full text-xs font-semibold focus:outline-none cursor-pointer shadow-xs"
+          className="bg-white border border-gray-300 text-nx-ink px-3 py-1.5 rounded-full text-xs font-semibold focus:outline-none cursor-pointer shadow-xs"
         >
           <option value="all">Mo... (All Modes) ▼</option>
           <option value="table">● Table</option>
@@ -106,7 +106,7 @@ export default function OrderHistoryPage() {
         <select
           value={paymentFilter}
           onChange={(e) => setPaymentFilter(e.target.value)}
-          className="bg-white border border-[#D1D5DB] text-[#111827] px-3 py-1.5 rounded-full text-xs font-semibold focus:outline-none cursor-pointer shadow-xs"
+          className="bg-white border border-gray-300 text-nx-ink px-3 py-1.5 rounded-full text-xs font-semibold focus:outline-none cursor-pointer shadow-xs"
         >
           <option value="all">Pa... (All Payments) ▼</option>
           <option value="cash">● Cash</option>
@@ -119,7 +119,7 @@ export default function OrderHistoryPage() {
         <select
           value={byFilter}
           onChange={(e) => setByFilter(e.target.value)}
-          className="bg-white border border-[#D1D5DB] text-[#111827] px-3 py-1.5 rounded-full text-xs font-semibold focus:outline-none cursor-pointer shadow-xs"
+          className="bg-white border border-gray-300 text-nx-ink px-3 py-1.5 rounded-full text-xs font-semibold focus:outline-none cursor-pointer shadow-xs"
         >
           <option value="all">By... (All Orders) ▼</option>
           <option value="customer">● Per Customer</option>
@@ -129,7 +129,7 @@ export default function OrderHistoryPage() {
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="bg-white border border-[#D1D5DB] text-[#111827] px-3 py-1.5 rounded-full text-xs font-semibold focus:outline-none cursor-pointer shadow-xs"
+          className="bg-white border border-gray-300 text-nx-ink px-3 py-1.5 rounded-full text-xs font-semibold focus:outline-none cursor-pointer shadow-xs"
         >
           <option value="all">St... (All Status) ▼</option>
           <option value="deleted">● Only Deleted</option>
@@ -144,14 +144,14 @@ export default function OrderHistoryPage() {
               placeholder="Search customer name or phone..."
               value={customerSearch}
               onChange={(e) => setCustomerSearch(e.target.value)}
-              className="w-full pl-8 pr-3 py-1 bg-gray-50 border border-gray-300 rounded-full text-xs text-[#111827] focus:bg-white focus:outline-none focus:border-[#2563EB]"
+              className="w-full pl-8 pr-3 py-1 bg-gray-50 border border-gray-300 rounded-full text-xs text-nx-ink focus:bg-white focus:outline-none focus:border-nx-blue"
             />
           </div>
         )}
       </div>
 
       {/* SUMMARY HEADER */}
-      <div className="bg-blue-50/90 border border-blue-100 rounded-xl p-3 flex justify-between items-center text-sm font-bold text-[#2563EB]">
+      <div className="bg-blue-50/90 border border-blue-100 rounded-xl p-3 flex justify-between items-center text-sm font-bold text-nx-blue">
         <span>{new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</span>
         <span>Amount: ₹{totalAmount.toLocaleString('en-IN')}</span>
         <span>Orders: {filteredOrders.length}</span>
@@ -177,7 +177,7 @@ export default function OrderHistoryPage() {
                 
                 {/* Left Column: Order Type & Token */}
                 <div className="w-28 shrink-0">
-                  <div className={`font-bold text-sm ${isDeleted ? 'line-through text-red-600' : 'text-[#2563EB]'}`}>
+                  <div className={`font-bold text-sm ${isDeleted ? 'line-through text-red-600' : 'text-nx-blue'}`}>
                     {ord.type === 'dine-in' ? `Table: ${ord.table_number || 'N/A'}` :
                      ord.type === 'takeaway' ? 'Pick Up:' : 'Delivery:'}
                   </div>
@@ -191,7 +191,7 @@ export default function OrderHistoryPage() {
 
                 {/* Middle Column: Items list preview */}
                 <div className="flex-1 min-w-0">
-                  <div className="space-y-0.5 text-xs text-[#111827]">
+                  <div className="space-y-0.5 text-xs text-nx-ink">
                     {ord.items.map((it, idx) => (
                       <div key={idx} className={`truncate font-medium ${isDeleted ? 'line-through text-gray-400' : ''}`}>
                         {it.qty}x {it.item_name}
@@ -205,7 +205,7 @@ export default function OrderHistoryPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedReceiptOrder(ord)}
-                    className="p-2 bg-blue-50 text-[#2563EB] rounded-lg hover:bg-blue-100 transition-colors cursor-pointer"
+                    className="p-2 bg-blue-50 text-nx-blue rounded-lg hover:bg-blue-100 transition-colors cursor-pointer"
                     title="Print Receipt"
                   >
                     <Printer className="w-4 h-4" />
@@ -224,25 +224,25 @@ export default function OrderHistoryPage() {
 
               {/* EXPANDED STATE */}
               {isExpanded && (
-                <div className="mt-4 pt-3 border-t border-[#E5E7EB] space-y-3 text-xs">
+                <div className="mt-4 pt-3 border-t border-gray-200 space-y-3 text-xs">
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-gray-600">
                     <div>
                       <span className="block text-[10px] text-gray-400 font-semibold">ORDER ID</span>
-                      <span className="font-bold text-[#111827]">{ord.order_number}</span>
+                      <span className="font-bold text-nx-ink">{ord.order_number}</span>
                     </div>
                     <div>
                       <span className="block text-[10px] text-gray-400 font-semibold">TIME PLACED</span>
-                      <span className="font-medium text-[#111827]">
+                      <span className="font-medium text-nx-ink">
                         {new Date(ord.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                       </span>
                     </div>
                     <div>
                       <span className="block text-[10px] text-gray-400 font-semibold">PAYMENT MODE</span>
-                      <span className="font-bold uppercase text-[#2563EB]">{ord.payment_method}</span>
+                      <span className="font-bold uppercase text-nx-blue">{ord.payment_method}</span>
                     </div>
                     <div>
                       <span className="block text-[10px] text-gray-400 font-semibold">TOTAL AMOUNT</span>
-                      <span className="font-bold text-sm text-[#2563EB]">₹{(Number(ord.total) || 0).toFixed(2)}</span>
+                      <span className="font-bold text-sm text-nx-blue">₹{(Number(ord.total) || 0).toFixed(2)}</span>
                     </div>
                   </div>
 
@@ -251,7 +251,7 @@ export default function OrderHistoryPage() {
                     <div className="bg-white p-2.5 rounded-lg border border-gray-200 flex justify-between">
                       <div>
                         <span className="text-gray-500 font-medium">Customer: </span>
-                        <span className="font-bold text-[#111827]">{ord.customer_name || 'Walk-in Guest'}</span>
+                        <span className="font-bold text-nx-ink">{ord.customer_name || 'Walk-in Guest'}</span>
                       </div>
                       {ord.customer_phone && (
                         <div className="text-gray-500">
@@ -273,7 +273,7 @@ export default function OrderHistoryPage() {
                     <button
                       type="button"
                       onClick={() => setSelectedReceiptOrder(ord)}
-                      className="px-3 py-1.5 bg-[#2563EB] text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors flex items-center space-x-1 cursor-pointer"
+                      className="px-3 py-1.5 bg-nx-blue text-white rounded-lg font-bold text-xs hover:bg-blue-700 transition-colors flex items-center space-x-1 cursor-pointer"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
                       <span>Reprint Bill</span>
@@ -309,7 +309,7 @@ export default function OrderHistoryPage() {
           <button
             type="button"
             onClick={() => setPageLimit((prev) => prev + 20)}
-            className="px-6 py-2.5 border border-[#2563EB] text-[#2563EB] bg-white rounded-xl text-xs font-bold hover:bg-blue-50 transition-colors shadow-2xs cursor-pointer"
+            className="px-6 py-2.5 border border-nx-blue text-nx-blue bg-white rounded-xl text-xs font-bold hover:bg-blue-50 transition-colors shadow-2xs cursor-pointer"
           >
             Load More Orders ({filteredOrders.length - visibleOrders.length} remaining)
           </button>

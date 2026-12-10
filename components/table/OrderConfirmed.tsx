@@ -73,7 +73,7 @@ export const OrderConfirmed: React.FC<OrderConfirmedProps> = ({
       <div className="space-y-2.5 pb-6">
         <button
           onClick={onOrderMore}
-          className="w-full py-3.5 bg-[#2563EB] text-white rounded-xl text-sm font-bold hover:bg-blue-700 transition-colors flex items-center justify-center space-x-2 shadow-md cursor-pointer"
+          className="w-full py-3.5 bg-nx-blue text-white rounded-xl text-sm font-bold hover:bg-blue-700 transition-colors flex items-center justify-center space-x-2 shadow-md cursor-pointer"
         >
           <Utensils className="w-4 h-4" />
           <span>🍽️ Order More Items</span>

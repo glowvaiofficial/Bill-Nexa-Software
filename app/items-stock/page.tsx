@@ -174,17 +174,17 @@ export default function ItemsStockPage() {
     <div className="space-y-4 bg-white min-h-screen pb-24 font-sans select-none">
       
       {/* HEADER */}
-      <div className="flex items-center space-x-3 border-b border-[#E5E7EB] pb-3">
-        <h1 className="text-xl font-bold text-[#111827]">Items Stock</h1>
+      <div className="flex items-center space-x-3 border-b border-gray-200 pb-3">
+        <h1 className="text-xl font-bold text-nx-ink">Items Stock</h1>
       </div>
 
       {/* TOP TABS (2 tabs, blue underline indicator) */}
-      <div className="flex border-b border-[#E5E7EB]">
+      <div className="flex border-b border-gray-200">
         <button
           onClick={() => setActiveTab('entry')}
           className={`pb-2 px-4 text-sm font-bold border-b-2 transition-colors cursor-pointer ${
             activeTab === 'entry'
-              ? 'border-[#2563EB] text-[#2563EB]'
+              ? 'border-nx-blue text-nx-blue'
               : 'border-transparent text-gray-500 hover:text-gray-700'
           }`}
         >
@@ -194,7 +194,7 @@ export default function ItemsStockPage() {
           onClick={() => setActiveTab('report')}
           className={`pb-2 px-4 text-sm font-bold border-b-2 transition-colors cursor-pointer ${
             activeTab === 'report'
-              ? 'border-[#2563EB] text-[#2563EB]'
+              ? 'border-nx-blue text-nx-blue'
               : 'border-transparent text-gray-500 hover:text-gray-700'
           }`}
         >
@@ -213,7 +213,7 @@ export default function ItemsStockPage() {
               <select
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="w-full sm:w-auto appearance-none bg-white border border-[#2563EB] text-[#2563EB] px-4 py-2 pr-8 rounded-full text-xs font-bold focus:outline-none cursor-pointer shadow-xs"
+                className="w-full sm:w-auto appearance-none bg-white border border-nx-blue text-nx-blue px-4 py-2 pr-8 rounded-full text-xs font-bold focus:outline-none cursor-pointer shadow-xs"
               >
                 <option value="all">All Categories ▼</option>
                 {categories.map((cat) => (
@@ -232,7 +232,7 @@ export default function ItemsStockPage() {
                 placeholder="Search items..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 bg-[#F3F4F6] border border-transparent rounded-full text-xs text-[#111827] focus:bg-white focus:border-[#2563EB] focus:outline-none transition-all placeholder:text-gray-400"
+                className="w-full pl-9 pr-4 py-2 bg-gray-100 border border-transparent rounded-full text-xs text-nx-ink focus:bg-white focus:border-nx-blue focus:outline-none transition-all placeholder:text-gray-400"
               />
             </div>
           </div>
@@ -246,12 +246,12 @@ export default function ItemsStockPage() {
               return (
                 <div key={cat.id} className="bg-gray-100 rounded-xl p-4 shadow-xs">
                   {/* Category Title */}
-                  <h2 className="text-lg font-bold uppercase text-[#2563EB] mb-3 tracking-wide">
+                  <h2 className="text-lg font-bold uppercase text-nx-blue mb-3 tracking-wide">
                     {cat.name}
                   </h2>
 
                   {/* Items List */}
-                  <div className="divide-y divide-[#E5E7EB]">
+                  <div className="divide-y divide-gray-200">
                     {categoryItems.map((item) => {
                       const draft = draftStock[item.id] || { qty: item.stock ?? 50, tracked: item.track_stock ?? true };
                       const isTracked = draft.tracked;
@@ -261,7 +261,7 @@ export default function ItemsStockPage() {
                           
                           {/* Left: Item info */}
                           <div>
-                            <div className="font-bold text-sm text-[#111827]">{item.name}</div>
+                            <div className="font-bold text-sm text-nx-ink">{item.name}</div>
                             <div className="text-xs text-gray-500">
                               {isTracked ? `Current Qty: ${draft.qty}` : 'Track Qty off'}
                             </div>
@@ -287,7 +287,7 @@ export default function ItemsStockPage() {
                               <button
                                 type="button"
                                 onClick={() => handleQtyChange(item.id, draft.qty - 1)}
-                                className="w-8 h-8 rounded-full bg-[#2563EB] text-white font-bold flex items-center justify-center hover:bg-blue-700 transition-colors cursor-pointer shadow-xs"
+                                className="w-8 h-8 rounded-full bg-nx-blue text-white font-bold flex items-center justify-center hover:bg-blue-700 transition-colors cursor-pointer shadow-xs"
                               >
                                 <Minus className="w-4 h-4" />
                               </button>
@@ -298,14 +298,14 @@ export default function ItemsStockPage() {
                                 min="0"
                                 value={draft.qty}
                                 onChange={(e) => handleQtyChange(item.id, parseInt(e.target.value) || 0)}
-                                className="w-16 h-8 text-center bg-white border border-gray-300 rounded-lg text-xs font-bold text-[#111827] focus:outline-none focus:border-[#2563EB]"
+                                className="w-16 h-8 text-center bg-white border border-gray-300 rounded-lg text-xs font-bold text-nx-ink focus:outline-none focus:border-nx-blue"
                               />
 
                               {/* Increase [+] */}
                               <button
                                 type="button"
                                 onClick={() => handleQtyChange(item.id, draft.qty + 1)}
-                                className="w-8 h-8 rounded-full bg-[#2563EB] text-white font-bold flex items-center justify-center hover:bg-blue-700 transition-colors cursor-pointer shadow-xs"
+                                className="w-8 h-8 rounded-full bg-nx-blue text-white font-bold flex items-center justify-center hover:bg-blue-700 transition-colors cursor-pointer shadow-xs"
                               >
                                 <Plus className="w-4 h-4" />
                               </button>
@@ -343,8 +343,8 @@ export default function ItemsStockPage() {
               onClick={handleApplyStock}
               className={`w-full py-3.5 rounded-xl text-sm font-bold transition-all shadow-lg cursor-pointer ${
                 hasChanges
-                  ? 'bg-[#2563EB] text-white hover:bg-blue-700 shadow-blue-500/20'
-                  : 'bg-[#E5E7EB] text-[#9CA3AF] cursor-not-allowed'
+                  ? 'bg-nx-blue text-white hover:bg-blue-700 shadow-blue-500/20'
+                  : 'bg-gray-200 text-gray-400 cursor-not-allowed'
               }`}
             >
               Apply Stock
@@ -363,7 +363,7 @@ export default function ItemsStockPage() {
             <select
               value={reportDateFilter}
               onChange={(e) => setReportDateFilter(e.target.value as PeriodKey)}
-              className="bg-white border border-gray-300 rounded-lg px-3 py-1.5 text-xs font-semibold text-[#111827] focus:outline-none cursor-pointer shadow-xs"
+              className="bg-white border border-gray-300 rounded-lg px-3 py-1.5 text-xs font-semibold text-nx-ink focus:outline-none cursor-pointer shadow-xs"
             >
               <option value="Today">Today ▼</option>
               <option value="Yesterday">Yesterday</option>
@@ -378,7 +378,7 @@ export default function ItemsStockPage() {
             <div className="flex items-center space-x-2">
               <button
                 type="button"
-                className="p-2 bg-blue-50 text-[#2563EB] rounded-lg border border-blue-200 hover:bg-blue-100 transition-colors cursor-pointer"
+                className="p-2 bg-blue-50 text-nx-blue rounded-lg border border-blue-200 hover:bg-blue-100 transition-colors cursor-pointer"
                 title="Filter options"
               >
                 <Filter className="w-4 h-4" />
@@ -386,7 +386,7 @@ export default function ItemsStockPage() {
               <button
                 type="button"
                 onClick={handleExportCSV}
-                className="p-2 bg-[#2563EB] text-white rounded-lg hover:bg-blue-700 transition-colors cursor-pointer shadow-xs"
+                className="p-2 bg-nx-blue text-white rounded-lg hover:bg-blue-700 transition-colors cursor-pointer shadow-xs"
                 title="Download CSV report"
               >
                 <Download className="w-4 h-4" />
@@ -419,7 +419,7 @@ export default function ItemsStockPage() {
                   {/* Header Row */}
                   <div className="flex items-start justify-between">
                     <div>
-                      <div className="font-bold text-sm text-[#111827]">
+                      <div className="font-bold text-sm text-nx-ink">
                         {formattedDate} at {formattedTime}
                       </div>
                       <div className="text-xs text-gray-500">By: {log.logged_by}</div>
@@ -430,13 +430,13 @@ export default function ItemsStockPage() {
                     </span>
                   </div>
 
-                  <hr className="border-[#E5E7EB]" />
+                  <hr className="border-gray-200" />
 
                   {/* Item Rows */}
                   <div className="space-y-1.5">
                     {log.items.map((it: { name: string; change: number }, idx: number) => (
                       <div key={idx} className="flex justify-between items-center text-xs">
-                        <span className="font-medium text-[#111827]">{it.name}</span>
+                        <span className="font-medium text-nx-ink">{it.name}</span>
                         <span
                           className={`font-bold ${
                             it.change > 0 ? 'text-emerald-600' : 'text-red-600'

@@ -874,7 +874,7 @@ export default function Admin2006Page() {
 
   if (!isUnlocked) {
     return (
-      <div className="min-h-screen bg-gray-50/80 text-[#111827] font-sans flex flex-col justify-center items-center p-4 select-none">
+      <div className="min-h-screen bg-gray-50/80 text-nx-ink font-sans flex flex-col justify-center items-center p-4 select-none">
 
         <div className="max-w-md w-full bg-white border border-gray-200 rounded-3xl p-8 shadow-2xl space-y-6 text-center">
 
@@ -883,7 +883,7 @@ export default function Admin2006Page() {
           </div>
 
           <div className="space-y-1">
-            <h1 className="text-2xl font-black text-[#111827]">Bill Nexa Super Admin Engine</h1>
+            <h1 className="text-2xl font-black text-nx-ink">Bill Nexa Super Admin Engine</h1>
             <p className="text-xs text-gray-700 font-semibold">
               Restricted to accounts flagged <code>is_super_admin</code> in Firestore.
             </p>
@@ -893,7 +893,7 @@ export default function Admin2006Page() {
             <button
               type="button"
               onClick={handleAdminGoogleSignIn}
-              className="w-full py-3.5 bg-[#DC2626] hover:bg-[#B91C1C] text-white font-extrabold rounded-2xl text-xs uppercase tracking-wider transition-colors shadow-lg cursor-pointer flex items-center justify-center space-x-2"
+              className="w-full py-3.5 bg-red-600 hover:bg-red-700 text-white font-extrabold rounded-2xl text-xs uppercase tracking-wider transition-colors shadow-lg cursor-pointer flex items-center justify-center space-x-2"
             >
               <Key className="w-4 h-4" />
               <span>Sign In with Google</span>
@@ -936,7 +936,7 @@ export default function Admin2006Page() {
   // SUPER ADMIN DASHBOARD WITH DEDICATED ADMIN SIDEBAR
   // -------------------------------------------------------------
   return (
-    <div className="min-h-screen bg-[#F4F7FB] font-sans text-[#111827] flex flex-col lg:flex-row select-none">
+    <div className="min-h-screen bg-gray-50 font-sans text-nx-ink flex flex-col lg:flex-row select-none">
       
       {/* 1. DEDICATED ADMIN SIDEBAR (DESKTOP) */}
       <aside className="hidden lg:flex w-64 bg-white border-r border-gray-200 flex-col justify-between shrink-0 p-4 min-h-screen">
@@ -947,7 +947,7 @@ export default function Admin2006Page() {
           <div className="flex items-center space-x-3 px-2 pt-2">
             <BrandMark size={40} />
             <div>
-              <h2 className="font-black text-base text-[#111827] leading-tight">Bill Nexa Admin Engine</h2>
+              <h2 className="font-black text-base text-nx-ink leading-tight">Bill Nexa Admin Engine</h2>
               <span className="text-xs font-extrabold text-red-600 bg-red-50 px-2 py-0.5 rounded-full uppercase border border-red-100">
                 Super Admin
               </span>
@@ -962,7 +962,7 @@ export default function Admin2006Page() {
               onClick={() => setActiveTab('outlets')}
               className={`w-full flex items-center space-x-3 px-3.5 py-3 rounded-2xl transition-colors cursor-pointer ${
                 activeTab === 'outlets'
-                  ? 'bg-red-50 text-[#DC2626] font-extrabold shadow-2xs border border-red-100'
+                  ? 'bg-red-50 text-red-600 font-extrabold shadow-2xs border border-red-100'
                   : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
               }`}
             >
@@ -975,7 +975,7 @@ export default function Admin2006Page() {
               onClick={() => setActiveTab('analytics')}
               className={`w-full flex items-center space-x-3 px-3.5 py-3 rounded-2xl transition-colors cursor-pointer ${
                 activeTab === 'analytics'
-                  ? 'bg-red-50 text-[#DC2626] font-extrabold shadow-2xs border border-red-100'
+                  ? 'bg-red-50 text-red-600 font-extrabold shadow-2xs border border-red-100'
                   : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
               }`}
             >
@@ -988,7 +988,7 @@ export default function Admin2006Page() {
               onClick={() => setActiveTab('terminals')}
               className={`w-full flex items-center space-x-3 px-3.5 py-3 rounded-2xl transition-colors cursor-pointer ${
                 activeTab === 'terminals'
-                  ? 'bg-red-50 text-[#DC2626] font-extrabold shadow-2xs border border-red-100'
+                  ? 'bg-red-50 text-red-600 font-extrabold shadow-2xs border border-red-100'
                   : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
               }`}
             >
@@ -1001,7 +1001,7 @@ export default function Admin2006Page() {
               onClick={() => setActiveTab('broadcast')}
               className={`w-full flex items-center space-x-3 px-3.5 py-3 rounded-2xl transition-colors cursor-pointer ${
                 activeTab === 'broadcast'
-                  ? 'bg-red-50 text-[#DC2626] font-extrabold shadow-2xs border border-red-100'
+                  ? 'bg-red-50 text-red-600 font-extrabold shadow-2xs border border-red-100'
                   : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
               }`}
             >
@@ -1012,7 +1012,7 @@ export default function Admin2006Page() {
             <button
               type="button"
               onClick={() => setActiveTab('payments')}
-              className={`w-full flex items-center space-x-3 px-3.5 py-3 rounded-2xl transition-colors cursor-pointer ${activeTab === 'payments' ? 'bg-red-50 text-[#DC2626] font-extrabold shadow-2xs border border-red-100' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'}`}
+              className={`w-full flex items-center space-x-3 px-3.5 py-3 rounded-2xl transition-colors cursor-pointer ${activeTab === 'payments' ? 'bg-red-50 text-red-600 font-extrabold shadow-2xs border border-red-100' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'}`}
             >
               <Award className="w-4 h-4" />
               <span>Payments</span>
@@ -1021,7 +1021,7 @@ export default function Admin2006Page() {
             <button
               type="button"
               onClick={() => setActiveTab('security')}
-              className={`w-full flex items-center space-x-3 px-3.5 py-3 rounded-2xl transition-colors cursor-pointer ${activeTab === 'security' ? 'bg-red-50 text-[#DC2626] font-extrabold shadow-2xs border border-red-100' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'}`}
+              className={`w-full flex items-center space-x-3 px-3.5 py-3 rounded-2xl transition-colors cursor-pointer ${activeTab === 'security' ? 'bg-red-50 text-red-600 font-extrabold shadow-2xs border border-red-100' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'}`}
             >
               <Award className="w-4 h-4" />
               <span>Security</span>
@@ -1032,7 +1032,7 @@ export default function Admin2006Page() {
               onClick={() => setActiveTab('subscriptions')}
               className={`w-full flex items-center space-x-3 px-3.5 py-3 rounded-2xl transition-colors cursor-pointer ${
                 activeTab === 'subscriptions'
-                  ? 'bg-red-50 text-[#DC2626] font-extrabold shadow-2xs border border-red-100'
+                  ? 'bg-red-50 text-red-600 font-extrabold shadow-2xs border border-red-100'
                   : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
               }`}
             >
@@ -1045,7 +1045,7 @@ export default function Admin2006Page() {
               onClick={() => setActiveTab('audit')}
               className={`w-full flex items-center space-x-3 px-3.5 py-3 rounded-2xl transition-colors cursor-pointer ${
                 activeTab === 'audit'
-                  ? 'bg-red-50 text-[#DC2626] font-extrabold shadow-2xs border border-red-100'
+                  ? 'bg-red-50 text-red-600 font-extrabold shadow-2xs border border-red-100'
                   : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
               }`}
             >
@@ -1058,7 +1058,7 @@ export default function Admin2006Page() {
               onClick={() => setActiveTab('export')}
               className={`w-full flex items-center space-x-3 px-3.5 py-3 rounded-2xl transition-colors cursor-pointer ${
                 activeTab === 'export'
-                  ? 'bg-red-50 text-[#DC2626] font-extrabold shadow-2xs border border-red-100'
+                  ? 'bg-red-50 text-red-600 font-extrabold shadow-2xs border border-red-100'
                   : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
               }`}
             >
@@ -1098,7 +1098,7 @@ export default function Admin2006Page() {
       <div className="lg:hidden bg-white border-b border-gray-200 p-4 flex items-center justify-between">
         <div className="flex items-center space-x-2">
           <BrandMark size={32} />
-          <h1 className="font-black text-base text-[#111827]">Bill Nexa Admin Panel</h1>
+          <h1 className="font-black text-base text-nx-ink">Bill Nexa Admin Panel</h1>
         </div>
 
         <button
@@ -1172,7 +1172,7 @@ export default function Admin2006Page() {
         <div className="bg-white border border-gray-200 rounded-3xl p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-2xl font-black text-[#111827]">Super Admin Control Directory</h1>
+              <h1 className="text-2xl font-black text-nx-ink">Super Admin Control Directory</h1>
               <span className="px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold rounded-full uppercase flex items-center space-x-1">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
                 <span>LIVE PRESENCE SYNC</span>
@@ -1190,7 +1190,7 @@ export default function Admin2006Page() {
             <button
               type="button"
               onClick={handleExportCSV}
-              className="px-4 py-2.5 bg-[#2563EB] hover:bg-blue-700 text-white font-extrabold text-xs rounded-xl transition-colors flex items-center space-x-1.5 cursor-pointer shadow-xs"
+              className="px-4 py-2.5 bg-nx-blue hover:bg-blue-700 text-white font-extrabold text-xs rounded-xl transition-colors flex items-center space-x-1.5 cursor-pointer shadow-xs"
             >
               <Download className="w-4 h-4" />
               <span>Export CSV</span>
@@ -1208,11 +1208,11 @@ export default function Admin2006Page() {
               <div className="bg-white border border-gray-200 p-4 rounded-3xl shadow-xs space-y-1.5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-extrabold uppercase text-gray-600">Total Outlets</span>
-                  <div className="p-2 rounded-xl bg-blue-50 text-[#2563EB]">
+                  <div className="p-2 rounded-xl bg-blue-50 text-nx-blue">
                     <Building className="w-4 h-4" />
                   </div>
                 </div>
-                <p className="text-2xl font-black text-[#111827]">{accounts.length}</p>
+                <p className="text-2xl font-black text-nx-ink">{accounts.length}</p>
                 <p className="text-xs font-semibold text-gray-700">Registered Workspaces</p>
               </div>
 
@@ -1259,7 +1259,7 @@ export default function Admin2006Page() {
                     <TrendingUp className="w-4 h-4" />
                   </div>
                 </div>
-                <p className="text-2xl font-black text-[#111827]">₹{networkSalesTotal.toFixed(0)}</p>
+                <p className="text-2xl font-black text-nx-ink">₹{networkSalesTotal.toFixed(0)}</p>
                 <p className="text-xs font-semibold text-purple-700">{networkOrdersTotal} Orders Processed</p>
               </div>
 
@@ -1270,7 +1270,7 @@ export default function Admin2006Page() {
               
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-200 pb-4">
                 <div>
-                  <h2 className="text-lg font-black text-[#111827]">Registered Outlet Accounts Directory</h2>
+                  <h2 className="text-lg font-black text-nx-ink">Registered Outlet Accounts Directory</h2>
                   <p className="text-xs text-gray-700 font-semibold">Monitor outlet data, adjust plans or freeze accounts. Admins cannot enter an outlet&apos;s workspace.</p>
                 </div>
 
@@ -1283,7 +1283,7 @@ export default function Admin2006Page() {
                       placeholder="Search name, email, phone..."
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="pl-9 pr-3 py-1.5 bg-gray-50 border border-gray-300 rounded-xl text-xs font-bold text-[#111827] focus:bg-white focus:border-[#DC2626] focus:outline-none w-full sm:w-64"
+                      className="pl-9 pr-3 py-1.5 bg-gray-50 border border-gray-300 rounded-xl text-xs font-bold text-nx-ink focus:bg-white focus:border-red-600 focus:outline-none w-full sm:w-64"
                     />
                   </div>
 
@@ -1293,7 +1293,7 @@ export default function Admin2006Page() {
                       type="button"
                       onClick={() => setSelectedFilter('all')}
                       className={`px-2.5 py-1 rounded-lg font-extrabold transition-colors cursor-pointer ${
-                        selectedFilter === 'all' ? 'bg-[#DC2626] text-white shadow-2xs' : 'text-gray-600 hover:text-gray-900'
+                        selectedFilter === 'all' ? 'bg-red-600 text-white shadow-2xs' : 'text-gray-600 hover:text-gray-900'
                       }`}
                     >
                       All ({accounts.length})
@@ -1382,12 +1382,12 @@ export default function Admin2006Page() {
                             
                             <td className="px-4 py-3.5">
                               <div className="flex items-center space-x-2.5">
-                                <div className="w-9 h-9 rounded-xl bg-red-50 border border-red-200 text-[#DC2626] flex items-center justify-center font-black text-xs shrink-0 shadow-2xs">
+                                <div className="w-9 h-9 rounded-xl bg-red-50 border border-red-200 text-red-600 flex items-center justify-center font-black text-xs shrink-0 shadow-2xs">
                                   {acc.restaurant_name.charAt(0).toUpperCase()}
                                 </div>
                                 <div>
                                   <div className="flex items-center space-x-1.5">
-                                    <p className="font-extrabold text-[#111827] text-xs">{acc.restaurant_name}</p>
+                                    <p className="font-extrabold text-nx-ink text-xs">{acc.restaurant_name}</p>
                                     {(acc.profile_percent ?? 0) < 100 && (
                                       <span className="px-1.5 py-0.5 bg-amber-100 text-amber-800 font-black rounded-md text-xs uppercase">
                                         Profile {acc.profile_percent ?? 0}%
@@ -1450,7 +1450,7 @@ export default function Admin2006Page() {
                             </td>
 
                             <td className="px-4 py-3.5">
-                              <p className="font-black text-[#111827]">₹{(acc.total_revenue || 0).toFixed(2)}</p>
+                              <p className="font-black text-nx-ink">₹{(acc.total_revenue || 0).toFixed(2)}</p>
                               <p className="text-xs text-gray-600 font-extrabold">
                                 <ShoppingBag className="w-3 h-3 inline text-purple-600 mr-0.5" />
                                 <span>{acc.orders_count || 0} Orders</span> | <span className="text-gray-700">{acc.menu_items_count || 0} Dishes</span>
@@ -1516,7 +1516,7 @@ export default function Admin2006Page() {
             <div className="bg-white border border-gray-200 rounded-3xl p-6 shadow-sm space-y-4">
               <div className="flex items-center space-x-2 border-b border-gray-200 pb-3">
                 <TrendingUp className="w-5 h-5 text-blue-600" />
-                <h2 className="font-black text-lg text-[#111827]">Platform Network Analytics & Revenue Performance</h2>
+                <h2 className="font-black text-lg text-nx-ink">Platform Network Analytics & Revenue Performance</h2>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
@@ -1543,7 +1543,7 @@ export default function Admin2006Page() {
 
               {/* Outlet Leaderboard */}
               <div className="pt-4 border-t border-gray-200 space-y-3">
-                <h3 className="font-extrabold text-sm text-[#111827] flex items-center space-x-1.5">
+                <h3 className="font-extrabold text-sm text-nx-ink flex items-center space-x-1.5">
                   <Award className="w-4 h-4 text-amber-500" />
                   <span>Top Outlets Sales Leaderboard</span>
                 </h3>
@@ -1567,7 +1567,7 @@ export default function Admin2006Page() {
                         </div>
 
                         <div className="text-right">
-                          <p className="font-black text-[#111827]">₹{(acc.total_revenue || 0).toFixed(2)}</p>
+                          <p className="font-black text-nx-ink">₹{(acc.total_revenue || 0).toFixed(2)}</p>
                           <p className="text-xs text-gray-700">{acc.orders_count || 0} Orders</p>
                         </div>
                       </div>
@@ -1584,7 +1584,7 @@ export default function Admin2006Page() {
           <div className="bg-white border border-gray-200 rounded-3xl p-6 shadow-sm space-y-4">
             <div className="flex items-center space-x-2 border-b border-gray-200 pb-3">
               <Printer className="w-5 h-5 text-purple-600" />
-              <h2 className="font-black text-lg text-[#111827]">Live Outlet Terminals & ESC/POS</h2>
+              <h2 className="font-black text-lg text-nx-ink">Live Outlet Terminals & ESC/POS</h2>
             </div>
 
             <p className="text-xs text-gray-700 font-semibold">
@@ -1611,7 +1611,7 @@ export default function Admin2006Page() {
             <div className="overflow-hidden rounded-xl border border-gray-200">
               <div className="flex items-center justify-between bg-gray-50 px-4 py-3 border-b border-gray-200">
                 <h3 className="text-sm font-black text-gray-900">Recent outlet heartbeats</h3>
-                <button type="button" onClick={fetchAdminAccountsData} className="text-xs font-bold text-gray-600 hover:text-[#DC2626]">Refresh data</button>
+                <button type="button" onClick={fetchAdminAccountsData} className="text-xs font-bold text-gray-600 hover:text-red-600">Refresh data</button>
               </div>
               {accounts.length === 0 ? (
                 <p className="p-6 text-center text-sm text-gray-500">No outlet accounts found.</p>
@@ -1645,8 +1645,8 @@ export default function Admin2006Page() {
         {activeTab === 'broadcast' && (
           <div className="bg-white border border-gray-200 rounded-3xl p-6 shadow-sm space-y-4">
             <div className="flex items-center space-x-2 border-b border-gray-200 pb-3">
-              <Megaphone className="w-5 h-5 text-[#DC2626]" />
-              <h2 className="font-black text-lg text-[#111827]">Global System Broadcast Publisher</h2>
+              <Megaphone className="w-5 h-5 text-red-600" />
+              <h2 className="font-black text-lg text-nx-ink">Global System Broadcast Publisher</h2>
             </div>
 
             <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
@@ -1672,7 +1672,7 @@ export default function Admin2006Page() {
                   placeholder="Write a concise service notice for all signed-in outlets."
                   value={broadcastMsg}
                   onChange={(e) => setBroadcastMsg(e.target.value)}
-                  className="w-full resize-y px-4 py-2.5 bg-gray-50 border border-gray-300 rounded-xl text-xs font-bold text-[#111827] focus:bg-white focus:border-[#DC2626] focus:outline-none"
+                  className="w-full resize-y px-4 py-2.5 bg-gray-50 border border-gray-300 rounded-xl text-xs font-bold text-nx-ink focus:bg-white focus:border-red-600 focus:outline-none"
                 />
                 <p className="mt-1 text-right text-[11px] text-gray-500">{broadcastMsg.length} / 500</p>
               </div>
@@ -1692,7 +1692,7 @@ export default function Admin2006Page() {
                 <button
                   type="submit"
                   disabled={!broadcastMsg.trim() || broadcastPublishing}
-                  className="px-4 py-2.5 bg-[#DC2626] hover:bg-[#B91C1C] text-white font-extrabold rounded-xl text-xs transition-colors flex items-center space-x-1.5 cursor-pointer shadow-sm disabled:cursor-not-allowed disabled:opacity-50"
+                  className="px-4 py-2.5 bg-red-600 hover:bg-red-700 text-white font-extrabold rounded-xl text-xs transition-colors flex items-center space-x-1.5 cursor-pointer shadow-sm disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <Send className="w-4 h-4" />
                   <span>{broadcastPublishing ? 'Publishing…' : 'Publish Broadcast'}</span>
@@ -1707,10 +1707,10 @@ export default function Admin2006Page() {
           <div className="bg-white border border-gray-200 rounded-3xl p-6 shadow-sm space-y-4">
             <div className="flex items-center justify-between border-b border-gray-200 pb-3">
               <div className="flex items-center space-x-2">
-                <Clock className="w-5 h-5 text-[#DC2626]" />
-                <h2 className="font-black text-lg text-[#111827]">Admin Audit Log</h2>
+                <Clock className="w-5 h-5 text-red-600" />
+                <h2 className="font-black text-lg text-nx-ink">Admin Audit Log</h2>
               </div>
-              <button type="button" onClick={loadAuditLog} className="text-xs font-bold text-gray-600 hover:text-[#DC2626]">Refresh</button>
+              <button type="button" onClick={loadAuditLog} className="text-xs font-bold text-gray-600 hover:text-red-600">Refresh</button>
             </div>
             <p className="text-xs text-gray-700">Every freeze, plan change and broadcast is recorded here with who did it and when. Entries cannot be edited or deleted.</p>
             {auditLog.length === 0 ? (
@@ -1768,12 +1768,12 @@ export default function Admin2006Page() {
                   <p className="text-xs">Every open payment is checked with Razorpay every minute while this panel is open, and every five minutes in the background.</p>
                   <p className="mt-1 text-xs font-semibold">Last run: {stamp(sweepInfo?.finished_at)} ({sweepInfo?.source || 'not yet'}) {sweepInfo?.ok === false ? '· failed: ' + (sweepInfo?.error || '') : sweepInfo ? '· checked ' + (sweepInfo.checked ?? 0) + ', paid ' + (sweepInfo.paid ?? 0) : ''}</p>
                 </div>
-                <button type="button" disabled={sweeping} onClick={runSweep} className="rounded-xl bg-[#2563EB] px-4 py-2 text-sm font-bold text-white hover:bg-blue-700 disabled:opacity-60 cursor-pointer">{sweeping ? 'Syncing…' : 'Sync now'}</button>
+                <button type="button" disabled={sweeping} onClick={runSweep} className="rounded-xl bg-nx-blue px-4 py-2 text-sm font-bold text-white hover:bg-blue-700 disabled:opacity-60 cursor-pointer">{sweeping ? 'Syncing…' : 'Sync now'}</button>
               </div>
 
               <div className="flex flex-wrap gap-2">
                 {chips.map(([key, text]) => (
-                  <button key={key} type="button" onClick={() => setPayFilter(key)} className={'rounded-full border px-3.5 py-1.5 text-xs font-bold cursor-pointer ' + (payFilter === key ? 'bg-[#2563EB] border-[#2563EB] text-white' : 'bg-white border-gray-300 text-gray-800 hover:bg-gray-100')}>{text}</button>
+                  <button key={key} type="button" onClick={() => setPayFilter(key)} className={'rounded-full border px-3.5 py-1.5 text-xs font-bold cursor-pointer ' + (payFilter === key ? 'bg-nx-blue border-nx-blue text-white' : 'bg-white border-gray-300 text-gray-800 hover:bg-gray-100')}>{text}</button>
                 ))}
               </div>
 
@@ -1795,7 +1795,7 @@ export default function Admin2006Page() {
                         <td className="px-3 py-2 max-w-[14rem] truncate" title={p.last_failure_reason || ''}>{p.last_failure_reason || '—'}</td>
                         <td className="px-3 py-2 whitespace-nowrap">{stamp(p.paid_at)}</td>
                         <td className="px-3 py-2 font-mono text-[11px] text-gray-700">{p.payment_id || '—'}</td>
-                        <td className="px-3 py-2">{p.short_url ? <a href={p.short_url} target="_blank" rel="noopener noreferrer" className="font-bold text-[#2563EB] hover:underline">Open</a> : '—'}</td>
+                        <td className="px-3 py-2">{p.short_url ? <a href={p.short_url} target="_blank" rel="noopener noreferrer" className="font-bold text-nx-blue hover:underline">Open</a> : '—'}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -1810,7 +1810,7 @@ export default function Admin2006Page() {
           <div className="space-y-5">
             <div className="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm space-y-4">
               <div>
-                <h2 className="font-black text-lg text-[#111827]">Rate limits</h2>
+                <h2 className="font-black text-lg text-nx-ink">Rate limits</h2>
                 <p className="text-sm text-gray-700">How many times each billing action can run for one visitor within the time window. Changes apply within a minute.</p>
               </div>
               <div className="overflow-x-auto">
@@ -1827,18 +1827,18 @@ export default function Admin2006Page() {
                   </tbody>
                 </table>
               </div>
-              <button type="button" onClick={async () => { await setDoc(doc(db, 'system', 'rate_limits'), rateLimits, { merge: true }); setToastMessage('Rate limits saved.'); }} className="rounded-xl bg-[#2563EB] px-4 py-2 text-sm font-bold text-white hover:bg-blue-700 cursor-pointer">Save rate limits</button>
+              <button type="button" onClick={async () => { await setDoc(doc(db, 'system', 'rate_limits'), rateLimits, { merge: true }); setToastMessage('Rate limits saved.'); }} className="rounded-xl bg-nx-blue px-4 py-2 text-sm font-bold text-white hover:bg-blue-700 cursor-pointer">Save rate limits</button>
             </div>
 
             <div className="rounded-3xl border border-gray-200 bg-white p-6 shadow-sm space-y-4">
               <div>
-                <h2 className="font-black text-lg text-[#111827]">Admin sessions</h2>
+                <h2 className="font-black text-lg text-nx-ink">Admin sessions</h2>
                 <p className="text-sm text-gray-700">The panel signs out after this many minutes without activity.</p>
               </div>
               <div className="flex flex-wrap items-center gap-3">
                 <input type="number" min={5} max={480} value={idleMinutes} onChange={(e) => setIdleMinutes(Math.min(480, Math.max(5, Number(e.target.value) || 30)))} className="w-28 rounded-lg border border-gray-300 px-2 py-1 text-sm" />
                 <span className="text-sm text-gray-700">minutes</span>
-                <button type="button" onClick={async () => { await setDoc(doc(db, 'system', 'security'), { admin_idle_minutes: idleMinutes }, { merge: true }); setToastMessage('Session timeout saved.'); }} className="rounded-xl bg-[#2563EB] px-4 py-2 text-sm font-bold text-white hover:bg-blue-700 cursor-pointer">Save timeout</button>
+                <button type="button" onClick={async () => { await setDoc(doc(db, 'system', 'security'), { admin_idle_minutes: idleMinutes }, { merge: true }); setToastMessage('Session timeout saved.'); }} className="rounded-xl bg-nx-blue px-4 py-2 text-sm font-bold text-white hover:bg-blue-700 cursor-pointer">Save timeout</button>
               </div>
               <div className="border-t border-gray-100 pt-4">
                 <p className="text-sm text-gray-700 mb-2">Sign this admin account out on every device, including this one.</p>
@@ -1908,14 +1908,14 @@ export default function Admin2006Page() {
 
               <div className="bg-white border border-gray-200 rounded-3xl p-6 shadow-sm space-y-4">
                 <div className="flex items-center justify-between border-b border-gray-200 pb-3">
-                  <h2 className="font-black text-lg text-[#111827]">Every outlet&apos;s subscription</h2>
-                  <button type="button" onClick={() => { fetchAdminAccountsData(); loadInvoices(); }} className="text-xs font-bold text-gray-600 hover:text-[#DC2626]">Refresh</button>
+                  <h2 className="font-black text-lg text-nx-ink">Every outlet&apos;s subscription</h2>
+                  <button type="button" onClick={() => { fetchAdminAccountsData(); loadInvoices(); }} className="text-xs font-bold text-gray-600 hover:text-red-600">Refresh</button>
                 </div>
                 <p className="text-xs text-gray-700">Paid means a Razorpay payment has succeeded. Pending means a Razorpay subscription exists but no payment has succeeded yet. Manual means a plan set by an admin, with no payment. Use Sync to pull the latest from Razorpay for one outlet.</p>
                 <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                   <div className="flex flex-wrap gap-2">
                     {chips.map(([key, label, n]) => (
-                      <button key={key} type="button" onClick={() => setSubFilter(key)} className={'rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors cursor-pointer ' + (subFilter === key ? 'bg-[#2563EB] border-[#2563EB] text-white' : 'bg-white border-gray-300 text-gray-800 hover:bg-gray-100')}>
+                      <button key={key} type="button" onClick={() => setSubFilter(key)} className={'rounded-full border px-3.5 py-1.5 text-xs font-bold transition-colors cursor-pointer ' + (subFilter === key ? 'bg-nx-blue border-nx-blue text-white' : 'bg-white border-gray-300 text-gray-800 hover:bg-gray-100')}>
                         {label} · {n}
                       </button>
                     ))}
@@ -1924,7 +1924,7 @@ export default function Admin2006Page() {
                     value={subSearch}
                     onChange={(e) => setSubSearch(e.target.value)}
                     placeholder="Search outlet, owner, email or phone"
-                    className="w-full md:w-80 px-3.5 py-2 bg-white border border-gray-300 rounded-xl text-xs font-semibold text-gray-900 focus:outline-none focus:border-[#2563EB]"
+                    className="w-full md:w-80 px-3.5 py-2 bg-white border border-gray-300 rounded-xl text-xs font-semibold text-gray-900 focus:outline-none focus:border-nx-blue"
                   />
                 </div>
                 <p className="text-xs text-gray-600">Showing {rows.length} of {accounts.length} outlets.</p>
@@ -1953,7 +1953,7 @@ export default function Admin2006Page() {
                             <td className="py-2.5 pr-3">{v.periodEnd ? fmtDate(v.periodEnd) : v.trialEnd ? fmtDate(v.trialEnd) : '—'}</td>
                             <td className="py-2.5 pr-3 font-mono text-xs">{a.razorpay_status || '—'}</td>
                             <td className="py-2.5 text-right whitespace-nowrap">
-                              <button type="button" disabled={!a.razorpay_subscription_id || syncingUid === a.uid} onClick={() => syncFromRazorpay(a.uid)} className="px-2.5 py-1.5 bg-[#2563EB] text-white rounded-lg font-bold hover:bg-blue-700 disabled:opacity-50 cursor-pointer">{syncingUid === a.uid ? 'Syncing…' : 'Sync'}</button>
+                              <button type="button" disabled={!a.razorpay_subscription_id || syncingUid === a.uid} onClick={() => syncFromRazorpay(a.uid)} className="px-2.5 py-1.5 bg-nx-blue text-white rounded-lg font-bold hover:bg-blue-700 disabled:opacity-50 cursor-pointer">{syncingUid === a.uid ? 'Syncing…' : 'Sync'}</button>
                               <button type="button" onClick={() => setInspectOutlet(a)} className="ml-1 px-2.5 py-1.5 bg-white border border-gray-300 text-gray-800 rounded-lg font-bold hover:bg-gray-100 cursor-pointer">Details</button>
                             </td>
                           </tr>
@@ -1965,7 +1965,7 @@ export default function Admin2006Page() {
               </div>
 
               <div className="bg-white border border-gray-200 rounded-3xl p-6 shadow-sm space-y-4">
-                <h2 className="font-black text-lg text-[#111827] border-b border-gray-200 pb-3">Paid invoices</h2>
+                <h2 className="font-black text-lg text-nx-ink border-b border-gray-200 pb-3">Paid invoices</h2>
                 {invoiceRows.length === 0 ? (
                   <p className="text-sm text-gray-700 py-6 text-center">No paid invoices yet.</p>
                 ) : (
@@ -1980,7 +1980,7 @@ export default function Admin2006Page() {
                             <td className="py-2 pr-4 whitespace-nowrap">{r.event_at ? new Date(r.event_at).toLocaleString('en-IN') : '—'}</td>
                             <td className="py-2 pr-4">{nameOf(r.owner_uid)}</td>
                             <td className="py-2 pr-4 font-bold">{money(Number(r.amount_paid) || 0)}</td>
-                            <td className="py-2 pr-4">{r.invoice_url ? <a href={r.invoice_url} target="_blank" rel="noopener noreferrer" className="font-bold text-[#2563EB] hover:underline">{r.invoice_number || 'View'}</a> : '—'}</td>
+                            <td className="py-2 pr-4">{r.invoice_url ? <a href={r.invoice_url} target="_blank" rel="noopener noreferrer" className="font-bold text-nx-blue hover:underline">{r.invoice_number || 'View'}</a> : '—'}</td>
                             <td className="py-2 font-mono text-xs text-gray-700">{r.payment_id || '—'}</td>
                           </tr>
                         ))}
@@ -1998,7 +1998,7 @@ export default function Admin2006Page() {
           <div className="bg-white border border-gray-200 rounded-3xl p-6 shadow-sm space-y-4">
             <div className="flex items-center space-x-2 border-b border-gray-200 pb-3">
               <FileSpreadsheet className="w-5 h-5 text-emerald-600" />
-              <h2 className="font-black text-lg text-[#111827]">Platform Outlets CSV & JSON Data Export</h2>
+              <h2 className="font-black text-lg text-nx-ink">Platform Outlets CSV & JSON Data Export</h2>
             </div>
 
             <p className="text-xs text-gray-700 font-semibold">
@@ -2031,11 +2031,11 @@ export default function Admin2006Page() {
             </button>
 
             <div className="flex items-center space-x-3 border-b border-gray-200 pb-3">
-              <div className="w-10 h-10 rounded-2xl bg-red-50 border border-red-200 text-[#DC2626] flex items-center justify-center font-black text-sm">
+              <div className="w-10 h-10 rounded-2xl bg-red-50 border border-red-200 text-red-600 flex items-center justify-center font-black text-sm">
                 {inspectOutlet.restaurant_name.charAt(0).toUpperCase()}
               </div>
               <div>
-                <h3 className="text-base font-black text-[#111827]">{inspectOutlet.restaurant_name}</h3>
+                <h3 className="text-base font-black text-nx-ink">{inspectOutlet.restaurant_name}</h3>
                 <p className="text-xs text-gray-700 font-mono">UID: {inspectOutlet.uid}</p>
               </div>
             </div>
@@ -2070,7 +2070,7 @@ export default function Admin2006Page() {
 
               <div className="flex justify-between py-1.5 border-b border-gray-100">
                 <span className="text-gray-700">Current Plan & Limit:</span>
-                <span className="font-black text-[#111827] uppercase">
+                <span className="font-black text-nx-ink uppercase">
                   {inspectOutlet.plan || 'free_trial'} (Cap: {inspectOutlet.menu_limit || 15} dishes)
                 </span>
               </div>
@@ -2141,10 +2141,10 @@ export default function Admin2006Page() {
                     value={billingReason}
                     onChange={(e) => setBillingReason(e.target.value)}
                     placeholder="Reason for this change (required, saved in the audit log)"
-                    className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs font-semibold text-gray-900 focus:outline-none focus:border-[#2563EB]"
+                    className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs font-semibold text-gray-900 focus:outline-none focus:border-nx-blue"
                   />
                   <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-                    <button type="button" disabled={billingBusy || !inspectOutlet.razorpay_subscription_id} onClick={() => syncFromRazorpay(inspectOutlet.uid)} className="px-2.5 py-1.5 bg-[#2563EB] text-white rounded-lg hover:bg-blue-700 disabled:opacity-60 cursor-pointer">Sync from Razorpay</button>
+                    <button type="button" disabled={billingBusy || !inspectOutlet.razorpay_subscription_id} onClick={() => syncFromRazorpay(inspectOutlet.uid)} className="px-2.5 py-1.5 bg-nx-blue text-white rounded-lg hover:bg-blue-700 disabled:opacity-60 cursor-pointer">Sync from Razorpay</button>
                     <label className="flex items-center gap-1.5 text-gray-700">
                       Days
                       <input
@@ -2239,7 +2239,7 @@ export default function Admin2006Page() {
               )}
               <div className="flex justify-end gap-3 pt-1">
                 <button type="button" onClick={() => setAccountDialog(null)} className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-bold text-gray-800 hover:bg-gray-50 cursor-pointer">Cancel</button>
-                <button type="button" disabled={!canConfirm || accountBusy} onClick={() => { const a = accountDialog.action; const t = accountDialog.typed; setAccountDialog(null); runAccountControl(a, t); }} className={`rounded-lg px-4 py-2 text-sm font-bold text-white disabled:opacity-40 cursor-pointer ${isKick ? 'bg-red-600 hover:bg-red-700' : 'bg-[#2563EB] hover:bg-blue-700'}`}>{isKick ? 'Delete permanently' : `Confirm ${action}`}</button>
+                <button type="button" disabled={!canConfirm || accountBusy} onClick={() => { const a = accountDialog.action; const t = accountDialog.typed; setAccountDialog(null); runAccountControl(a, t); }} className={`rounded-lg px-4 py-2 text-sm font-bold text-white disabled:opacity-40 cursor-pointer ${isKick ? 'bg-red-600 hover:bg-red-700' : 'bg-nx-blue hover:bg-blue-700'}`}>{isKick ? 'Delete permanently' : `Confirm ${action}`}</button>
               </div>
             </div>
           </div>

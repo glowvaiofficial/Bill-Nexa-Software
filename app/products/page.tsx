@@ -19,7 +19,7 @@ export default function ProductsPage() {
   const [saved, setSaved] = useState('');
 
   const canManage = !activeStaff || activeStaff.role === 'owner' || activeStaff.role === 'manager';
-  const field = 'w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-[#C8102E] focus:outline-none';
+  const field = 'w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-nx-blue focus:outline-none';
 
   const shown = products.filter((p) => {
     const s = q.trim().toLowerCase();
@@ -58,7 +58,7 @@ export default function ProductsPage() {
   const remove = (id: string, n: string) => { if (confirm(`Delete ${n}?`)) deleteDoc(doc(db, 'products', id)); };
 
   return (
-    <div className="space-y-6 font-sans text-[#111827]">
+    <div className="space-y-6 font-sans text-nx-ink">
       <div className="flex flex-col gap-3 border-b border-gray-200 pb-5 md:flex-row md:items-end md:justify-between">
         <div>
           <h1 className="text-xl font-bold">Retail Products</h1>
@@ -88,7 +88,7 @@ export default function ProductsPage() {
             </div>
             {error && <p className="text-sm text-red-600">{error}</p>}
             {saved && <p className="text-sm text-emerald-700">{saved}</p>}
-            <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white"><Plus className="h-4 w-4" />Add product</button>
+            <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-nx-blue px-4 py-2.5 text-sm font-semibold text-white"><Plus className="h-4 w-4" />Add product</button>
           </form>
         )}
 

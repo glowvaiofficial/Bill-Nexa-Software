@@ -30,7 +30,7 @@ export const ItemRow: React.FC<ItemRowProps> = ({ item, onEdit, onError }) => {
   return (
     <div
       onClick={() => onEdit(item)}
-      className="bg-[#EEF2FF] rounded-xl mb-2 p-3 flex items-center justify-between hover:bg-indigo-100/70 transition-all cursor-pointer select-none border border-indigo-100"
+      className="bg-nx-blue-tint rounded-xl mb-2 p-3 flex items-center justify-between hover:bg-indigo-100/70 transition-all cursor-pointer select-none border border-indigo-100"
     >
       <div className="flex items-center space-x-3 min-w-0">
         {/* Food Image */}
@@ -42,14 +42,14 @@ export const ItemRow: React.FC<ItemRowProps> = ({ item, onEdit, onError }) => {
               className="w-full h-full object-cover"
             />
           ) : (
-            <Utensils className="w-6 h-6 text-[#2563EB]" />
+            <Utensils className="w-6 h-6 text-nx-blue" />
           )}
         </div>
 
         {/* Item Details */}
         <div className="min-w-0 space-y-0.5">
-          <h4 className="font-bold text-sm text-[#111827] truncate">{item.name}</h4>
-          <div className="text-sm font-semibold text-[#2563EB]">
+          <h4 className="font-bold text-sm text-nx-ink truncate">{item.name}</h4>
+          <div className="text-sm font-semibold text-nx-blue">
             {formattedPrice}
           </div>
           <button

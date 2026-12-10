@@ -215,7 +215,7 @@ export const CartScreen: React.FC<CartScreenProps> = ({
           <button
             disabled={isPlacingOrder}
             onClick={() => onPlaceOrder(kitchenNotes)}
-            className="w-full py-3.5 bg-[#2563EB] text-white rounded-xl text-sm font-extrabold hover:bg-blue-700 transition-all flex items-center justify-center space-x-2 shadow-md cursor-pointer disabled:opacity-50"
+            className="w-full py-3.5 bg-nx-blue text-white rounded-xl text-sm font-extrabold hover:bg-blue-700 transition-all flex items-center justify-center space-x-2 shadow-md cursor-pointer disabled:opacity-50"
           >
             {isPlacingOrder ? (
               <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white" />

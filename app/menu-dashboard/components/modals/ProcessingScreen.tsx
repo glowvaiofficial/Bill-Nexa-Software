@@ -53,27 +53,27 @@ export const ProcessingScreen: React.FC<ProcessingScreenProps> = ({ isOpen }) =>
         {/* Animated Loading Pulse Dot */}
         <div className="relative w-20 h-20 mx-auto flex items-center justify-center">
           <div className="absolute inset-0 rounded-full bg-blue-100 animate-ping opacity-75" />
-          <div className="w-16 h-16 rounded-full bg-[#2563EB] text-white flex items-center justify-center shadow-lg relative z-10">
+          <div className="w-16 h-16 rounded-full bg-nx-blue text-white flex items-center justify-center shadow-lg relative z-10">
             <Bot className="w-8 h-8 animate-bounce" />
           </div>
         </div>
 
         {/* Titles */}
         <div className="space-y-1">
-          <h2 className="text-2xl font-bold text-[#111827]">Processing Menu Photo</h2>
-          <p className="text-xs text-[#6B7280]">AI Vision is extracting your dishes & rates</p>
+          <h2 className="text-2xl font-bold text-nx-ink">Processing Menu Photo</h2>
+          <p className="text-xs text-gray-500">AI Vision is extracting your dishes & rates</p>
         </div>
 
         {/* Live Progress Bar */}
         <div className="space-y-2">
           <div className="flex items-center justify-between text-xs font-semibold text-gray-600">
             <span>{steps[stepIndex]}</span>
-            <span className="text-[#2563EB] font-bold">{progress}%</span>
+            <span className="text-nx-blue font-bold">{progress}%</span>
           </div>
 
           <div className="w-full bg-gray-100 h-2.5 rounded-full overflow-hidden border border-gray-200">
             <div 
-              className="bg-[#2563EB] h-full rounded-full transition-all duration-500 ease-out"
+              className="bg-nx-blue h-full rounded-full transition-all duration-500 ease-out"
               style={{ width: `${progress}%` }}
             />
           </div>
@@ -81,8 +81,8 @@ export const ProcessingScreen: React.FC<ProcessingScreenProps> = ({ isOpen }) =>
 
         {/* Live Countdown Badge */}
         <div className="bg-blue-50 border border-blue-200 rounded-2xl p-4 space-y-2">
-          <div className="flex items-center justify-center space-x-2 text-xs font-bold text-[#2563EB]">
-            <Clock className="w-4 h-4 animate-spin text-[#2563EB]" />
+          <div className="flex items-center justify-center space-x-2 text-xs font-bold text-nx-blue">
+            <Clock className="w-4 h-4 animate-spin text-nx-blue" />
             <span>Ready in approx. {timeLeft} seconds</span>
           </div>
 

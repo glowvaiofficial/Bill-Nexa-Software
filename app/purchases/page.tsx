@@ -109,14 +109,14 @@ export default function PurchasesPage() {
 
   const removeSupplier = (s: Supplier) => { if (confirm(`Delete ${s.name}?`)) deleteDoc(doc(db, 'suppliers', s.id)); };
 
-  const field = 'w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-[#C8102E] focus:outline-none';
+  const field = 'w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-nx-blue focus:outline-none';
 
   if (!canManage) {
     return <p className="p-10 text-center text-sm text-gray-500">Purchases are managed by the owner or a manager.</p>;
   }
 
   return (
-    <div className="space-y-6 font-sans text-[#111827]">
+    <div className="space-y-6 font-sans text-nx-ink">
       <div className="border-b border-gray-200 pb-5">
         <h1 className="text-xl font-bold">Purchases &amp; Suppliers</h1>
         <p className="text-xs text-gray-500">Record what you buy. Receiving a purchase adds the quantities to stock and updates each product&rsquo;s cost.</p>
@@ -132,7 +132,7 @@ export default function PurchasesPage() {
             <input value={sPhone} onChange={(e) => setSPhone(e.target.value)} placeholder="Phone" className={field} />
             <input value={sGstin} onChange={(e) => setSGstin(e.target.value)} placeholder="GSTIN (optional)" className={field} />
           </div>
-          <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white"><Plus className="h-4 w-4" />Save supplier</button>
+          <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-nx-blue px-4 py-2.5 text-sm font-semibold text-white"><Plus className="h-4 w-4" />Save supplier</button>
           <ul className="mt-2 divide-y divide-gray-100">
             {suppliers.map((s) => (
               <li key={s.id} className="flex items-center justify-between py-2 text-sm">
@@ -185,7 +185,7 @@ export default function PurchasesPage() {
             </table>
           )}
 
-          <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-[#C8102E] px-4 py-2.5 text-sm font-semibold text-white">Receive into stock</button>
+          <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-nx-blue px-4 py-2.5 text-sm font-semibold text-white">Receive into stock</button>
         </form>
       </div>
 

@@ -123,7 +123,7 @@ export const BillTracker: React.FC<BillTrackerProps> = ({
         </div>
 
         {/* Total Card */}
-        <div className="bg-[#0F0F0F] text-white rounded-2xl p-6 shadow-md text-center space-y-2">
+        <div className="bg-nx-ink text-white rounded-2xl p-6 shadow-md text-center space-y-2">
           <p className="text-xs text-gray-400 font-semibold uppercase tracking-widest">Running Grand Total</p>
           <p className="text-4xl font-black text-blue-400 font-bebas tracking-tight">
             ₹{grandTotal.toFixed(2)}
@@ -204,7 +204,7 @@ export const BillTracker: React.FC<BillTrackerProps> = ({
       <div className="p-4 bg-white border-t border-gray-200 space-y-2 sticky bottom-0">
         <button
           onClick={onBackToMenu}
-          className="w-full py-3.5 bg-[#2563EB] text-white rounded-xl text-sm font-bold hover:bg-blue-700 transition-colors shadow-md cursor-pointer"
+          className="w-full py-3.5 bg-nx-blue text-white rounded-xl text-sm font-bold hover:bg-blue-700 transition-colors shadow-md cursor-pointer"
         >
           + Order More Items
         </button>

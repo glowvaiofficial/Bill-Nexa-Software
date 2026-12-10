@@ -22,7 +22,7 @@ export const ConfirmDeleteModal: React.FC<ConfirmDeleteModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200 select-none">
-      <div className="bg-white border border-[#E5E7EB] rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4 font-sans animate-in zoom-in-95 duration-200">
+      <div className="bg-white border border-gray-200 rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4 font-sans animate-in zoom-in-95 duration-200">
         
         {/* Header Icon */}
         <div className="flex items-center justify-between">
@@ -40,8 +40,8 @@ export const ConfirmDeleteModal: React.FC<ConfirmDeleteModalProps> = ({
 
         {/* Text Content */}
         <div className="space-y-1">
-          <h3 className="text-base font-bold text-[#111827]">{title}</h3>
-          <p className="text-xs text-[#6B7280] leading-relaxed">{message}</p>
+          <h3 className="text-base font-bold text-nx-ink">{title}</h3>
+          <p className="text-xs text-gray-500 leading-relaxed">{message}</p>
         </div>
 
         {/* Action Buttons */}
@@ -49,7 +49,7 @@ export const ConfirmDeleteModal: React.FC<ConfirmDeleteModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 py-2.5 bg-white border border-[#E5E7EB] text-[#4B5563] rounded-xl text-xs font-semibold hover:bg-gray-50 transition-colors cursor-pointer"
+            className="flex-1 py-2.5 bg-white border border-gray-200 text-gray-600 rounded-xl text-xs font-semibold hover:bg-gray-50 transition-colors cursor-pointer"
           >
             Cancel
           </button>

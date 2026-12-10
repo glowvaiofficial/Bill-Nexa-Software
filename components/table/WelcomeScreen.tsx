@@ -40,9 +40,9 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
       <div className="space-y-6 my-auto py-8">
         
         {/* Table Badge */}
-        <div className="bg-[#EFF6FF] border border-[#BFDBFE] rounded-2xl p-5 text-center shadow-xs">
+        <div className="bg-nx-blue-tint border border-[#BFDBFE] rounded-2xl p-5 text-center shadow-xs">
           <p className="text-xs text-gray-500 font-bold uppercase tracking-wider">🪑 Your Table</p>
-          <p className="text-4xl font-black text-[#2563EB] tracking-tight font-bebas mt-1">
+          <p className="text-4xl font-black text-nx-blue tracking-tight font-bebas mt-1">
             Table #{tableNumber}
           </p>
         </div>
@@ -62,7 +62,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
                 onClick={() => setSelectedGuests(num)}
                 className={`h-11 rounded-xl text-sm font-bold transition-all cursor-pointer flex items-center justify-center ${
                   selectedGuests === num
-                    ? 'bg-[#2563EB] text-white shadow-md scale-105'
+                    ? 'bg-nx-blue text-white shadow-md scale-105'
                     : 'bg-gray-100 text-gray-700 hover:bg-gray-200 border border-gray-200'
                 }`}
               >
@@ -79,7 +79,7 @@ export const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
         <button
           disabled={isLoading}
           onClick={() => onStartOrdering(selectedGuests)}
-          className="w-full py-4 bg-[#2563EB] text-white rounded-2xl font-bold text-base hover:bg-blue-700 transition-all flex items-center justify-center space-x-2 shadow-lg cursor-pointer disabled:opacity-50"
+          className="w-full py-4 bg-nx-blue text-white rounded-2xl font-bold text-base hover:bg-blue-700 transition-all flex items-center justify-center space-x-2 shadow-lg cursor-pointer disabled:opacity-50"
         >
           {isLoading ? (
             <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white" />

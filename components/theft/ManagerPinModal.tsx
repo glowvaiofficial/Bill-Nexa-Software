@@ -74,8 +74,8 @@ export function ManagerPinModal({
         </button>
 
         <div className="flex items-center gap-2">
-          <Lock className="h-6 w-6 text-[#2563EB]" />
-          <h2 id="manager-pin-title" className="text-base font-black text-[#111827]">{title}</h2>
+          <Lock className="h-6 w-6 text-nx-blue" />
+          <h2 id="manager-pin-title" className="text-base font-black text-nx-ink">{title}</h2>
         </div>
         <p className="text-sm font-semibold text-gray-800">{message}</p>
 
@@ -93,7 +93,7 @@ export function ManagerPinModal({
             <p className="mb-1 text-xs font-bold text-gray-800">Approver PIN</p>
             <div className="mb-3 flex justify-center gap-3" aria-label={`${pin.length} of 4 digits entered`}>
               {[0, 1, 2, 3].map((i) => (
-                <span key={i} className={`h-4 w-4 rounded-full border-2 ${i < pin.length ? 'border-[#2563EB] bg-[#2563EB]' : 'border-gray-300 bg-white'}`} />
+                <span key={i} className={`h-4 w-4 rounded-full border-2 ${i < pin.length ? 'border-nx-blue bg-nx-blue' : 'border-gray-300 bg-white'}`} />
               ))}
             </div>
             <div className="grid grid-cols-3 gap-2">
@@ -109,7 +109,7 @@ export function ManagerPinModal({
 
         <div className="flex gap-3 pt-1">
           <button type="button" onClick={onCancel} className="flex-1 rounded-xl border border-gray-300 bg-white py-2.5 text-sm font-bold text-gray-800 hover:bg-gray-50 cursor-pointer">Cancel</button>
-          <button type="button" disabled={busy} onClick={submit} className="flex-1 rounded-xl bg-[#2563EB] py-2.5 text-sm font-bold text-white hover:bg-blue-700 disabled:opacity-60 cursor-pointer">
+          <button type="button" disabled={busy} onClick={submit} className="flex-1 rounded-xl bg-nx-blue py-2.5 text-sm font-bold text-white hover:bg-blue-700 disabled:opacity-60 cursor-pointer">
             {busy ? 'Approving…' : submitLabel}
           </button>
         </div>

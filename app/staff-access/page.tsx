@@ -198,19 +198,19 @@ export default function StaffSecurityPage() {
     }
   };
 
-  const field = 'w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-[#C8102E] focus:outline-none';
+  const field = 'w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-nx-blue focus:outline-none';
   const tabBtn = (t: Tab, label: string) => (
     <button
       type="button"
       onClick={() => setTab(t)}
-      className={`rounded-xl px-4 py-2 text-sm font-bold ${tab === t ? 'bg-[#2563EB] text-white' : 'bg-gray-100 text-gray-800 hover:bg-gray-200'}`}
+      className={`rounded-xl px-4 py-2 text-sm font-bold ${tab === t ? 'bg-nx-blue text-white' : 'bg-gray-100 text-gray-800 hover:bg-gray-200'}`}
     >
       {label}
     </button>
   );
 
   return (
-    <div className="space-y-6 font-sans text-[#111827]">
+    <div className="space-y-6 font-sans text-nx-ink">
       <div className="border-b border-gray-200 pb-5">
         <h1 className="text-xl font-bold">👥 Staff &amp; Security</h1>
         <p className="text-xs text-gray-600">Give each person a PIN and a role. Staff pick their name and enter their PIN to work. Each bill records who took it.</p>
@@ -239,7 +239,7 @@ export default function StaffSecurityPage() {
             <input value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, '').slice(0, 4))} inputMode="numeric" placeholder="4-digit PIN" className={field} />
             {error && <p className="text-sm text-red-600">{error}</p>}
             {saved && <p className="text-sm text-emerald-700">{saved}</p>}
-            <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white"><UserPlus className="h-4 w-4" />Add person</button>
+            <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-nx-blue px-4 py-2.5 text-sm font-semibold text-white"><UserPlus className="h-4 w-4" />Add person</button>
             <p className="text-[11px] text-gray-600">Once staff exist, the POS asks who is working. Add yourself as Owner so you can sign in to the POS with your PIN too.</p>
           </form>
 
@@ -256,13 +256,13 @@ export default function StaffSecurityPage() {
                         <p className="font-semibold">{m.name} {activeStaff?.id === m.id && <span className="ml-2 text-[11px] text-emerald-700">working now</span>}</p>
                         <p className="text-xs text-gray-600">{ROLE_LABEL[m.role as StaffRole]} · {m.active ? 'Active' : 'Paused'}{m.phone ? ` · ${m.phone}` : ''}</p>
                         {!codeOf(m) && (
-                          <button type="button" onClick={() => regenerate(m)} className="mt-2 text-[11px] font-bold text-[#C8102E]">Create login link</button>
+                          <button type="button" onClick={() => regenerate(m)} className="mt-2 text-[11px] font-bold text-nx-blue">Create login link</button>
                         )}
                         {codeOf(m) && (
                           <div className="mt-2 flex items-center gap-2">
                             <code className="max-w-[220px] truncate rounded bg-gray-100 px-2 py-1 text-[11px]">/staff/{codeOf(m)}</code>
-                            <button type="button" onClick={() => copyLink(m)} className="text-[11px] font-bold text-[#C8102E]">{copied === m.id ? 'Copied' : 'Copy link'}</button>
-                            <button type="button" onClick={() => regenerate(m)} className="text-[11px] text-gray-600 hover:text-[#C8102E]">New link</button>
+                            <button type="button" onClick={() => copyLink(m)} className="text-[11px] font-bold text-nx-blue">{copied === m.id ? 'Copied' : 'Copy link'}</button>
+                            <button type="button" onClick={() => regenerate(m)} className="text-[11px] text-gray-600 hover:text-nx-blue">New link</button>
                           </div>
                         )}
                       </div>
@@ -285,7 +285,7 @@ export default function StaffSecurityPage() {
                           <option value="manager">Manager</option>
                         </select>
                         <div className="flex gap-2 sm:col-span-3">
-                          <button type="button" onClick={() => saveEdit(m)} className="rounded-lg bg-[#2563EB] px-3 py-2 text-xs font-bold text-white">Save details</button>
+                          <button type="button" onClick={() => saveEdit(m)} className="rounded-lg bg-nx-blue px-3 py-2 text-xs font-bold text-white">Save details</button>
                           <button type="button" onClick={() => setEditFor(null)} className="text-xs font-bold text-gray-700">Cancel</button>
                         </div>
                       </div>
@@ -293,7 +293,7 @@ export default function StaffSecurityPage() {
                     {resetFor === m.id && (
                       <div className="mt-3 flex items-center gap-2 rounded-xl bg-amber-50 p-3">
                         <input value={resetPin} onChange={(e) => setResetPin(e.target.value.replace(/\D/g, '').slice(0, 4))} inputMode="numeric" placeholder="New 4-digit PIN" className="w-40 rounded-lg border border-gray-300 px-3 py-2 text-sm" />
-                        <button type="button" onClick={() => saveResetPin(m)} className="rounded-lg bg-[#2563EB] px-3 py-2 text-xs font-bold text-white">Save PIN</button>
+                        <button type="button" onClick={() => saveResetPin(m)} className="rounded-lg bg-nx-blue px-3 py-2 text-xs font-bold text-white">Save PIN</button>
                         <button type="button" onClick={() => setResetFor(null)} className="text-xs font-bold text-gray-700">Cancel</button>
                       </div>
                     )}
@@ -338,7 +338,7 @@ export default function StaffSecurityPage() {
                             disabled={!editable}
                             onClick={() => toggleCell(r, a)}
                             aria-label={`${ROLE_LABEL[r as StaffRole]}: ${PERMISSION_LABEL[a]} ${on ? 'allowed' : 'not allowed'}`}
-                            className={`h-9 w-9 rounded-lg text-base font-black ${on ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-100 text-gray-500'} ${editable ? 'hover:ring-2 hover:ring-[#2563EB] cursor-pointer' : 'cursor-not-allowed opacity-80'}`}
+                            className={`h-9 w-9 rounded-lg text-base font-black ${on ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-100 text-gray-500'} ${editable ? 'hover:ring-2 hover:ring-nx-blue cursor-pointer' : 'cursor-not-allowed opacity-80'}`}
                           >
                             {on ? '✓' : '✕'}
                           </button>

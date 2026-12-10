@@ -154,11 +154,11 @@ export default function MenuDashboardPage() {
     <div className="bg-white min-h-screen pb-20 font-sans">
       
       {/* HEADER ROW */}
-      <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-4 mb-4">
+      <div className="flex items-center justify-between border-b border-gray-200 pb-4 mb-4">
         <div className="flex items-center space-x-3">
           <div>
-            <h1 className="text-xl font-bold text-[#111827]">Menu Management</h1>
-            <p className="text-xs text-[#9CA3AF]">Manage menu cards, categories and dishes</p>
+            <h1 className="text-xl font-bold text-nx-ink">Menu Management</h1>
+            <p className="text-xs text-gray-400">Manage menu cards, categories and dishes</p>
           </div>
         </div>
 
@@ -195,7 +195,7 @@ export default function MenuDashboardPage() {
           <button
             type="button"
             onClick={() => setAddMenuCardOpen(true)}
-            className="px-3.5 py-1.5 bg-blue-50 border border-blue-200 text-[#2563EB] rounded-full text-xs font-bold hover:bg-blue-100 transition-colors flex items-center space-x-1.5 cursor-pointer shadow-xs"
+            className="px-3.5 py-1.5 bg-blue-50 border border-blue-200 text-nx-blue rounded-full text-xs font-bold hover:bg-blue-100 transition-colors flex items-center space-x-1.5 cursor-pointer shadow-xs"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>+ Add Menu Card</span>
@@ -225,13 +225,13 @@ export default function MenuDashboardPage() {
       </div>
 
       {/* MENU CARDS SELECTOR & CATEGORY PILLS CARD */}
-      <div className="mb-5 bg-white border border-[#E5E7EB] rounded-2xl p-4 space-y-3.5 shadow-xs">
+      <div className="mb-5 bg-white border border-gray-200 rounded-2xl p-4 space-y-3.5 shadow-xs">
         
         {/* Menu Cards Row */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="flex items-center space-x-2">
-            <Layers className="w-4 h-4 text-[#2563EB]" />
-            <h2 className="text-xs font-bold text-[#111827] uppercase tracking-wider">Active Menu Card:</h2>
+            <Layers className="w-4 h-4 text-nx-blue" />
+            <h2 className="text-xs font-bold text-nx-ink uppercase tracking-wider">Active Menu Card:</h2>
           </div>
           
           <div className="flex items-center space-x-2 overflow-x-auto no-scrollbar py-0.5">
@@ -247,8 +247,8 @@ export default function MenuDashboardPage() {
                   }}
                   className={`px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all duration-150 cursor-pointer ${
                     isActive
-                      ? 'bg-[#2563EB] text-white shadow-xs scale-[1.01]'
-                      : 'bg-[#F3F4F6] text-[#4B5563] hover:bg-[#E5E7EB] hover:text-[#111827]'
+                      ? 'bg-nx-blue text-white shadow-xs scale-[1.01]'
+                      : 'bg-gray-100 text-gray-600 hover:bg-gray-200 hover:text-nx-ink'
                   }`}
                 >
                   {m}
@@ -259,7 +259,7 @@ export default function MenuDashboardPage() {
             <button
               type="button"
               onClick={() => setAddMenuCardOpen(true)}
-              className="px-3.5 py-1.5 bg-blue-50 border border-blue-200 text-[#2563EB] rounded-full text-xs font-bold hover:bg-blue-100 transition-colors flex items-center space-x-1 shrink-0 cursor-pointer"
+              className="px-3.5 py-1.5 bg-blue-50 border border-blue-200 text-nx-blue rounded-full text-xs font-bold hover:bg-blue-100 transition-colors flex items-center space-x-1 shrink-0 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add Menu</span>
@@ -268,21 +268,21 @@ export default function MenuDashboardPage() {
         </div>
 
         {/* Free-Flowing Category Pills Row */}
-        <div className="pt-2 border-t border-[#F3F4F6]">
+        <div className="pt-2 border-t border-gray-100">
           <div className="flex items-center space-x-2 overflow-x-auto pb-1 pt-0.5 no-scrollbar">
             <button
               type="button"
               onClick={() => setSelectedCategory('all')}
               className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all duration-200 cursor-pointer flex items-center space-x-1.5 shrink-0 ${
                 selectedCategory === 'all'
-                  ? 'bg-[#2563EB] text-white shadow-xs scale-[1.01]'
-                  : 'bg-white border border-[#E5E7EB] text-[#4B5563] hover:bg-[#F9FAFB] hover:border-[#D1D5DB]'
+                  ? 'bg-nx-blue text-white shadow-xs scale-[1.01]'
+                  : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50 hover:border-gray-300'
               }`}
             >
               <span>All Categories</span>
               <span
                 className={`px-1.5 py-0.5 rounded-full text-[10px] font-extrabold ${
-                  selectedCategory === 'all' ? 'bg-white/20 text-white' : 'bg-[#F3F4F6] text-[#6B7280]'
+                  selectedCategory === 'all' ? 'bg-white/20 text-white' : 'bg-gray-100 text-gray-500'
                 }`}
               >
                 {activeMenuItems.length}
@@ -300,14 +300,14 @@ export default function MenuDashboardPage() {
                   onClick={() => setSelectedCategory(cat.id)}
                   className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all duration-200 cursor-pointer flex items-center space-x-1.5 shrink-0 ${
                     isActive
-                      ? 'bg-[#2563EB] text-white shadow-xs scale-[1.01]'
-                      : 'bg-white border border-[#E5E7EB] text-[#4B5563] hover:bg-[#F9FAFB] hover:border-[#D1D5DB]'
+                      ? 'bg-nx-blue text-white shadow-xs scale-[1.01]'
+                      : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50 hover:border-gray-300'
                   }`}
                 >
                   <span>{cat.name}</span>
                   <span
                     className={`px-1.5 py-0.5 rounded-full text-[10px] font-extrabold ${
-                      isActive ? 'bg-white/20 text-white' : 'bg-[#F3F4F6] text-[#6B7280]'
+                      isActive ? 'bg-white/20 text-white' : 'bg-gray-100 text-gray-500'
                     }`}
                   >
                     {count}
@@ -336,12 +336,12 @@ export default function MenuDashboardPage() {
         })}
 
         {displayedCategories.length === 0 && (
-          <div className="text-center py-16 bg-white border border-[#E5E7EB] rounded-3xl space-y-4 p-8 shadow-xs">
+          <div className="text-center py-16 bg-white border border-gray-200 rounded-3xl space-y-4 p-8 shadow-xs">
             <div className="w-16 h-16 rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center mx-auto shadow-xs">
               <Layers className="w-8 h-8" />
             </div>
             <div className="max-w-md mx-auto space-y-1">
-              <h3 className="font-black text-lg text-[#111827]">Your Restaurant Menu is Ready!</h3>
+              <h3 className="font-black text-lg text-nx-ink">Your Restaurant Menu is Ready!</h3>
               <p className="text-xs text-gray-500 font-medium">
                 Sample items were cleared so you can build your own custom restaurant menu. Add your dishes manually or snap a photo of your paper menu!
               </p>
@@ -353,7 +353,7 @@ export default function MenuDashboardPage() {
                   setItemToEdit(null);
                   setAddItemOpen(true);
                 }}
-                className="px-4 py-2.5 bg-[#2563EB] text-white rounded-xl text-xs font-bold hover:bg-blue-700 transition-colors cursor-pointer shadow-xs"
+                className="px-4 py-2.5 bg-nx-blue text-white rounded-xl text-xs font-bold hover:bg-blue-700 transition-colors cursor-pointer shadow-xs"
               >
                 + Add My First Dish
               </button>
@@ -463,7 +463,7 @@ export default function MenuDashboardPage() {
             </div>
 
             <div>
-              <h3 className="text-lg font-black text-[#111827]">Menu Upload Quota Reached!</h3>
+              <h3 className="text-lg font-black text-nx-ink">Menu Upload Quota Reached!</h3>
               <p className="text-xs text-gray-500 font-semibold pt-1">
                 Your <span className="font-extrabold uppercase text-purple-700">{rateLimitQuotaInfo.plan.replace('_', ' ')}</span> workspace plan is capped at <span className="font-extrabold text-gray-900">{rateLimitQuotaInfo.limit} dishes</span>.
               </p>
@@ -487,7 +487,7 @@ export default function MenuDashboardPage() {
                 href="https://wa.me/919666777465?text=Hi%2C%20I%20want%20to%20upgrade%20my%20Bill%20Nexa%20Software%20Subscription%20Plan!"
                 target="_blank"
                 rel="noreferrer"
-                className="w-full py-3 bg-[#2563EB] hover:bg-blue-700 text-white font-extrabold text-xs rounded-xl transition-colors flex items-center justify-center space-x-2 shadow-xs block"
+                className="w-full py-3 bg-nx-blue hover:bg-blue-700 text-white font-extrabold text-xs rounded-xl transition-colors flex items-center justify-center space-x-2 shadow-xs block"
               >
                 <span>Upgrade Plan with Super Admin ⚡</span>
               </a>

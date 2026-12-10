@@ -302,12 +302,12 @@ export default function CashDrawerPage() {
     <div className="space-y-4 bg-white min-h-screen pb-24 font-sans select-none">
       
       {/* HEADER */}
-      <div className="flex items-center space-x-3 border-b border-[#E5E7EB] pb-3">
-        <h1 className="text-xl font-bold text-[#111827]">Cash Drawer</h1>
+      <div className="flex items-center space-x-3 border-b border-gray-200 pb-3">
+        <h1 className="text-xl font-bold text-nx-ink">Cash Drawer</h1>
       </div>
 
       {/* DATE NAVIGATION BAR */}
-      <div className="flex items-center justify-between bg-gray-50 border border-[#E5E7EB] rounded-xl p-2.5 shadow-2xs">
+      <div className="flex items-center justify-between bg-gray-50 border border-gray-200 rounded-xl p-2.5 shadow-2xs">
         <button
           type="button"
           onClick={handlePrevDay}
@@ -317,7 +317,7 @@ export default function CashDrawerPage() {
           <ChevronLeft className="w-4 h-4" />
         </button>
 
-        <div className="font-bold text-sm text-[#111827] flex items-center space-x-1.5">
+        <div className="font-bold text-sm text-nx-ink flex items-center space-x-1.5">
           <span>📅</span>
           <span>{isToday ? `Today • ${formattedDateHeader}` : formattedDateHeader}</span>
           {isShiftClosed && (
@@ -339,7 +339,7 @@ export default function CashDrawerPage() {
       </div>
 
       {isToday && !isShiftClosed && !shiftSession && (
-        <button type="button" onClick={() => setShowOpenShift(true)} className="w-full rounded-xl bg-[#2563EB] px-4 py-3 text-sm font-bold text-white hover:bg-blue-700 cursor-pointer">
+        <button type="button" onClick={() => setShowOpenShift(true)} className="w-full rounded-xl bg-nx-blue px-4 py-3 text-sm font-bold text-white hover:bg-blue-700 cursor-pointer">
           Open today&apos;s shift
         </button>
       )}
@@ -362,10 +362,10 @@ export default function CashDrawerPage() {
       )}
 
       {/* CARD 1 — CASH DRAWER SUMMARY */}
-      <div className="bg-[#EEF2FF] border border-indigo-100 rounded-xl p-4 shadow-xs space-y-3">
+      <div className="bg-nx-blue-tint border border-indigo-100 rounded-xl p-4 shadow-xs space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold text-[#111827] flex items-center space-x-2">
-            <Wallet className="w-5 h-5 text-[#2563EB]" />
+          <h2 className="text-lg font-bold text-nx-ink flex items-center space-x-2">
+            <Wallet className="w-5 h-5 text-nx-blue" />
             <span>Cash Drawer</span>
           </h2>
         </div>
@@ -384,7 +384,7 @@ export default function CashDrawerPage() {
                     setOpeningInput(currentOpening.toString());
                     setEditingOpening(true);
                   }}
-                  className="text-[#2563EB] hover:text-blue-800 cursor-pointer"
+                  className="text-nx-blue hover:text-blue-800 cursor-pointer"
                   title="Edit Opening Balance"
                 >
                   <Pencil className="w-3 h-3" />
@@ -398,17 +398,17 @@ export default function CashDrawerPage() {
                   type="number"
                   value={openingInput}
                   onChange={(e) => setOpeningInput(e.target.value)}
-                  className="w-16 px-1 py-0.5 text-xs border border-[#2563EB] rounded text-center font-bold"
+                  className="w-16 px-1 py-0.5 text-xs border border-nx-blue rounded text-center font-bold"
                 />
                 <button
                   onClick={handleSaveOpening}
-                  className="text-[10px] bg-[#2563EB] text-white px-1.5 py-0.5 rounded font-bold"
+                  className="text-[10px] bg-nx-blue text-white px-1.5 py-0.5 rounded font-bold"
                 >
                   Save
                 </button>
               </div>
             ) : (
-              <div className="text-sm sm:text-base font-bold text-[#111827] mt-1">
+              <div className="text-sm sm:text-base font-bold text-nx-ink mt-1">
                 {isStaff ? <span className="text-xs font-semibold text-gray-500">Hidden</span> : `₹${currentOpening}`}
               </div>
             )}
@@ -433,7 +433,7 @@ export default function CashDrawerPage() {
           {/* Closing Column */}
           <div className="p-2 bg-white rounded-lg border border-indigo-100">
             <div className="text-[11px] font-semibold text-gray-500">Closing</div>
-            <div className="text-sm sm:text-base font-black text-[#111827] mt-1">
+            <div className="text-sm sm:text-base font-black text-nx-ink mt-1">
               {isStaff ? <span className="text-xs font-semibold text-gray-500">Count the drawer</span> : `₹${closingBalance}`}
             </div>
           </div>
@@ -448,12 +448,12 @@ export default function CashDrawerPage() {
       </div>
 
       {/* CARD 2 — CASH IN */}
-      <div className="bg-[#EEF2FF] border border-indigo-100 rounded-xl p-4 shadow-xs space-y-3">
+      <div className="bg-nx-blue-tint border border-indigo-100 rounded-xl p-4 shadow-xs space-y-3">
         <div
           onClick={() => setCashInExpanded(!cashInExpanded)}
           className="flex items-center justify-between cursor-pointer"
         >
-          <div className="flex items-center space-x-2 font-bold text-base text-[#111827]">
+          <div className="flex items-center space-x-2 font-bold text-base text-nx-ink">
             <PlusCircle className="w-5 h-5 text-emerald-600" />
             <span>Cash In</span>
           </div>
@@ -470,7 +470,7 @@ export default function CashDrawerPage() {
             
             {/* Cash Sales Row */}
             <div className="bg-white rounded-lg p-3 border border-indigo-100 space-y-2">
-              <div className="flex justify-between items-center font-bold text-[#111827]">
+              <div className="flex justify-between items-center font-bold text-nx-ink">
                 <span>Cash Sales ({dateCashOrders.length} orders)</span>
                 <span className="text-emerald-700">₹{autoCashInSales.toFixed(2)}</span>
               </div>
@@ -489,7 +489,7 @@ export default function CashDrawerPage() {
 
             {/* Manual Cash In Row */}
             <div className="bg-white rounded-lg p-3 border border-indigo-100 space-y-2">
-              <div className="flex justify-between items-center font-bold text-[#111827]">
+              <div className="flex justify-between items-center font-bold text-nx-ink">
                 <span>Manual Cash In ({manualCashInEntries.length} entries)</span>
                 <span className="text-emerald-700">₹{manualCashInTotal.toFixed(2)}</span>
               </div>
@@ -507,12 +507,12 @@ export default function CashDrawerPage() {
       </div>
 
       {/* CARD 3 — CASH OUT */}
-      <div className="bg-[#EEF2FF] border border-indigo-100 rounded-xl p-4 shadow-xs space-y-3">
+      <div className="bg-nx-blue-tint border border-indigo-100 rounded-xl p-4 shadow-xs space-y-3">
         <div
           onClick={() => setCashOutExpanded(!cashOutExpanded)}
           className="flex items-center justify-between cursor-pointer"
         >
-          <div className="flex items-center space-x-2 font-bold text-base text-[#111827]">
+          <div className="flex items-center space-x-2 font-bold text-base text-nx-ink">
             <MinusCircle className="w-5 h-5 text-red-600" />
             <span>Cash Out</span>
           </div>
@@ -533,7 +533,7 @@ export default function CashDrawerPage() {
                 {manualCashOutEntries.map((c) => (
                   <div key={c.id} className="flex justify-between items-center py-1 border-b border-gray-100 last:border-0 text-xs">
                     <div>
-                      <span className="font-bold text-[#111827]">{c.note}</span>
+                      <span className="font-bold text-nx-ink">{c.note}</span>
                       {c.category && <span className="text-[10px] text-gray-400 block">{c.category}</span>}
                     </div>
                     <span className="font-bold text-red-600">-₹{c.amount}</span>
@@ -546,9 +546,9 @@ export default function CashDrawerPage() {
       </div>
 
       {/* CARD 4 — CASH VERIFICATION */}
-      <div className="bg-[#EEF2FF] border border-indigo-100 rounded-xl p-4 shadow-xs space-y-3">
-        <h2 className="text-base font-bold text-[#111827] flex items-center space-x-2">
-          <ShieldCheck className="w-5 h-5 text-[#2563EB]" />
+      <div className="bg-nx-blue-tint border border-indigo-100 rounded-xl p-4 shadow-xs space-y-3">
+        <h2 className="text-base font-bold text-nx-ink flex items-center space-x-2">
+          <ShieldCheck className="w-5 h-5 text-nx-blue" />
           <span>Cash Verification</span>
         </h2>
 
@@ -557,7 +557,7 @@ export default function CashDrawerPage() {
             <span className="font-semibold text-gray-700">Expected Cash</span>
             {isStaff
               ? <span className="text-xs font-semibold text-gray-500">Hidden. Count the drawer below.</span>
-              : <span className="font-bold text-[#111827]">₹{closingBalance.toFixed(2)}</span>}
+              : <span className="font-bold text-nx-ink">₹{closingBalance.toFixed(2)}</span>}
           </div>
 
           <div className="flex justify-between items-center py-1 border-b border-indigo-100">
@@ -569,7 +569,7 @@ export default function CashDrawerPage() {
                   value={actualCashInput}
                   onChange={(e) => setActualCashInput(e.target.value)}
                   placeholder="Enter cash in drawer"
-                  className="w-28 px-2 py-1 border border-[#2563EB] rounded text-xs font-bold bg-white"
+                  className="w-28 px-2 py-1 border border-nx-blue rounded text-xs font-bold bg-white"
                 />
                 <button
                   type="button"
@@ -578,7 +578,7 @@ export default function CashDrawerPage() {
                     if (!isNaN(val)) setActualCashValue(val);
                     setEditingActualCash(false);
                   }}
-                  className="px-2 py-1 bg-[#2563EB] text-white text-[11px] font-bold rounded"
+                  className="px-2 py-1 bg-nx-blue text-white text-[11px] font-bold rounded"
                 >
                   Confirm
                 </button>
@@ -590,7 +590,7 @@ export default function CashDrawerPage() {
                   setActualCashInput(isStaff ? '' : closingBalance.toString());
                   setEditingActualCash(true);
                 }}
-                className="font-bold text-gray-500 hover:text-[#2563EB] underline cursor-pointer"
+                className="font-bold text-gray-500 hover:text-nx-blue underline cursor-pointer"
               >
                 {actualCashValue !== null ? `₹${actualCashValue.toFixed(2)}` : 'Not counted'}
               </button>
@@ -619,7 +619,7 @@ export default function CashDrawerPage() {
           className={`w-full py-3 rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer ${
             isShiftClosed
               ? 'bg-gray-300 text-gray-600 cursor-not-allowed'
-              : 'bg-[#2563EB] text-white hover:bg-blue-700'
+              : 'bg-nx-blue text-white hover:bg-blue-700'
           }`}
         >
           {isShiftClosed ? 'Shift Closed for Today' : 'Close Shift'}
@@ -631,9 +631,9 @@ export default function CashDrawerPage() {
         <button
           type="button"
           onClick={() => setCashEntryModalOpen(true)}
-          className="px-5 py-3 bg-indigo-100 border border-indigo-300 text-[#111827] rounded-full text-xs font-bold shadow-xl hover:bg-indigo-200 transition-all flex items-center space-x-1.5 cursor-pointer"
+          className="px-5 py-3 bg-indigo-100 border border-indigo-300 text-nx-ink rounded-full text-xs font-bold shadow-xl hover:bg-indigo-200 transition-all flex items-center space-x-1.5 cursor-pointer"
         >
-          <Plus className="w-4 h-4 text-[#2563EB]" />
+          <Plus className="w-4 h-4 text-nx-blue" />
           <span>+ Cash Entry</span>
         </button>
       </div>
@@ -641,10 +641,10 @@ export default function CashDrawerPage() {
       {/* CASH ENTRY MODAL */}
       {cashEntryModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 select-none">
-          <div className="bg-white border border-[#E5E7EB] rounded-2xl max-w-sm w-full p-5 shadow-2xl relative space-y-4 font-sans text-xs">
+          <div className="bg-white border border-gray-200 rounded-2xl max-w-sm w-full p-5 shadow-2xl relative space-y-4 font-sans text-xs">
             
-            <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-2.5">
-              <h3 className="font-bold text-sm text-[#111827]">Cash Entry</h3>
+            <div className="flex items-center justify-between border-b border-gray-200 pb-2.5">
+              <h3 className="font-bold text-sm text-nx-ink">Cash Entry</h3>
               <button onClick={() => setCashEntryModalOpen(false)} className="text-gray-400 hover:text-gray-600">
                 <X className="w-5 h-5" />
               </button>
@@ -660,7 +660,7 @@ export default function CashDrawerPage() {
                     setEntryCategory('Cash Sales');
                   }}
                   className={`py-1.5 font-bold rounded-lg text-xs cursor-pointer ${
-                    entryType === 'in' ? 'bg-[#2563EB] text-white shadow-xs' : 'text-gray-600'
+                    entryType === 'in' ? 'bg-nx-blue text-white shadow-xs' : 'text-gray-600'
                   }`}
                 >
                   Cash In
@@ -689,7 +689,7 @@ export default function CashDrawerPage() {
                   placeholder="500"
                   value={entryAmount}
                   onChange={(e) => setEntryAmount(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm font-bold text-[#111827] focus:outline-none focus:border-[#2563EB]"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm font-bold text-nx-ink focus:outline-none focus:border-nx-blue"
                 />
               </div>
 
@@ -699,7 +699,7 @@ export default function CashDrawerPage() {
                 <select
                   value={entryCategory}
                   onChange={(e) => setEntryCategory(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-xl text-xs font-semibold text-[#111827] focus:outline-none focus:border-[#2563EB]"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-xl text-xs font-semibold text-nx-ink focus:outline-none focus:border-nx-blue"
                 >
                   {entryType === 'in' ? (
                     <>
@@ -726,7 +726,7 @@ export default function CashDrawerPage() {
                   placeholder="e.g. Milk & curd purchase"
                   value={entryDescription}
                   onChange={(e) => setEntryDescription(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-xl text-xs text-[#111827] focus:outline-none focus:border-[#2563EB]"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-xl text-xs text-nx-ink focus:outline-none focus:border-nx-blue"
                 />
               </div>
 
@@ -737,7 +737,7 @@ export default function CashDrawerPage() {
                   type="date"
                   value={entryDate}
                   onChange={(e) => setEntryDate(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-xl text-xs font-semibold text-[#111827] focus:outline-none focus:border-[#2563EB]"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-xl text-xs font-semibold text-nx-ink focus:outline-none focus:border-nx-blue"
                 />
               </div>
 
@@ -752,7 +752,7 @@ export default function CashDrawerPage() {
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-2.5 bg-[#2563EB] text-white rounded-xl text-xs font-bold hover:bg-blue-700 cursor-pointer shadow-xs"
+                  className="flex-1 py-2.5 bg-nx-blue text-white rounded-xl text-xs font-bold hover:bg-blue-700 cursor-pointer shadow-xs"
                 >
                   Save Entry
                 </button>
@@ -765,7 +765,7 @@ export default function CashDrawerPage() {
       {/* CLOSE SHIFT MODAL */}
       {closeShiftModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 select-none">
-          <div className="bg-white border border-[#E5E7EB] rounded-2xl max-w-xs w-full p-5 shadow-2xl text-center space-y-3 font-sans">
+          <div className="bg-white border border-gray-200 rounded-2xl max-w-xs w-full p-5 shadow-2xl text-center space-y-3 font-sans">
             <div className="w-12 h-12 rounded-full bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center mx-auto">
               <Lock className="w-6 h-6" />
             </div>
@@ -807,7 +807,7 @@ export default function CashDrawerPage() {
               <button
                 type="button"
                 onClick={handleConfirmCloseShift}
-                className="flex-1 py-2 bg-[#2563EB] text-white rounded-xl text-xs font-bold hover:bg-blue-700 cursor-pointer shadow-xs"
+                className="flex-1 py-2 bg-nx-blue text-white rounded-xl text-xs font-bold hover:bg-blue-700 cursor-pointer shadow-xs"
               >
                 Close Shift
               </button>
@@ -840,7 +840,7 @@ export default function CashDrawerPage() {
       {cashDropOpen && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/50 p-4">
           <div role="dialog" aria-modal="true" className="w-full max-w-sm space-y-4 rounded-2xl bg-white p-6 shadow-2xl">
-            <h2 className="text-base font-black text-[#111827]">Cash drop</h2>
+            <h2 className="text-base font-black text-nx-ink">Cash drop</h2>
             <p className="text-xs font-semibold text-gray-700">Take cash out of the drawer when it is too full. A manager counts it and approves.</p>
             <div>
               <label htmlFor="drop-amount" className="mb-1 block text-xs font-bold text-gray-800">Amount taken out (₹)</label>
@@ -857,7 +857,7 @@ export default function CashDrawerPage() {
             </div>
             <div className="flex gap-3">
               <button type="button" onClick={() => setCashDropOpen(false)} className="flex-1 rounded-xl border border-gray-300 bg-white py-2.5 text-sm font-bold text-gray-800 hover:bg-gray-50 cursor-pointer">Cancel</button>
-              <button type="button" onClick={continueCashDrop} className="flex-1 rounded-xl bg-[#2563EB] py-2.5 text-sm font-bold text-white hover:bg-blue-700 cursor-pointer">Continue</button>
+              <button type="button" onClick={continueCashDrop} className="flex-1 rounded-xl bg-nx-blue py-2.5 text-sm font-bold text-white hover:bg-blue-700 cursor-pointer">Continue</button>
             </div>
           </div>
         </div>

@@ -93,14 +93,14 @@ export const AddItemModal: React.FC<AddItemModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div className="bg-white border border-[#E5E7EB] rounded-t-2xl sm:rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto font-sans">
+      <div className="bg-white border border-gray-200 rounded-t-2xl sm:rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto font-sans">
         
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-3">
-          <h3 className="font-bold text-base text-[#111827]">
+        <div className="flex items-center justify-between border-b border-gray-200 pb-3">
+          <h3 className="font-bold text-base text-nx-ink">
             {itemToEdit ? 'Edit Menu Item' : 'Add Menu Item'}
           </h3>
-          <button onClick={onClose} className="text-[#9CA3AF] hover:text-[#111827]">
+          <button onClick={onClose} className="text-gray-400 hover:text-nx-ink">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -110,11 +110,11 @@ export const AddItemModal: React.FC<AddItemModalProps> = ({
           
           {/* Field 1: Category */}
           <div>
-            <label className="block text-xs font-semibold text-[#4B5563] mb-1">Category</label>
+            <label className="block text-xs font-semibold text-gray-600 mb-1">Category</label>
             <select
               value={categoryId}
               onChange={(e) => setCategoryId(e.target.value)}
-              className="w-full px-3 py-2 bg-white border border-[#D1D5DB] rounded-md text-xs font-semibold text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+              className="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-xs font-semibold text-nx-ink focus:outline-none focus:ring-2 focus:ring-nx-blue"
             >
               {activeMenuCategories.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -126,29 +126,29 @@ export const AddItemModal: React.FC<AddItemModalProps> = ({
 
           {/* Field 2: Item Name */}
           <div>
-            <label className="block text-xs font-semibold text-[#4B5563] mb-1">Item Name</label>
+            <label className="block text-xs font-semibold text-gray-600 mb-1">Item Name</label>
             <input
               type="text"
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Chicken Biryani"
-              className="w-full px-3 py-2 bg-white border border-[#D1D5DB] rounded-md text-xs text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+              className="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-xs text-nx-ink focus:outline-none focus:ring-2 focus:ring-nx-blue"
             />
           </div>
 
           {/* Field 3: Item Photo */}
           <div>
-            <label className="block text-xs font-semibold text-[#4B5563] mb-1">Item Photo (optional)</label>
-            <label className="border-2 border-dashed border-[#D1D5DB] hover:border-[#2563EB] rounded-xl p-3 flex items-center justify-center space-x-2 cursor-pointer bg-gray-50/50 hover:bg-blue-50/30 transition-colors">
+            <label className="block text-xs font-semibold text-gray-600 mb-1">Item Photo (optional)</label>
+            <label className="border-2 border-dashed border-gray-300 hover:border-nx-blue rounded-xl p-3 flex items-center justify-center space-x-2 cursor-pointer bg-gray-50/50 hover:bg-blue-50/30 transition-colors">
               {imageUrl ? (
                 <div className="flex items-center space-x-3">
-                  <img src={imageUrl} alt="Preview" className="w-12 h-12 object-cover rounded-lg border border-[#E5E7EB]" />
-                  <span className="text-xs text-[#2563EB] font-semibold">Change photo</span>
+                  <img src={imageUrl} alt="Preview" className="w-12 h-12 object-cover rounded-lg border border-gray-200" />
+                  <span className="text-xs text-nx-blue font-semibold">Change photo</span>
                 </div>
               ) : (
-                <div className="flex items-center space-x-2 text-xs text-[#9CA3AF]">
-                  <Upload className="w-4 h-4 text-[#2563EB]" />
+                <div className="flex items-center space-x-2 text-xs text-gray-400">
+                  <Upload className="w-4 h-4 text-nx-blue" />
                   <span>Tap to upload photo</span>
                 </div>
               )}
@@ -158,20 +158,20 @@ export const AddItemModal: React.FC<AddItemModalProps> = ({
 
           {/* Field 4: Price */}
           <div>
-            <label className="block text-xs font-semibold text-[#4B5563] mb-1">Price (₹)</label>
+            <label className="block text-xs font-semibold text-gray-600 mb-1">Price (₹)</label>
             <input
               type="number"
               required
               value={price}
               onChange={(e) => setPrice(e.target.value)}
               placeholder="e.g. 199"
-              className="w-full px-3 py-2 bg-white border border-[#D1D5DB] rounded-md text-xs font-bold text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+              className="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-xs font-bold text-nx-ink focus:outline-none focus:ring-2 focus:ring-nx-blue"
             />
           </div>
 
           {/* Field 5: Half Price / Variant */}
           <div>
-            <label className="block text-xs font-semibold text-[#4B5563] mb-1">
+            <label className="block text-xs font-semibold text-gray-600 mb-1">
               Half Price / Variant (optional)
             </label>
             <input
@@ -179,15 +179,15 @@ export const AddItemModal: React.FC<AddItemModalProps> = ({
               value={halfPrice}
               onChange={(e) => setHalfPrice(e.target.value)}
               placeholder="e.g. 129 (leave blank if single price)"
-              className="w-full px-3 py-2 bg-white border border-[#D1D5DB] rounded-md text-xs text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+              className="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-xs text-nx-ink focus:outline-none focus:ring-2 focus:ring-nx-blue"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-[#4B5563] mb-1">Prepared at</label>
+            <label className="block text-xs font-semibold text-gray-600 mb-1">Prepared at</label>
             <div className="grid grid-cols-2 gap-2">
               {(['kitchen', 'bar'] as const).map((s) => (
-                <button key={s} type="button" onClick={() => setStation(s)} className={`rounded-md border px-3 py-2 text-xs font-semibold ${station === s ? 'border-[#2563EB] bg-blue-50 text-[#1D4ED8]' : 'border-[#D1D5DB] bg-white text-[#4B5563]'}`}>
+                <button key={s} type="button" onClick={() => setStation(s)} className={`rounded-md border px-3 py-2 text-xs font-semibold ${station === s ? 'border-nx-blue bg-blue-50 text-nx-blue-dark' : 'border-gray-300 bg-white text-gray-600'}`}>
                   {s === 'kitchen' ? 'Kitchen' : 'Bar'}
                 </button>
               ))}
@@ -199,14 +199,14 @@ export const AddItemModal: React.FC<AddItemModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 bg-white border border-[#E5E7EB] rounded-xl text-xs font-semibold text-[#4B5563] hover:bg-gray-50"
+              className="px-4 py-2 bg-white border border-gray-200 rounded-xl text-xs font-semibold text-gray-600 hover:bg-gray-50"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="px-4 py-2 bg-[#2563EB] text-white rounded-xl text-xs font-bold hover:bg-blue-700 transition-colors shadow-xs disabled:opacity-60 disabled:cursor-not-allowed"
+              className="px-4 py-2 bg-nx-blue text-white rounded-xl text-xs font-bold hover:bg-blue-700 transition-colors shadow-xs disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {saving ? 'Saving…' : itemToEdit ? 'Save Changes' : 'Save Item'}
             </button>

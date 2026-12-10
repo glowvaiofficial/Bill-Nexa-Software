@@ -33,10 +33,10 @@ export default function LoyaltyPage() {
     setTimeout(() => setMsg(''), 2500);
   };
 
-  const field = 'rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-[#C8102E] focus:outline-none';
+  const field = 'rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-nx-blue focus:outline-none';
 
   return (
-    <div className="space-y-6 font-sans text-[#111827]">
+    <div className="space-y-6 font-sans text-nx-ink">
       <div className="border-b border-gray-200 pb-5">
         <h1 className="text-xl font-bold">Loyalty Points</h1>
         <p className="text-xs text-gray-500">Customers are identified by their mobile number. They earn points on each bill and can use points to pay part of a later bill.</p>
@@ -58,7 +58,7 @@ export default function LoyaltyPage() {
             <label className="text-[11px] text-gray-500">Value of one point (₹)</label>
             <input value={value} onChange={(e) => setValue(e.target.value)} inputMode="decimal" className={`${field} block w-40`} />
           </div>
-          <button type="button" onClick={saveSettings} className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white"><Award className="h-4 w-4" />Save settings</button>
+          <button type="button" onClick={saveSettings} className="inline-flex items-center gap-2 rounded-xl bg-nx-blue px-4 py-2.5 text-sm font-semibold text-white"><Award className="h-4 w-4" />Save settings</button>
           {msg && <p className="text-sm font-semibold text-emerald-700">{msg}</p>}
         </div>
       )}

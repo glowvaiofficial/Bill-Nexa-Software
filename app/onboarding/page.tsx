@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { BrandMark, Wordmark } from '@/components/site/Site';
 import { CheckCircle2, LogOut } from 'lucide-react';
 import { useAppState } from '@/lib/store';
+import { missingOutletDetails } from '@/lib/outletProfile';
 import { auth } from '@/lib/firebase';
 import {
   BUSINESS_TYPES,
@@ -62,6 +63,20 @@ export default function OnboardingPage() {
   const [error, setError] = useState('');
   const [editing, setEditing] = useState(false);
   const prefilled = useRef(false);
+  // Set once the server has saved the details. We then wait for the saved profile to reach this browser
+  // before leaving, so the workspace never opens while the app still thinks setup is unfinished.
+  const [savedGoTo, setSavedGoTo] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!savedGoTo) return;
+    const go = () => router.replace(savedGoTo);
+    if (userProfile && missingOutletDetails(userProfile).length === 0) {
+      go();
+      return;
+    }
+    const t = setTimeout(go, 6000);
+    return () => clearTimeout(t);
+  }, [savedGoTo, userProfile, router]);
 
   useEffect(() => {
     setEditing(new URLSearchParams(window.location.search).get('edit') === '1');
@@ -154,7 +169,8 @@ export default function OnboardingPage() {
         setSaving(false);
         return;
       }
-      router.push(editing ? '/settings' : '/dashboard');
+      // Keep the saving state on until the profile has arrived and the effect above navigates.
+      setSavedGoTo(editing ? '/settings' : '/dashboard');
     } catch (err) {
       console.error('Onboarding save failed:', err);
       setError('Could not save your details. Check your connection and try again.');

@@ -158,27 +158,27 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, setMobileOpen }) =
   };
 
   const sidebarContent = (
-    <div className="w-[280px] bg-white border-r border-[#E5E7EB] h-full flex flex-col justify-between overflow-hidden select-none">
+    <div className="w-[268px] bg-nx-ink text-white border-r-[1.5px] border-nx-ink h-full flex flex-col justify-between overflow-hidden select-none">
       {/* Scrollable Top & Main Nav Area */}
       <div className="flex-1 overflow-y-auto min-h-0">
         {/* Restaurant Header & Profile Dropdown */}
-        <div className="p-4 border-b border-[#E5E7EB] relative">
+        <div className="p-4 border-b border-white/10 relative">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
               {/* Logo Avatar */}
               <BrandMark size={40} />
               <div className="flex flex-col min-w-0">
-                <span className="text-sm font-black text-[#111827] truncate">
+                <span className="text-[15px] font-extrabold text-white truncate font-head tracking-tight">
                   {outletName(userProfile) || 'Set your restaurant name'}
                 </span>
 
-                <span className="text-[11px] font-bold text-[#2563EB] truncate">POS Billing Software</span>
+                <span className="text-[11px] font-bold text-nx-gold truncate">POS Billing Software</span>
               </div>
             </div>
             
             <button 
               onClick={() => setProfileDropdown(!profileDropdown)}
-              className="p-1 rounded-md hover:bg-[#F9FAFB] text-[#4B5563] transition-colors"
+              className="p-1.5 rounded-lg hover:bg-white/10 text-white/70 transition-colors"
               title="Account Options"
             >
               <ChevronDown className="w-4 h-4" />
@@ -187,13 +187,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, setMobileOpen }) =
 
           {/* Profile Dropdown */}
           {profileDropdown && (
-            <div className="absolute left-4 right-4 top-16 bg-white border border-[#E5E7EB] rounded-xl shadow-lg z-50 py-1 font-sans">
+            <div className="absolute left-4 right-4 top-16 bg-white border border-gray-200 rounded-xl shadow-lg z-50 py-1 font-sans">
               <Link 
                 href="/settings" 
                 onClick={() => setProfileDropdown(false)}
-                className="flex items-center space-x-2 px-3 py-2 text-sm text-[#4B5563] hover:bg-[#F9FAFB]"
+                className="flex items-center space-x-2 px-3 py-2 text-sm text-gray-600 hover:bg-gray-50"
               >
-                <User className="w-4 h-4 text-[#9CA3AF]" />
+                <User className="w-4 h-4 text-gray-400" />
                 <span>Restaurant Profile</span>
               </Link>
               <button
@@ -221,7 +221,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, setMobileOpen }) =
             <div key={idx} className={section.label ? 'mt-4' : 'mt-1'}>
               {section.label && (
                 <div 
-                  className="px-3 text-[#9CA3AF] font-semibold tracking-wider uppercase mb-1.5"
+                  className="px-3 text-white/45 font-bold tracking-wider uppercase mb-1.5"
                   style={{ fontSize: '10px', letterSpacing: '0.08em' }}
                 >
                   {section.label}
@@ -257,13 +257,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, setMobileOpen }) =
                       key={item.path}
                       href={item.path}
                       onClick={() => handleNavClick(item)}
-                      className={`h-[38px] px-3 rounded-lg flex items-center space-x-2.5 transition-colors text-xs font-medium ${
+                      className={`h-[38px] px-3 rounded-lg flex items-center space-x-2.5 transition-colors text-[13px] font-medium ${
                         isActive
-                          ? 'bg-[#EEF2FF] text-[#4338CA] font-bold'
-                          : 'text-[#4B5563] hover:bg-[#F9FAFB] hover:text-[#111827]'
+                          ? 'bg-nx-blue text-white font-bold shadow-[inset_3px_0_0_#FFB81C]'
+                          : 'text-white/75 hover:bg-white/10 hover:text-white'
                       }`}
                     >
-                      <Icon className={`w-4 h-4 ${isActive ? 'text-[#4338CA]' : 'text-[#9CA3AF]'}`} />
+                      <Icon className={`w-4 h-4 ${isActive ? 'text-nx-gold' : 'text-white/50'}`} />
                       <span>{item.name}</span>
                     </Link>
                   );
@@ -275,7 +275,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, setMobileOpen }) =
       </div>
 
       {/* Bottom Fixed Section */}
-      <div className="p-3 border-t border-[#E5E7EB] bg-white shrink-0 space-y-1">
+      <div className="p-3 border-t border-white/10 bg-nx-ink shrink-0 space-y-1">
         {bottomNavItems.map((item) => {
           const isActive = pathname === item.path;
           const Icon = item.icon;
@@ -305,18 +305,18 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, setMobileOpen }) =
               key={item.path}
               href={item.path}
               onClick={() => setMobileOpen && setMobileOpen(false)}
-              className={`h-[38px] px-3 rounded-lg flex items-center justify-between transition-colors text-xs font-medium ${
+              className={`h-[38px] px-3 rounded-lg flex items-center justify-between transition-colors text-[13px] font-medium ${
                 isActive
-                  ? 'bg-[#EEF2FF] text-[#4338CA] font-bold'
-                  : 'text-[#4B5563] hover:bg-[#F9FAFB] hover:text-[#111827]'
+                  ? 'bg-nx-blue text-white font-bold shadow-[inset_3px_0_0_#FFB81C]'
+                  : 'text-white/75 hover:bg-white/10 hover:text-white'
               }`}
             >
               <div className="flex items-center space-x-2.5">
-                <Icon className={`w-4 h-4 ${isActive ? 'text-[#4338CA]' : 'text-[#9CA3AF]'}`} />
+                <Icon className={`w-4 h-4 ${isActive ? 'text-nx-gold' : 'text-white/50'}`} />
                 <span>{item.name}</span>
               </div>
               {item.badge && (
-                <span className="bg-red-500 text-white text-[10px] font-semibold px-1.5 py-0.5 rounded-full">
+                <span className="bg-nx-gold text-nx-ink text-[10px] font-extrabold px-1.5 py-0.5 rounded-md">
                   {item.badge}
                 </span>
               )}
@@ -326,25 +326,25 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, setMobileOpen }) =
 
         {/* User Account Card at Bottom */}
         {currentUser && (
-          <div className="p-2 mt-2 bg-indigo-50/70 border border-indigo-100 rounded-xl flex items-center justify-between">
+          <div className="p-2 mt-2 bg-white/10 border border-white/15 rounded-xl flex items-center justify-between">
             <div className="flex items-center space-x-2.5 min-w-0">
               {currentUser?.photoURL ? (
                 // eslint-disable-next-line @next/next/no-img-element -- user-supplied remote photo URL
                 <img
                   src={currentUser.photoURL}
                   alt="Profile"
-                  className="w-7 h-7 rounded-full border border-indigo-200 shrink-0"
+                  className="w-7 h-7 rounded-lg border border-white/30 shrink-0"
                 />
               ) : (
-                <div className="w-7 h-7 rounded-full bg-[#4338CA] text-white flex items-center justify-center font-bold text-xs shrink-0">
+                <div className="w-7 h-7 rounded-lg bg-nx-gold text-nx-ink flex items-center justify-center font-extrabold text-xs shrink-0">
                   {(userProfile?.owner_name || currentUser?.displayName || 'O')[0].toUpperCase()}
                 </div>
               )}
               <div className="min-w-0 flex-1">
-                <div className="font-bold text-xs text-gray-900 truncate">
+                <div className="font-bold text-xs text-white truncate">
                   {outletName(userProfile) || 'Set your restaurant name'}
                 </div>
-                <div className="text-[10px] text-gray-500 truncate">
+                <div className="text-[10px] text-white/60 truncate">
                   {userProfile?.owner_name || currentUser?.email}
                 </div>
               </div>
@@ -357,7 +357,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, setMobileOpen }) =
                 // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- full reload after logout intentionally clears app state
                 window.location.href = '/login';
               }}
-              className="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer shrink-0 ml-1"
+              className="p-1.5 text-white/60 hover:text-white hover:bg-white/10 rounded-lg transition-colors cursor-pointer shrink-0 ml-1"
               title="Sign Out of Restaurant Account"
             >
               <LogOut className="w-4 h-4" />
@@ -369,7 +369,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, setMobileOpen }) =
       {/* Coming Soon Modal */}
       {comingSoonModalItem && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white border border-[#E5E7EB] rounded-2xl max-w-xs w-full p-5 shadow-2xl text-center space-y-3">
+          <div className="bg-white border border-gray-200 rounded-2xl max-w-xs w-full p-5 shadow-2xl text-center space-y-3">
             <div className="w-12 h-12 rounded-full bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center mx-auto">
               <Lock className="w-6 h-6" />
             </div>
@@ -381,7 +381,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, setMobileOpen }) =
             </div>
             <button
               onClick={() => setComingSoonModalItem(null)}
-              className="w-full py-2 bg-[#2563EB] text-white rounded-xl text-xs font-bold hover:bg-blue-700 transition-colors"
+              className="w-full py-2 bg-nx-blue text-white rounded-xl text-xs font-bold hover:bg-blue-700 transition-colors"
             >
               Got it!
             </button>
@@ -403,14 +403,14 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, setMobileOpen }) =
         <div className="fixed inset-0 z-50 lg:hidden flex">
           {/* Overlay */}
           <div 
-            className="fixed inset-0 bg-black/30 backdrop-blur-xs" 
+            className="fixed inset-0 bg-nx-ink/50 backdrop-blur-xs" 
             onClick={() => setMobileOpen && setMobileOpen(false)} 
           />
           {/* Drawer content */}
           <div className="relative z-10 h-full">
             <button
               onClick={() => setMobileOpen && setMobileOpen(false)}
-              className="absolute top-4 right-[-44px] p-2 bg-white rounded-r-md text-[#4B5563]"
+              className="absolute top-4 right-[-44px] p-2 bg-nx-ink rounded-r-md text-white"
             >
               <X className="w-5 h-5" />
             </button>

@@ -40,10 +40,10 @@ export function DiscountLimitSetting() {
   };
 
   return (
-    <div className="bg-white border border-[#E5E7EB] rounded-2xl p-6 shadow-xs space-y-4">
-      <div className="flex items-center space-x-2 border-b border-[#E5E7EB] pb-3">
-        <Percent className="w-5 h-5 text-[#2563EB]" />
-        <h2 className="font-bold text-base text-[#111827]">Staff discount limit</h2>
+    <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-xs space-y-4">
+      <div className="flex items-center space-x-2 border-b border-gray-200 pb-3">
+        <Percent className="w-5 h-5 text-nx-blue" />
+        <h2 className="font-bold text-base text-nx-ink">Staff discount limit</h2>
       </div>
       <p className="text-sm font-semibold text-gray-800">
         Cashiers can give a discount up to this amount on their own. A bigger discount needs a manager&apos;s PIN, and the
@@ -71,7 +71,7 @@ export function DiscountLimitSetting() {
           type="button"
           onClick={save}
           disabled={saving || value.trim() === saved}
-          className="rounded-xl bg-[#2563EB] px-4 py-2 text-sm font-bold text-white hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
+          className="rounded-xl bg-nx-blue px-4 py-2 text-sm font-bold text-white hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
         >
           {saving ? 'Saving…' : 'Save discount limit'}
         </button>

@@ -25,10 +25,10 @@ export const ReviewPhotosScreen: React.FC<ReviewPhotosScreenProps> = ({
       
       {/* Header */}
       <div>
-        <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-4">
+        <div className="flex items-center justify-between border-b border-gray-200 pb-4">
           <button
             onClick={onBack}
-            className="flex items-center space-x-2 text-sm font-bold text-[#111827] hover:text-[#2563EB]"
+            className="flex items-center space-x-2 text-sm font-bold text-nx-ink hover:text-nx-blue"
           >
             <ArrowLeft className="w-5 h-5" />
             <span>Review Photos</span>
@@ -36,19 +36,19 @@ export const ReviewPhotosScreen: React.FC<ReviewPhotosScreenProps> = ({
 
           <button
             onClick={onBack}
-            className="text-xs font-semibold text-[#2563EB] flex items-center space-x-1 hover:underline"
+            className="text-xs font-semibold text-nx-blue flex items-center space-x-1 hover:underline"
           >
             <Plus className="w-4 h-4" />
             <span>Add More</span>
           </button>
         </div>
 
-        <p className="text-xs text-[#9CA3AF] mt-3">1 photo(s) selected</p>
+        <p className="text-xs text-gray-400 mt-3">1 photo(s) selected</p>
 
         {/* Preview Card */}
-        <div className="mt-4 bg-white border border-[#E5E7EB] rounded-xl p-4 shadow-sm relative max-w-md mx-auto">
+        <div className="mt-4 bg-white border border-gray-200 rounded-xl p-4 shadow-sm relative max-w-md mx-auto">
           {/* Badge 1 */}
-          <div className="absolute top-6 left-6 w-7 h-7 rounded-full bg-[#2563EB] text-white font-bold text-xs flex items-center justify-center shadow-md z-10">
+          <div className="absolute top-6 left-6 w-7 h-7 rounded-full bg-nx-blue text-white font-bold text-xs flex items-center justify-center shadow-md z-10">
             1
           </div>
 
@@ -63,13 +63,13 @@ export const ReviewPhotosScreen: React.FC<ReviewPhotosScreenProps> = ({
           <img
             src={imagePreviewUrl}
             alt="Uploaded Menu Card"
-            className="w-full h-80 object-contain rounded-lg bg-gray-50 border border-[#E5E7EB]"
+            className="w-full h-80 object-contain rounded-lg bg-gray-50 border border-gray-200"
           />
         </div>
 
         {/* Info Note */}
         <div className="mt-6 max-w-md mx-auto bg-blue-50 border border-blue-200 rounded-xl p-4 flex items-start space-x-3">
-          <Info className="w-5 h-5 text-[#2563EB] shrink-0 mt-0.5" />
+          <Info className="w-5 h-5 text-nx-blue shrink-0 mt-0.5" />
           <p className="text-xs text-blue-900 leading-relaxed">
             AI will extract menu items, categories, and prices from these menu photos.
           </p>
@@ -80,7 +80,7 @@ export const ReviewPhotosScreen: React.FC<ReviewPhotosScreenProps> = ({
       <div className="pt-6 max-w-md mx-auto w-full">
         <button
           onClick={onProcess}
-          className="w-full h-12 bg-[#2563EB] text-white rounded-full text-sm font-bold hover:bg-blue-700 transition-colors flex items-center justify-center space-x-2 shadow-md cursor-pointer"
+          className="w-full h-12 bg-nx-blue text-white rounded-full text-sm font-bold hover:bg-blue-700 transition-colors flex items-center justify-center space-x-2 shadow-md cursor-pointer"
         >
           <Utensils className="w-4 h-4" />
           <span>Process 1 Photo</span>

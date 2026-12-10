@@ -49,13 +49,13 @@ export default function MarketingPage() {
   const field = 'w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-nx-blue focus:outline-none';
 
   return (
-    <div className="space-y-6 font-sans text-[#111827]">
+    <div className="space-y-6 font-sans text-nx-ink">
       <div className="rounded-2xl border border-nx-blue/30 bg-nx-blue/5 p-5 space-y-2">
         <p className="text-[11px] font-bold uppercase tracking-wide text-nx-blue">Your online ordering link</p>
         <p className="text-sm text-gray-700">Share this with customers. They can browse your menu and order for pick up or delivery.</p>
         <div className="flex flex-wrap items-center gap-3">
           <code className="rounded-lg bg-white px-3 py-2 text-xs break-all">{typeof window !== 'undefined' && dataOwnerId ? `${window.location.origin}/order/${dataOwnerId}` : 'Loading…'}</code>
-          {dataOwnerId && <button type="button" onClick={() => navigator.clipboard.writeText(`${window.location.origin}/order/${dataOwnerId}`)} className="rounded-lg bg-[#2563EB] px-3 py-2 text-xs font-bold text-white">Copy link</button>}
+          {dataOwnerId && <button type="button" onClick={() => navigator.clipboard.writeText(`${window.location.origin}/order/${dataOwnerId}`)} className="rounded-lg bg-nx-blue px-3 py-2 text-xs font-bold text-white">Copy link</button>}
         </div>
       </div>
 
@@ -85,7 +85,7 @@ export default function MarketingPage() {
           </div>
           {error && <p className="text-sm text-red-600">{error}</p>}
           {saved && <p className="text-sm text-emerald-700">{saved}</p>}
-          <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white"><Plus className="h-4 w-4" />Create coupon</button>
+          <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-nx-blue px-4 py-2.5 text-sm font-semibold text-white"><Plus className="h-4 w-4" />Create coupon</button>
         </form>
 
         <div className="rounded-2xl border border-gray-200 p-5">

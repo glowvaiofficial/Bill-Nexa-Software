@@ -116,7 +116,7 @@ export default function OngoingOrdersPage() {
             type="button"
             onClick={() => setFilter(f.key)}
             className={`rounded-full px-4 py-1.5 text-xs font-bold transition ${
-              filter === f.key ? 'bg-[#2563EB] text-white shadow-sm' : 'border border-gray-300 bg-white text-gray-700 hover:bg-gray-100'
+              filter === f.key ? 'bg-nx-blue text-white shadow-sm' : 'border border-gray-300 bg-white text-gray-700 hover:bg-gray-100'
             }`}
           >
             {f.label} · {counts[f.key]}

@@ -108,10 +108,10 @@ export default function BranchesPage() {
 
 
 
-  const field = 'w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-[#C8102E] focus:outline-none';
+  const field = 'w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-nx-blue focus:outline-none';
 
   return (
-    <div className="space-y-6 font-sans text-[#111827]">
+    <div className="space-y-6 font-sans text-nx-ink">
       <div className="border-b border-gray-200 pb-5">
         <h1 className="text-xl font-bold">Multiple Branches</h1>
         <p className="text-xs text-gray-500">Each branch keeps its own account and data. A branch shares its figures only when it chooses to link to a group owner, and it can stop at any time.</p>
@@ -127,7 +127,7 @@ export default function BranchesPage() {
             <p className="text-[11px] text-gray-500">Outlet ID (give this to your group owner)</p>
             <div className="mt-1 flex items-center gap-2">
               <code className="break-all rounded-lg bg-gray-100 px-3 py-2 text-xs">{myId || 'Loading…'}</code>
-              {myId && <button type="button" onClick={copyId} className="rounded-lg bg-[#2563EB] px-3 py-2 text-xs font-bold text-white"><Copy className="inline h-3.5 w-3.5" /> {copied ? 'Copied' : 'Copy'}</button>}
+              {myId && <button type="button" onClick={copyId} className="rounded-lg bg-nx-blue px-3 py-2 text-xs font-bold text-white"><Copy className="inline h-3.5 w-3.5" /> {copied ? 'Copied' : 'Copy'}</button>}
             </div>
           </div>
 
@@ -143,7 +143,7 @@ export default function BranchesPage() {
             <div className="space-y-3">
               <p className="text-sm text-gray-600">Are you a branch of a larger group? Enter your group owner&rsquo;s Outlet ID to share this branch&rsquo;s figures with them.</p>
               <input value={joinId} onChange={(e) => setJoinId(e.target.value.trim())} placeholder="Group owner’s Outlet ID" className={field} />
-              <button type="button" onClick={join} className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white"><Link2 className="h-4 w-4" />Link this branch</button>
+              <button type="button" onClick={join} className="inline-flex items-center gap-2 rounded-xl bg-nx-blue px-4 py-2.5 text-sm font-semibold text-white"><Link2 className="h-4 w-4" />Link this branch</button>
             </div>
           ) : null}
         </div>

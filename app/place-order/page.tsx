@@ -255,13 +255,13 @@ export default function PlaceOrderPage() {
       <div className="flex-1 flex flex-col min-w-0 bg-white space-y-3.5 pr-1">
         
         {/* HEADER & FILTER CARD */}
-        <div className="bg-white border border-[#E5E7EB] rounded-2xl p-4 space-y-3.5 shadow-xs shrink-0">
+        <div className="bg-white border border-gray-200 rounded-2xl p-4 space-y-3.5 shadow-xs shrink-0">
           
           {/* Row 1: Title & Search bar */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h1 className="text-xl font-bold text-[#111827] tracking-tight leading-snug">Place Order (POS)</h1>
-              <p className="text-xs text-[#6B7280]">Select menu items to build bill</p>
+              <h1 className="text-xl font-bold text-nx-ink tracking-tight leading-snug">Place Order (POS)</h1>
+              <p className="text-xs text-gray-500">Select menu items to build bill</p>
             </div>
 
             <form onSubmit={submitScan} className="relative w-full sm:w-56">
@@ -269,20 +269,20 @@ export default function PlaceOrderPage() {
                 value={scanCode}
                 onChange={(e) => setScanCode(e.target.value)}
                 placeholder="Scan barcode…"
-                className="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:border-[#2563EB] focus:outline-none"
+                className="w-full rounded-xl border border-gray-300 px-3 py-2 text-sm focus:border-nx-blue focus:outline-none"
               />
               {scanMsg && <p className={`absolute left-0 top-full mt-1 text-xs font-semibold ${scanMsg.ok ? 'text-emerald-700' : 'text-red-600'}`}>{scanMsg.text}</p>}
             </form>
 
             {menuItems.length > 0 && (
               <div className="relative w-full sm:w-72">
-                <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#9CA3AF]" />
+                <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                 <input
                   type="text"
                   placeholder="Search dishes or items..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-4 py-2 bg-[#F9FAFB] border border-[#E5E7EB] rounded-xl text-xs font-semibold text-[#111827] focus:bg-white focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/10 transition-all placeholder:text-[#9CA3AF]"
+                  className="w-full pl-9 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-xl text-xs font-semibold text-nx-ink focus:bg-white focus:outline-none focus:border-nx-blue focus:ring-2 focus:ring-nx-blue/10 transition-all placeholder:text-gray-400"
                 />
               </div>
             )}
@@ -290,9 +290,9 @@ export default function PlaceOrderPage() {
 
           {/* Row 2: Menu Cards Switcher Tabs */}
           {menus.length > 1 && (
-            <div className="flex items-center space-x-2 pt-2 border-t border-[#F3F4F6]">
-              <span className="text-[11px] font-bold text-[#6B7280] uppercase tracking-wider shrink-0 flex items-center space-x-1 pr-1">
-                <Layers className="w-3.5 h-3.5 text-[#2563EB]" />
+            <div className="flex items-center space-x-2 pt-2 border-t border-gray-100">
+              <span className="text-[11px] font-bold text-gray-500 uppercase tracking-wider shrink-0 flex items-center space-x-1 pr-1">
+                <Layers className="w-3.5 h-3.5 text-nx-blue" />
                 <span>Menu Card:</span>
               </span>
               <div className="flex items-center space-x-2 overflow-x-auto no-scrollbar py-0.5">
@@ -308,8 +308,8 @@ export default function PlaceOrderPage() {
                       }}
                       className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all duration-150 cursor-pointer ${
                         isActive
-                          ? 'bg-[#2563EB] text-white shadow-xs scale-[1.01]'
-                          : 'bg-[#F3F4F6] text-[#4B5563] hover:bg-[#E5E7EB] hover:text-[#111827]'
+                          ? 'bg-nx-blue text-white shadow-xs scale-[1.01]'
+                          : 'bg-gray-100 text-gray-600 hover:bg-gray-200 hover:text-nx-ink'
                       }`}
                     >
                       {m}
@@ -322,7 +322,7 @@ export default function PlaceOrderPage() {
 
           {/* Row 3: FREE FLOWING CATEGORY PILLS BAR WITH SCROLL BUTTONS */}
           {menuCardItems.length > 0 && (
-            <div className="pt-2 border-t border-[#F3F4F6]">
+            <div className="pt-2 border-t border-gray-100">
               <div className="flex items-center space-x-1.5 relative">
                 {/* Left Scroll Button */}
                 <button
@@ -344,14 +344,14 @@ export default function PlaceOrderPage() {
                     onClick={() => setSelectedCategory('all')}
                     className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all duration-200 cursor-pointer flex items-center space-x-1.5 shrink-0 ${
                       selectedCategory === 'all'
-                        ? 'bg-[#2563EB] text-white shadow-xs scale-[1.01]'
-                        : 'bg-white border border-[#E5E7EB] text-[#4B5563] hover:bg-[#F9FAFB] hover:border-[#D1D5DB]'
+                        ? 'bg-nx-blue text-white shadow-xs scale-[1.01]'
+                        : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50 hover:border-gray-300'
                     }`}
                   >
                     <span>All Items</span>
                     <span
                       className={`px-1.5 py-0.5 rounded-full text-[10px] font-extrabold ${
-                        selectedCategory === 'all' ? 'bg-white/20 text-white' : 'bg-[#F3F4F6] text-[#6B7280]'
+                        selectedCategory === 'all' ? 'bg-white/20 text-white' : 'bg-gray-100 text-gray-500'
                       }`}
                     >
                       {menuCardItems.length}
@@ -369,14 +369,14 @@ export default function PlaceOrderPage() {
                         onClick={() => setSelectedCategory(cat.id)}
                         className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all duration-200 cursor-pointer flex items-center space-x-1.5 shrink-0 ${
                           isActive
-                            ? 'bg-[#2563EB] text-white shadow-xs scale-[1.01]'
-                            : 'bg-white border border-[#E5E7EB] text-[#4B5563] hover:bg-[#F9FAFB] hover:border-[#D1D5DB]'
+                            ? 'bg-nx-blue text-white shadow-xs scale-[1.01]'
+                            : 'bg-white border border-gray-200 text-gray-600 hover:bg-gray-50 hover:border-gray-300'
                         }`}
                       >
                         <span>{cat.name}</span>
                         <span
                           className={`px-1.5 py-0.5 rounded-full text-[10px] font-extrabold ${
-                            isActive ? 'bg-white/20 text-white' : 'bg-[#F3F4F6] text-[#6B7280]'
+                            isActive ? 'bg-white/20 text-white' : 'bg-gray-100 text-gray-500'
                           }`}
                         >
                           {count}
@@ -403,19 +403,19 @@ export default function PlaceOrderPage() {
 
         {/* Menu Items Grid OR Empty State */}
         {menuItems.length === 0 ? (
-          <div className="flex-1 border border-[#E5E7EB] rounded-2xl bg-white p-8 flex flex-col items-center justify-center text-center space-y-4 my-auto min-h-[350px]">
-            <div className="w-16 h-16 rounded-full bg-[#EEF2FF] text-[#2563EB] border border-blue-100 flex items-center justify-center shadow-xs">
+          <div className="flex-1 border border-gray-200 rounded-2xl bg-white p-8 flex flex-col items-center justify-center text-center space-y-4 my-auto min-h-[350px]">
+            <div className="w-16 h-16 rounded-full bg-nx-blue-tint text-nx-blue border border-blue-100 flex items-center justify-center shadow-xs">
               <Utensils className="w-8 h-8" />
             </div>
             <div className="space-y-1 max-w-sm">
-              <h2 className="text-lg font-bold text-[#111827]">No menu items yet</h2>
-              <p className="text-xs text-[#9CA3AF]">
+              <h2 className="text-lg font-bold text-nx-ink">No menu items yet</h2>
+              <p className="text-xs text-gray-400">
                 Upload a menu card photo or create items in the Menu Dashboard to start taking customer orders.
               </p>
             </div>
             <Link
               href="/menu-dashboard"
-              className="px-5 py-2.5 bg-[#2563EB] text-white rounded-xl text-xs font-bold hover:bg-blue-700 transition-colors inline-flex items-center space-x-2 shadow-xs cursor-pointer"
+              className="px-5 py-2.5 bg-nx-blue text-white rounded-xl text-xs font-bold hover:bg-blue-700 transition-colors inline-flex items-center space-x-2 shadow-xs cursor-pointer"
             >
               <span>Go to Menu Dashboard to add your items</span>
               <ArrowRight className="w-4 h-4" />
@@ -426,11 +426,11 @@ export default function PlaceOrderPage() {
             {filteredItems.map((item) => (
               <div
                 key={item.id}
-                className="bg-white border border-[#E5E7EB] rounded-xl p-3.5 flex flex-col justify-between hover:border-indigo-300 transition-all shadow-xs group min-w-0 overflow-hidden"
+                className="bg-white border border-gray-200 rounded-xl p-3.5 flex flex-col justify-between hover:border-indigo-300 transition-all shadow-xs group min-w-0 overflow-hidden"
               >
                 <div className="space-y-1">
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="font-bold text-xs sm:text-sm text-[#111827] line-clamp-2 min-w-0">{item.name}</h3>
+                    <h3 className="font-bold text-xs sm:text-sm text-nx-ink line-clamp-2 min-w-0">{item.name}</h3>
                     {blockedFor(item) ? (
                       <span className="text-[10px] sm:text-xs px-2 py-0.5 rounded-full font-semibold bg-red-50 text-red-700 border border-red-200 shrink-0">
                         {item.is_available === false ? 'Unavailable' : 'Out of stock'}
@@ -443,11 +443,11 @@ export default function PlaceOrderPage() {
                   </div>
                 </div>
 
-                <div className="mt-3 pt-2.5 border-t border-[#E5E7EB] space-y-2.5">
+                <div className="mt-3 pt-2.5 border-t border-gray-200 space-y-2.5">
                   {item.half_price ? (
                     <>
-                      <div className="flex items-center justify-between text-xs font-bold text-[#111827]">
-                        <span className="text-[#2563EB]">Half: ₹{item.half_price}</span>
+                      <div className="flex items-center justify-between text-xs font-bold text-nx-ink">
+                        <span className="text-nx-blue">Half: ₹{item.half_price}</span>
                         <span className="text-gray-900">Full: ₹{item.price}</span>
                       </div>
 
@@ -456,7 +456,7 @@ export default function PlaceOrderPage() {
                           type="button"
                           disabled={!!blockedFor(item)}
                           onClick={() => tryAdd(item, 'half', '1 Person', `Added ${item.name} (1 Person)`)}
-                          className="py-1.5 px-2 bg-blue-50 border border-blue-200 hover:bg-blue-100 text-[#2563EB] rounded-lg text-[11px] font-bold transition-colors cursor-pointer text-center truncate disabled:opacity-40 disabled:cursor-not-allowed"
+                          className="py-1.5 px-2 bg-blue-50 border border-blue-200 hover:bg-blue-100 text-nx-blue rounded-lg text-[11px] font-bold transition-colors cursor-pointer text-center truncate disabled:opacity-40 disabled:cursor-not-allowed"
                           title={`Add 1 Person (Half) - ₹${item.half_price}`}
                         >
                           + Half (₹{item.half_price})
@@ -469,7 +469,7 @@ export default function PlaceOrderPage() {
                             setPortionItem(item);
                             setPortionModalOpen(true);
                           }}
-                          className="py-1.5 px-2 disabled:opacity-40 disabled:cursor-not-allowed bg-[#2563EB] text-white rounded-lg text-[11px] font-bold hover:bg-blue-700 transition-colors flex items-center justify-center space-x-1 cursor-pointer truncate shadow-2xs"
+                          className="py-1.5 px-2 disabled:opacity-40 disabled:cursor-not-allowed bg-nx-blue text-white rounded-lg text-[11px] font-bold hover:bg-blue-700 transition-colors flex items-center justify-center space-x-1 cursor-pointer truncate shadow-2xs"
                         >
                           <Plus className="w-3 h-3 shrink-0" />
                           <span>+ Add</span>
@@ -479,7 +479,7 @@ export default function PlaceOrderPage() {
                   ) : (
                     <div className="flex items-center justify-between">
                       <div>
-                        <div className="text-sm sm:text-base font-extrabold text-[#111827]">₹{item.price}</div>
+                        <div className="text-sm sm:text-base font-extrabold text-nx-ink">₹{item.price}</div>
                         <div className="text-[10px] text-gray-400 font-medium">Standard Portion</div>
                       </div>
 
@@ -487,7 +487,7 @@ export default function PlaceOrderPage() {
                         type="button"
                         disabled={!!blockedFor(item)}
                         onClick={() => tryAdd(item, 'full', '1 Person', `Added ${item.name}`)}
-                        className="px-3.5 py-1.5 disabled:opacity-40 disabled:cursor-not-allowed bg-[#2563EB] text-white rounded-lg text-xs font-bold hover:bg-blue-700 transition-colors flex items-center space-x-1 cursor-pointer shrink-0 shadow-2xs"
+                        className="px-3.5 py-1.5 disabled:opacity-40 disabled:cursor-not-allowed bg-nx-blue text-white rounded-lg text-xs font-bold hover:bg-blue-700 transition-colors flex items-center space-x-1 cursor-pointer shrink-0 shadow-2xs"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         <span>Add</span>
@@ -499,7 +499,7 @@ export default function PlaceOrderPage() {
             ))}
 
             {filteredItems.length === 0 && (
-              <div className="col-span-full text-center py-12 text-[#9CA3AF]">
+              <div className="col-span-full text-center py-12 text-gray-400">
                 No menu items match your filter.
               </div>
             )}
@@ -508,14 +508,14 @@ export default function PlaceOrderPage() {
       </div>
 
       {/* RIGHT: Active Cart & Billing Panel (FIXED LAYOUT - Non-Scrolling Header/Footer, Internal Items Scroll) */}
-      <div className="w-full lg:w-[380px] xl:w-[400px] bg-white border border-[#E5E7EB] rounded-2xl flex flex-col justify-between overflow-hidden shadow-xs shrink-0 lg:sticky lg:top-16 lg:h-[calc(100vh-5.5rem)]">
+      <div className="w-full lg:w-[380px] xl:w-[400px] bg-white border border-gray-200 rounded-2xl flex flex-col justify-between overflow-hidden shadow-xs shrink-0 lg:sticky lg:top-16 lg:h-[calc(100vh-5.5rem)]">
         
         {/* Cart Header (Fixed Top) */}
-        <div className="p-3.5 sm:p-4 border-b border-[#E5E7EB] bg-white space-y-2.5 shrink-0">
+        <div className="p-3.5 sm:p-4 border-b border-gray-200 bg-white space-y-2.5 shrink-0">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
-              <ShoppingCart className="w-5 h-5 text-[#2563EB]" />
-              <h2 className="font-bold text-base text-[#111827]">Current Order</h2>
+              <ShoppingCart className="w-5 h-5 text-nx-blue" />
+              <h2 className="font-bold text-base text-nx-ink">Current Order</h2>
             </div>
             
             <div className="flex items-center space-x-2">
@@ -523,7 +523,7 @@ export default function PlaceOrderPage() {
                 <button
                   type="button"
                   onClick={() => setCartOverlayOpen(true)}
-                  className="px-2.5 py-1 bg-blue-50 text-[#2563EB] border border-blue-200 rounded-lg text-xs font-bold hover:bg-blue-100 transition-colors flex items-center space-x-1 cursor-pointer"
+                  className="px-2.5 py-1 bg-blue-50 text-nx-blue border border-blue-200 rounded-lg text-xs font-bold hover:bg-blue-100 transition-colors flex items-center space-x-1 cursor-pointer"
                 >
                   <Eye className="w-3.5 h-3.5" />
                   <span>View Full Cart</span>
@@ -542,15 +542,15 @@ export default function PlaceOrderPage() {
           </div>
 
           {/* Order Type Switcher */}
-          <div className="grid grid-cols-3 gap-1 p-1 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB]">
+          <div className="grid grid-cols-3 gap-1 p-1 bg-gray-50 rounded-xl border border-gray-200">
             {(['dine-in', 'takeaway', 'delivery'] as OrderType[]).map((type) => (
               <button
                 key={type}
                 onClick={() => setCartOrderType(type)}
                 className={`py-1.5 text-xs font-semibold rounded-lg capitalize transition-all cursor-pointer ${
                   cartOrderType === type
-                    ? 'bg-[#2563EB] text-white shadow-xs'
-                    : 'text-[#9CA3AF] hover:text-[#4B5563]'
+                    ? 'bg-nx-blue text-white shadow-xs'
+                    : 'text-gray-400 hover:text-gray-600'
                 }`}
               >
                 {type}
@@ -561,11 +561,11 @@ export default function PlaceOrderPage() {
           {/* Table Selector (if Dine-in) */}
           {cartOrderType === 'dine-in' && (
             <div className="flex items-center space-x-2">
-              <span className="text-xs font-semibold text-[#4B5563] shrink-0">Table:</span>
+              <span className="text-xs font-semibold text-gray-600 shrink-0">Table:</span>
               <select
                 value={cartTableId || ''}
                 onChange={(e) => setCartTableId(e.target.value || null)}
-                className="flex-1 px-3 py-1.5 bg-white border border-[#D1D5DB] rounded-lg text-xs font-medium text-[#111827] focus:outline-none focus:border-[#2563EB]"
+                className="flex-1 px-3 py-1.5 bg-white border border-gray-300 rounded-lg text-xs font-medium text-nx-ink focus:outline-none focus:border-nx-blue"
               >
                 {tables.map((t) => (
                   <option key={t.id} value={t.id}>
@@ -583,14 +583,14 @@ export default function PlaceOrderPage() {
               placeholder="Guest Name"
               value={cartCustomerName}
               onChange={(e) => setCartCustomerName(e.target.value)}
-              className="px-2.5 py-1.5 bg-white border border-[#D1D5DB] rounded-lg text-xs text-[#111827] focus:outline-none focus:border-[#2563EB]"
+              className="px-2.5 py-1.5 bg-white border border-gray-300 rounded-lg text-xs text-nx-ink focus:outline-none focus:border-nx-blue"
             />
             <input
               type="text"
               placeholder="Phone Number"
               value={cartCustomerPhone}
               onChange={(e) => setCartCustomerPhone(e.target.value)}
-              className="px-2.5 py-1.5 bg-white border border-[#D1D5DB] rounded-lg text-xs text-[#111827] focus:outline-none focus:border-[#2563EB]"
+              className="px-2.5 py-1.5 bg-white border border-gray-300 rounded-lg text-xs text-nx-ink focus:outline-none focus:border-nx-blue"
             />
           </div>
         </div>
@@ -604,13 +604,13 @@ export default function PlaceOrderPage() {
             return (
               <div
                 key={`${line.item.id}-${line.variant}-${idx}`}
-                className="flex items-center justify-between p-2.5 border border-[#E5E7EB] rounded-xl bg-white"
+                className="flex items-center justify-between p-2.5 border border-gray-200 rounded-xl bg-white"
               >
                 <div className="flex-1 min-w-0 pr-2">
-                  <div className="text-xs font-semibold text-[#111827] truncate">
+                  <div className="text-xs font-semibold text-nx-ink truncate">
                     {line.item.name}
                   </div>
-                  <div className="text-[11px] text-[#9CA3AF]">
+                  <div className="text-[11px] text-gray-400">
                     {line.variantLabel || (line.variant === 'half' ? '1 Person' : '2 Persons')} • ₹{unitPrice}
                   </div>
                 </div>
@@ -619,21 +619,21 @@ export default function PlaceOrderPage() {
                 <div className="flex items-center space-x-2 shrink-0">
                   <button
                     onClick={() => updateCartQty(line.item.id, line.variant, -1)}
-                    className="w-6 h-6 rounded-md border border-[#E5E7EB] flex items-center justify-center text-[#4B5563] hover:bg-[#F9FAFB] cursor-pointer"
+                    className="w-6 h-6 rounded-md border border-gray-200 flex items-center justify-center text-gray-600 hover:bg-gray-50 cursor-pointer"
                   >
                     <Minus className="w-3 h-3" />
                   </button>
-                  <span className="text-xs font-bold text-[#111827] w-4 text-center">
+                  <span className="text-xs font-bold text-nx-ink w-4 text-center">
                     {line.qty}
                   </span>
                   <button
                     onClick={() => { const why = updateCartQty(line.item.id, line.variant, 1); if (why) showToast(why); }}
-                    className="w-6 h-6 rounded-md border border-[#E5E7EB] flex items-center justify-center text-[#4B5563] hover:bg-[#F9FAFB] cursor-pointer"
+                    className="w-6 h-6 rounded-md border border-gray-200 flex items-center justify-center text-gray-600 hover:bg-gray-50 cursor-pointer"
                   >
                     <Plus className="w-3 h-3" />
                   </button>
 
-                  <span className="text-xs font-bold text-[#111827] w-14 text-right">
+                  <span className="text-xs font-bold text-nx-ink w-14 text-right">
                     ₹{lineTotal}
                   </span>
                 </div>
@@ -642,7 +642,7 @@ export default function PlaceOrderPage() {
           })}
 
           {cart.length === 0 && (
-            <div className="h-40 flex flex-col items-center justify-center text-center text-[#9CA3AF] space-y-2">
+            <div className="h-40 flex flex-col items-center justify-center text-center text-gray-400 space-y-2">
               <ShoppingCart className="w-8 h-8 text-gray-300" />
               <p className="text-xs">No items in order yet.</p>
             </div>
@@ -650,23 +650,23 @@ export default function PlaceOrderPage() {
         </div>
 
         {/* Bill Summary & Payment Actions (Fixed Bottom) */}
-        <div className="p-3.5 sm:p-4 border-t border-[#E5E7EB] bg-white space-y-2.5 shrink-0">
+        <div className="p-3.5 sm:p-4 border-t border-gray-200 bg-white space-y-2.5 shrink-0">
           
           {/* Subtotal, Tax, Discount */}
-          <div className="space-y-1.5 text-xs text-[#4B5563]">
+          <div className="space-y-1.5 text-xs text-gray-600">
             <div className="flex justify-between">
               <span>Subtotal</span>
-              <span className="font-semibold text-[#111827]">₹{subtotal.toFixed(2)}</span>
+              <span className="font-semibold text-nx-ink">₹{subtotal.toFixed(2)}</span>
             </div>
             <div className="flex justify-between">
               <span>GST ({cartTaxPercent}%)</span>
-              <span className="font-semibold text-[#111827]">₹{tax.toFixed(2)}</span>
+              <span className="font-semibold text-nx-ink">₹{tax.toFixed(2)}</span>
             </div>
             
             {/* Discount input row. Roles without the discount permission see no field. */}
             {canDiscount && (
             <div className="flex justify-between items-center pt-1">
-              <span className="flex items-center space-x-1 text-[#9CA3AF]">
+              <span className="flex items-center space-x-1 text-gray-400">
                 <Tag className="w-3.5 h-3.5" />
                 <span>Discount (₹)</span>
               </span>
@@ -676,15 +676,15 @@ export default function PlaceOrderPage() {
                 value={cartDiscount || ''}
                 onChange={(e) => setCartDiscount(Math.max(0, Number(e.target.value) || 0))}
                 placeholder="0"
-                className="w-20 px-2 py-1 text-right bg-white border border-[#D1D5DB] rounded-md text-xs font-semibold focus:outline-none focus:border-[#2563EB]"
+                className="w-20 px-2 py-1 text-right bg-white border border-gray-300 rounded-md text-xs font-semibold focus:outline-none focus:border-nx-blue"
               />
             </div>
             )}
 
             {/* Grand Total */}
-            <div className="flex justify-between items-center text-base font-bold text-[#111827] pt-2 border-t border-[#E5E7EB]">
+            <div className="flex justify-between items-center text-base font-bold text-nx-ink pt-2 border-t border-gray-200">
               <span>Total Payable</span>
-              <span className="text-[#2563EB]">₹{grandTotal.toFixed(2)}</span>
+              <span className="text-nx-blue">₹{grandTotal.toFixed(2)}</span>
             </div>
           </div>
 
@@ -693,7 +693,7 @@ export default function PlaceOrderPage() {
             <button
               disabled={cart.length === 0}
               onClick={() => setCartOverlayOpen(true)}
-              className="h-10 bg-[#2563EB] text-white rounded-xl text-xs font-bold hover:bg-blue-700 transition-colors flex items-center justify-center space-x-1.5 cursor-pointer disabled:opacity-50 shadow-xs"
+              className="h-10 bg-nx-blue text-white rounded-xl text-xs font-bold hover:bg-blue-700 transition-colors flex items-center justify-center space-x-1.5 cursor-pointer disabled:opacity-50 shadow-xs"
             >
               <ShoppingCart className="w-4 h-4" />
               <span>Proceed to Cart</span>
@@ -702,7 +702,7 @@ export default function PlaceOrderPage() {
             <button
               disabled={cart.length === 0}
               onClick={() => handleCheckout('cash')}
-              className="h-10 bg-white border border-[#111827] text-[#111827] rounded-xl text-xs font-bold hover:bg-[#F9FAFB] transition-colors flex items-center justify-center space-x-1.5 cursor-pointer disabled:opacity-50"
+              className="h-10 bg-white border border-nx-ink text-nx-ink rounded-xl text-xs font-bold hover:bg-gray-50 transition-colors flex items-center justify-center space-x-1.5 cursor-pointer disabled:opacity-50"
             >
               <Wallet className="w-4 h-4" />
               <span>Quick Cash</span>

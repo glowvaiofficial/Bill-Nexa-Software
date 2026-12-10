@@ -24,10 +24,10 @@ export const CategorySection: React.FC<CategorySectionProps> = ({
   const [showDeleteModal, setShowDeleteModal] = useState(false);
 
   return (
-    <div className="bg-white border border-[#E5E7EB] rounded-xl mb-4 p-4 shadow-xs space-y-3 font-sans">
+    <div className="bg-white border border-gray-200 rounded-xl mb-4 p-4 shadow-xs space-y-3 font-sans">
       {/* Category Header Row */}
-      <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-3">
-        <h3 className="font-bold text-lg text-[#2563EB] uppercase tracking-wide">
+      <div className="flex items-center justify-between border-b border-gray-200 pb-3">
+        <h3 className="font-bold text-lg text-nx-blue uppercase tracking-wide">
           {category.name}
         </h3>
         
@@ -50,7 +50,7 @@ export const CategorySection: React.FC<CategorySectionProps> = ({
         ))}
 
         {items.length === 0 && (
-          <div className="text-center py-4 text-xs text-[#9CA3AF] bg-[#F9FAFB] rounded-xl border border-dashed border-[#E5E7EB]">
+          <div className="text-center py-4 text-xs text-gray-400 bg-gray-50 rounded-xl border border-dashed border-gray-200">
             No items in this category yet. Tap &quot;+ Add Item&quot; below to create one.
           </div>
         )}

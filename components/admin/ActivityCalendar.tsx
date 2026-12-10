@@ -61,7 +61,7 @@ export function ActivityCalendar({ names }: { names: Record<string, string> }) {
     <div className="bg-white border border-gray-200 rounded-3xl p-6 shadow-sm space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="font-black text-lg text-[#111827]">Activity calendar</h2>
+          <h2 className="font-black text-lg text-nx-ink">Activity calendar</h2>
           <p className="text-xs text-gray-600">Pick a day to see how many outlets were active. Days before this feature started show no data.</p>
         </div>
         <div className="flex items-center gap-2">
@@ -87,7 +87,7 @@ export function ActivityCalendar({ names }: { names: Record<string, string> }) {
               key={key}
               type="button"
               onClick={() => setSelected(key)}
-              className={`flex h-16 flex-col items-center justify-center rounded-xl border text-sm cursor-pointer ${isSel ? 'border-[#2563EB] bg-blue-50' : 'border-gray-200 hover:bg-gray-50'}`}
+              className={`flex h-16 flex-col items-center justify-center rounded-xl border text-sm cursor-pointer ${isSel ? 'border-nx-blue bg-blue-50' : 'border-gray-200 hover:bg-gray-50'}`}
             >
               <span className="font-bold text-gray-900">{day}</span>
               {count > 0 && <span className="text-[11px] font-extrabold text-emerald-700">{count} active</span>}

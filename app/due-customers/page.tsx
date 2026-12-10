@@ -121,12 +121,12 @@ export default function DueCustomersPage() {
     <div className="space-y-4 bg-white min-h-screen pb-16 font-sans select-none">
       
       {/* HEADER */}
-      <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-3">
-        <h1 className="text-xl font-bold text-[#111827]">Due & Customers</h1>
+      <div className="flex items-center justify-between border-b border-gray-200 pb-3">
+        <h1 className="text-xl font-bold text-nx-ink">Due & Customers</h1>
         <button
           type="button"
           onClick={() => setToastMessage('Customer ledger link copied!')}
-          className="p-2 text-gray-500 hover:text-[#2563EB] transition-colors cursor-pointer"
+          className="p-2 text-gray-500 hover:text-nx-blue transition-colors cursor-pointer"
           title="Share Ledger"
         >
           <Share2 className="w-5 h-5" />
@@ -134,12 +134,12 @@ export default function DueCustomersPage() {
       </div>
 
       {/* TOP TABS: Due Customers | All Customers */}
-      <div className="flex border-b border-[#E5E7EB]">
+      <div className="flex border-b border-gray-200">
         <button
           onClick={() => setActiveTab('due')}
           className={`pb-2.5 px-4 text-xs font-bold border-b-2 transition-colors cursor-pointer ${
             activeTab === 'due'
-              ? 'border-[#2563EB] text-[#2563EB]'
+              ? 'border-nx-blue text-nx-blue'
               : 'border-transparent text-gray-500 hover:text-gray-800'
           }`}
         >
@@ -149,7 +149,7 @@ export default function DueCustomersPage() {
           onClick={() => setActiveTab('all')}
           className={`pb-2.5 px-4 text-xs font-bold border-b-2 transition-colors cursor-pointer ${
             activeTab === 'all'
-              ? 'border-[#2563EB] text-[#2563EB]'
+              ? 'border-nx-blue text-nx-blue'
               : 'border-transparent text-gray-500 hover:text-gray-800'
           }`}
         >
@@ -165,14 +165,14 @@ export default function DueCustomersPage() {
           <button
             type="button"
             onClick={() => setAddModalOpen(true)}
-            className="w-full py-3 bg-[#2563EB] text-white rounded-2xl text-xs font-bold hover:bg-blue-700 transition-colors flex items-center justify-center space-x-2 shadow-xs cursor-pointer"
+            className="w-full py-3 bg-nx-blue text-white rounded-2xl text-xs font-bold hover:bg-blue-700 transition-colors flex items-center justify-center space-x-2 shadow-xs cursor-pointer"
           >
             <UserPlus className="w-4 h-4" />
             <span>+ Add Credit/Due Customer</span>
           </button>
 
           {/* KPI SUMMARY CARD */}
-          <div className="bg-[#EEF2FF] border border-indigo-100 rounded-2xl p-4 shadow-xs space-y-3">
+          <div className="bg-nx-blue-tint border border-indigo-100 rounded-2xl p-4 shadow-xs space-y-3">
             <div>
               <div className="text-xs font-medium text-gray-600">Total Outstanding Due</div>
               <div className="text-2xl font-bold text-emerald-600 mt-0.5">
@@ -204,16 +204,16 @@ export default function DueCustomersPage() {
               placeholder="Search by name or mobile"
               value={dueSearch}
               onChange={(e) => setDueSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 bg-[#F3F4F6] border border-transparent rounded-xl text-xs text-[#111827] focus:bg-white focus:border-[#2563EB] focus:outline-none transition-all placeholder:text-gray-400"
+              className="w-full pl-10 pr-4 py-2.5 bg-gray-100 border border-transparent rounded-xl text-xs text-nx-ink focus:bg-white focus:border-nx-blue focus:outline-none transition-all placeholder:text-gray-400"
             />
           </div>
 
           {/* DUE CUSTOMERS LIST */}
           <div className="space-y-3">
             {filteredDueCustomers.map((cust) => (
-              <div key={cust.id} className="bg-white border border-[#E5E7EB] rounded-2xl p-4 shadow-xs flex items-center justify-between">
+              <div key={cust.id} className="bg-white border border-gray-200 rounded-2xl p-4 shadow-xs flex items-center justify-between">
                 <div className="space-y-1">
-                  <div className="font-bold text-sm text-[#111827]">{cust.name}</div>
+                  <div className="font-bold text-sm text-nx-ink">{cust.name}</div>
                   <div className="text-xs text-gray-500 flex items-center space-x-1">
                     <Phone className="w-3 h-3 text-gray-400" />
                     <span>{cust.phone}</span>
@@ -268,12 +268,12 @@ export default function DueCustomersPage() {
                 placeholder="Name or mobile..."
                 value={allSearch}
                 onChange={(e) => setAllSearch(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 bg-[#F3F4F6] border border-transparent rounded-xl text-xs text-[#111827] focus:bg-white focus:border-[#2563EB] focus:outline-none transition-all placeholder:text-gray-400"
+                className="w-full pl-10 pr-4 py-2.5 bg-gray-100 border border-transparent rounded-xl text-xs text-nx-ink focus:bg-white focus:border-nx-blue focus:outline-none transition-all placeholder:text-gray-400"
               />
             </div>
             <button
               type="button"
-              className="p-2.5 bg-[#F3F4F6] border border-transparent rounded-xl text-gray-600 hover:bg-gray-200 transition-colors cursor-pointer"
+              className="p-2.5 bg-gray-100 border border-transparent rounded-xl text-gray-600 hover:bg-gray-200 transition-colors cursor-pointer"
               title="Filter"
             >
               <Filter className="w-4 h-4" />
@@ -283,10 +283,10 @@ export default function DueCustomersPage() {
           {/* ALL CUSTOMERS CARDS */}
           <div className="space-y-2.5">
             {filteredAllCustomers.map((cust) => (
-              <div key={cust.id} className="bg-[#EEF2FF] border border-indigo-100 rounded-2xl p-4 shadow-xs space-y-2">
+              <div key={cust.id} className="bg-nx-blue-tint border border-indigo-100 rounded-2xl p-4 shadow-xs space-y-2">
                 <div className="flex items-start justify-between">
                   <div>
-                    <div className="font-bold text-sm text-[#111827]">{cust.name}</div>
+                    <div className="font-bold text-sm text-nx-ink">{cust.name}</div>
                     <div className="text-xs text-gray-600 flex items-center space-x-1 mt-0.5">
                       <Phone className="w-3.5 h-3.5 text-gray-500" />
                       <span>{cust.phone}</span>
@@ -297,7 +297,7 @@ export default function DueCustomersPage() {
                     <button
                       type="button"
                       onClick={() => setToastMessage(`Editing ${cust.name}`)}
-                      className="p-1.5 text-gray-600 hover:text-[#2563EB] transition-colors cursor-pointer"
+                      className="p-1.5 text-gray-600 hover:text-nx-blue transition-colors cursor-pointer"
                       title="Edit Customer"
                     >
                       <Pencil className="w-4 h-4" />
@@ -325,10 +325,10 @@ export default function DueCustomersPage() {
       {/* MODAL: Add Credit/Due Customer */}
       {addModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 select-none">
-          <div className="bg-[#EEF2FF] border border-indigo-200 rounded-3xl max-w-sm w-full p-6 shadow-2xl relative space-y-4 font-sans text-xs">
+          <div className="bg-nx-blue-tint border border-indigo-200 rounded-3xl max-w-sm w-full p-6 shadow-2xl relative space-y-4 font-sans text-xs">
             
             <div className="flex items-center justify-between border-b border-indigo-200/80 pb-3">
-              <h3 className="font-bold text-base text-[#111827]">Add Credit/Due Customer</h3>
+              <h3 className="font-bold text-base text-nx-ink">Add Credit/Due Customer</h3>
               <button onClick={() => setAddModalOpen(false)} className="text-gray-400 hover:text-gray-600">
                 <X className="w-5 h-5" />
               </button>
@@ -338,7 +338,7 @@ export default function DueCustomersPage() {
               
               {/* Lookup Mobile Number */}
               <div>
-                <label className="block text-[11px] font-bold text-[#2563EB] mb-1">
+                <label className="block text-[11px] font-bold text-nx-blue mb-1">
                   Mobile Number *
                 </label>
                 <input
@@ -347,13 +347,13 @@ export default function DueCustomersPage() {
                   placeholder="e.g. 9441782469"
                   value={formMobile}
                   onChange={(e) => setFormMobile(e.target.value)}
-                  className="w-full px-3 py-2.5 bg-white border border-[#2563EB] rounded-xl text-xs font-bold text-[#111827] focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                  className="w-full px-3 py-2.5 bg-white border border-nx-blue rounded-xl text-xs font-bold text-nx-ink focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                 />
               </div>
 
               <div className="pt-2 border-t border-indigo-200/80">
-                <div className="text-xs font-bold text-[#111827] flex items-center space-x-1 mb-2">
-                  <UserPlus className="w-4 h-4 text-[#2563EB]" />
+                <div className="text-xs font-bold text-nx-ink flex items-center space-x-1 mb-2">
+                  <UserPlus className="w-4 h-4 text-nx-blue" />
                   <span>New Credit Customer</span>
                 </div>
 
@@ -366,7 +366,7 @@ export default function DueCustomersPage() {
                       placeholder="Customer Full Name"
                       value={formName}
                       onChange={(e) => setFormName(e.target.value)}
-                      className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs font-semibold text-[#111827]"
+                      className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs font-semibold text-nx-ink"
                     />
                   </div>
 
@@ -377,7 +377,7 @@ export default function DueCustomersPage() {
                       placeholder="Area / Street Address"
                       value={formAddress}
                       onChange={(e) => setFormAddress(e.target.value)}
-                      className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs font-semibold text-[#111827]"
+                      className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs font-semibold text-nx-ink"
                     />
                   </div>
 
@@ -388,7 +388,7 @@ export default function DueCustomersPage() {
                       placeholder="customer@email.com"
                       value={formEmail}
                       onChange={(e) => setFormEmail(e.target.value)}
-                      className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs font-semibold text-[#111827]"
+                      className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs font-semibold text-nx-ink"
                     />
                   </div>
 
@@ -399,7 +399,7 @@ export default function DueCustomersPage() {
                       placeholder="0"
                       value={formCurrentDue}
                       onChange={(e) => setFormCurrentDue(e.target.value)}
-                      className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs font-semibold text-[#111827]"
+                      className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs font-semibold text-nx-ink"
                     />
                     <span className="text-[10px] text-gray-400 block mt-0.5">
                       Old outstanding due, if any — added as Opening Due
@@ -414,7 +414,7 @@ export default function DueCustomersPage() {
                       placeholder="5000"
                       value={formCreditLimit}
                       onChange={(e) => setFormCreditLimit(e.target.value)}
-                      className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs font-semibold text-[#111827]"
+                      className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs font-semibold text-nx-ink"
                     />
                   </div>
                 </div>
@@ -424,7 +424,7 @@ export default function DueCustomersPage() {
               <div className="pt-3">
                 <button
                   type="submit"
-                  className="w-full py-3 bg-[#2563EB] text-white rounded-2xl text-xs font-bold hover:bg-blue-700 transition-colors shadow-xs cursor-pointer"
+                  className="w-full py-3 bg-nx-blue text-white rounded-2xl text-xs font-bold hover:bg-blue-700 transition-colors shadow-xs cursor-pointer"
                 >
                   Save Customer
                 </button>
@@ -437,9 +437,9 @@ export default function DueCustomersPage() {
       {/* MODAL: Settle Due */}
       {settleModalCustomer && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 select-none">
-          <div className="bg-white border border-[#E5E7EB] rounded-2xl max-w-xs w-full p-5 shadow-2xl relative space-y-3 font-sans text-xs">
+          <div className="bg-white border border-gray-200 rounded-2xl max-w-xs w-full p-5 shadow-2xl relative space-y-3 font-sans text-xs">
             <div className="flex items-center justify-between border-b border-gray-200 pb-2">
-              <h3 className="font-bold text-sm text-[#111827]">Settle Due for {settleModalCustomer.name}</h3>
+              <h3 className="font-bold text-sm text-nx-ink">Settle Due for {settleModalCustomer.name}</h3>
               <button onClick={() => setSettleModalCustomer(null)} className="text-gray-400">
                 <X className="w-5 h-5" />
               </button>
@@ -459,7 +459,7 @@ export default function DueCustomersPage() {
                   max={settleModalCustomer.total_due}
                   value={settleAmountInput}
                   onChange={(e) => setSettleAmountInput(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm font-bold text-[#111827]"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm font-bold text-nx-ink"
                 />
               </div>
 
@@ -468,7 +468,7 @@ export default function DueCustomersPage() {
                 <select
                   value={settleMethod}
                   onChange={(e) => setSettleMethod(e.target.value as 'cash' | 'upi' | 'card')}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm font-bold text-[#111827] bg-white"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-xl text-sm font-bold text-nx-ink bg-white"
                 >
                   <option value="cash">Cash (goes into the cash drawer)</option>
                   <option value="upi">UPI</option>

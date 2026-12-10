@@ -380,9 +380,9 @@ export default function SettingsPage() {
     <div className="space-y-6 bg-white max-w-4xl font-sans select-none pb-24">
       
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E7EB] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-200 pb-5">
         <div>
-          <h1 className="text-xl font-bold text-[#111827]">Restaurant Profile & System Settings</h1>
+          <h1 className="text-xl font-bold text-nx-ink">Restaurant Profile & System Settings</h1>
           <p className="text-xs text-gray-500">
             Restaurant Profile is what your customers see. System Settings is how billing, ordering, printing and alerts behave.
           </p>
@@ -405,7 +405,7 @@ export default function SettingsPage() {
             key={t.key}
             type="button"
             onClick={() => setArea(t.key)}
-            className={`rounded-xl px-4 py-3 text-left transition-colors cursor-pointer ${area === t.key ? 'bg-white shadow-xs text-[#111827]' : 'text-gray-500 hover:text-gray-800'}`}
+            className={`rounded-xl px-4 py-3 text-left transition-colors cursor-pointer ${area === t.key ? 'bg-white shadow-xs text-nx-ink' : 'text-gray-500 hover:text-gray-800'}`}
           >
             <span className="block text-sm font-extrabold">{t.label}</span>
             <span className="block text-[11px]">{t.hint}</span>
@@ -425,17 +425,17 @@ export default function SettingsPage() {
 
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-blue-200 bg-blue-50 px-5 py-4">
           <div>
-            <p className="text-sm font-black text-[#111827]">Outlet setup</p>
+            <p className="text-sm font-black text-nx-ink">Outlet setup</p>
             <p className="text-xs font-semibold text-gray-700">State, FSSAI, order types, tables, UPI ID and printer paper width are all set in outlet setup.</p>
           </div>
-          <a href="/onboarding?edit=1" className="rounded-xl bg-[#2563EB] px-4 py-2 text-sm font-bold text-white hover:bg-blue-700">Edit outlet setup</a>
+          <a href="/onboarding?edit=1" className="rounded-xl bg-nx-blue px-4 py-2 text-sm font-bold text-white hover:bg-blue-700">Edit outlet setup</a>
         </div>
 
         {/* SECTION 1: Restaurant Outlet Details */}
-        <div className="bg-white border border-[#E5E7EB] rounded-2xl p-6 shadow-xs space-y-4">
-          <div className="flex items-center space-x-2 border-b border-[#E5E7EB] pb-3">
-            <Building className="w-5 h-5 text-[#2563EB]" />
-            <h2 className="font-bold text-base text-[#111827]">Outlet Identity & Receipt Branding</h2>
+        <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-xs space-y-4">
+          <div className="flex items-center space-x-2 border-b border-gray-200 pb-3">
+            <Building className="w-5 h-5 text-nx-blue" />
+            <h2 className="font-bold text-base text-nx-ink">Outlet Identity & Receipt Branding</h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -446,7 +446,7 @@ export default function SettingsPage() {
                 required
                 value={restaurantName}
                 onChange={(e) => setRestaurantName(e.target.value)}
-                className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-xl text-xs font-bold text-[#111827] focus:bg-white focus:border-[#2563EB] focus:outline-none"
+                className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-xl text-xs font-bold text-nx-ink focus:bg-white focus:border-nx-blue focus:outline-none"
               />
             </div>
 
@@ -457,7 +457,7 @@ export default function SettingsPage() {
                 required
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-xl text-xs font-bold text-[#111827] focus:bg-white focus:border-[#2563EB] focus:outline-none"
+                className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-xl text-xs font-bold text-nx-ink focus:bg-white focus:border-nx-blue focus:outline-none"
               />
             </div>
 
@@ -467,7 +467,7 @@ export default function SettingsPage() {
                 type="text"
                 value={fssaiNo}
                 onChange={(e) => setFssaiNo(e.target.value)}
-                className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-xl text-xs font-bold text-[#111827] focus:bg-white focus:border-[#2563EB] focus:outline-none"
+                className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-xl text-xs font-bold text-nx-ink focus:bg-white focus:border-nx-blue focus:outline-none"
               />
             </div>
 
@@ -477,7 +477,7 @@ export default function SettingsPage() {
                 type="text"
                 value={gstin}
                 onChange={(e) => setGstin(e.target.value)}
-                className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-xl text-xs font-bold text-[#111827] focus:bg-white focus:border-[#2563EB] focus:outline-none"
+                className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-xl text-xs font-bold text-nx-ink focus:bg-white focus:border-nx-blue focus:outline-none"
               />
             </div>
 
@@ -488,17 +488,17 @@ export default function SettingsPage() {
                 required
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
-                className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-xl text-xs font-bold text-[#111827] focus:bg-white focus:border-[#2563EB] focus:outline-none"
+                className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-xl text-xs font-bold text-nx-ink focus:bg-white focus:border-nx-blue focus:outline-none"
               />
             </div>
           </div>
         </div>
 
         {/* Public links customers and guests use */}
-        <div className="bg-white border border-[#E5E7EB] rounded-2xl p-6 shadow-xs space-y-4">
-          <div className="flex items-center space-x-2 border-b border-[#E5E7EB] pb-3">
-            <Link2 className="w-5 h-5 text-[#2563EB]" />
-            <h2 className="font-bold text-base text-[#111827]">Your Public Links</h2>
+        <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-xs space-y-4">
+          <div className="flex items-center space-x-2 border-b border-gray-200 pb-3">
+            <Link2 className="w-5 h-5 text-nx-blue" />
+            <h2 className="font-bold text-base text-nx-ink">Your Public Links</h2>
           </div>
           <p className="text-xs text-gray-500">Share the online ordering link on your social pages and set up table QR codes. Both can be paused in System Settings.</p>
           {[
@@ -512,7 +512,7 @@ export default function SettingsPage() {
               </div>
               <div className="flex gap-2 shrink-0">
                 <a href={link.path} target="_blank" rel="noreferrer" className="px-3 py-1.5 rounded-lg border border-gray-300 text-xs font-bold text-gray-700 hover:bg-white">Open</a>
-                <button type="button" onClick={() => copyLink(link.path)} className="px-3 py-1.5 rounded-lg bg-[#2563EB] text-white text-xs font-bold hover:bg-blue-700 flex items-center gap-1.5 cursor-pointer">
+                <button type="button" onClick={() => copyLink(link.path)} className="px-3 py-1.5 rounded-lg bg-nx-blue text-white text-xs font-bold hover:bg-blue-700 flex items-center gap-1.5 cursor-pointer">
                   <Copy className="w-3.5 h-3.5" /> Copy
                 </button>
               </div>
@@ -521,14 +521,14 @@ export default function SettingsPage() {
         </div>
 
         {/* SECTION: My Restaurant Outlet Branches (Tree Branch Model) */}
-        <div className="bg-white border border-[#E5E7EB] rounded-2xl p-6 shadow-xs space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E7EB] pb-3">
+        <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-xs space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-200 pb-3">
             <div className="flex items-center space-x-2">
-              <div className="p-2 bg-indigo-50 text-[#4338CA] rounded-xl border border-indigo-100">
+              <div className="p-2 bg-indigo-50 text-nx-blue rounded-xl border border-indigo-100">
                 <GitBranch className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="font-bold text-base text-[#111827]">My Restaurant Outlet Branches (Tree Structure)</h2>
+                <h2 className="font-bold text-base text-nx-ink">My Restaurant Outlet Branches (Tree Structure)</h2>
                 <p className="text-xs text-gray-500">
                   Manage sub-branches and outlets connected to your account (<strong className="text-gray-800">{currentOwnerEmail}</strong>). 100% Isolated data per branch.
                 </p>
@@ -538,7 +538,7 @@ export default function SettingsPage() {
             <button
               type="button"
               onClick={() => setIsAddBranchModalOpen(true)}
-              className="px-3.5 py-2 bg-[#2563EB] hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-colors flex items-center space-x-1.5 cursor-pointer shrink-0 shadow-xs"
+              className="px-3.5 py-2 bg-nx-blue hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-colors flex items-center space-x-1.5 cursor-pointer shrink-0 shadow-xs"
             >
               <Plus className="w-4 h-4" />
               <span>Add New Branch Outlet</span>
@@ -590,7 +590,7 @@ export default function SettingsPage() {
 
                       <div className="space-y-1">
                         <div className="flex items-center space-x-2">
-                          <h3 className="font-extrabold text-sm text-[#111827]">
+                          <h3 className="font-extrabold text-sm text-nx-ink">
                             {branch.restaurant_name}
                           </h3>
                           {isRoot && (
@@ -650,11 +650,11 @@ export default function SettingsPage() {
 
         {area === 'system' && (<>
         {/* SECTION 2: Tax & Printer Settings */}
-        <div className="bg-white border border-[#E5E7EB] rounded-2xl p-6 shadow-xs space-y-5">
-          <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-3">
+        <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-xs space-y-5">
+          <div className="flex items-center justify-between border-b border-gray-200 pb-3">
             <div className="flex items-center space-x-2">
-              <Printer className="w-5 h-5 text-[#2563EB]" />
-              <h2 className="font-bold text-base text-[#111827]">GST Tax & Thermal Receipt Printer Customization</h2>
+              <Printer className="w-5 h-5 text-nx-blue" />
+              <h2 className="font-bold text-base text-nx-ink">GST Tax & Thermal Receipt Printer Customization</h2>
             </div>
             <span className="text-[10px] font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md border border-blue-200">
               Active: {printerWidth} ({printCopies} {printCopies === 1 ? 'Copy' : 'Copies'})
@@ -696,7 +696,7 @@ export default function SettingsPage() {
               <select
                 value={taxRate}
                 onChange={(e) => setTaxRate(e.target.value)}
-                className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs font-bold text-[#111827] focus:outline-none focus:border-[#2563EB]"
+                className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs font-bold text-nx-ink focus:outline-none focus:border-nx-blue"
               >
                 <option value="0">0% (Tax Exempt / Disabled)</option>
                 <option value="5">5% (Standard Restaurant AC/Non-AC Rate)</option>
@@ -710,7 +710,7 @@ export default function SettingsPage() {
               <select
                 value={printerWidth}
                 onChange={(e) => setPrinterWidth(e.target.value as any)}
-                className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs font-bold text-[#111827] focus:outline-none focus:border-[#2563EB]"
+                className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs font-bold text-nx-ink focus:outline-none focus:border-nx-blue"
               >
                 <option value="retsol-rtp80">🏷️ RETSOL RTP-80 Thermal Printer (80mm USB / Serial / LAN Cable Printer)</option>
                 <option value="auto-fit">⚡ Auto-Fit Universal (Adapts to ALL Thermal Printers Automatically)</option>
@@ -728,7 +728,7 @@ export default function SettingsPage() {
               <select
                 value={printCopies}
                 onChange={(e) => setPrintCopies(Number(e.target.value))}
-                className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs font-bold text-[#111827] focus:outline-none focus:border-[#2563EB]"
+                className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs font-bold text-nx-ink focus:outline-none focus:border-nx-blue"
               >
                 <option value={1}>1 Copy (Standard POS Default — Highly Recommended)</option>
                 <option value={2}>2 Copies (Customer + Store Copy)</option>
@@ -745,7 +745,7 @@ export default function SettingsPage() {
               <select
                 value={receiptFont}
                 onChange={(e) => setReceiptFont(e.target.value as any)}
-                className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs font-bold text-[#111827] focus:outline-none focus:border-[#2563EB]"
+                className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs font-bold text-nx-ink focus:outline-none focus:border-nx-blue"
               >
                 <option value="clean-sans">Clean Sans (Modern Sharp POS — Ultra Crisp on Thermal Paper)</option>
                 <option value="compact-sans">Compact Sans (High-Density Condensed Text)</option>
@@ -761,7 +761,7 @@ export default function SettingsPage() {
               <select
                 value={receiptFontSize}
                 onChange={(e) => setReceiptFontSize(e.target.value as any)}
-                className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs font-bold text-[#111827] focus:outline-none focus:border-[#2563EB]"
+                className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs font-bold text-nx-ink focus:outline-none focus:border-nx-blue"
               >
                 <option value="large">Large & Bold (Recommended — biggest, easiest to read)</option>
                 <option value="normal">Normal (Balanced size for 72mm/80mm rolls)</option>
@@ -776,7 +776,7 @@ export default function SettingsPage() {
         <div className="flex justify-end pt-1">
           <button
             type="submit"
-            className="px-6 h-11 bg-[#2563EB] text-white rounded-xl text-xs font-bold hover:bg-blue-700 transition-colors flex items-center space-x-2 shadow-xs cursor-pointer"
+            className="px-6 h-11 bg-nx-blue text-white rounded-xl text-xs font-bold hover:bg-blue-700 transition-colors flex items-center space-x-2 shadow-xs cursor-pointer"
           >
             <Save className="w-4 h-4" />
             <span>Save All Settings</span>
@@ -791,10 +791,10 @@ export default function SettingsPage() {
 
       <AccountSafety />
 
-      <div className="bg-[#F9FAFB] border border-[#E5E7EB] rounded-2xl p-6 shadow-xs space-y-4">
-        <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-3">
+      <div className="bg-gray-50 border border-gray-200 rounded-2xl p-6 shadow-xs space-y-4">
+        <div className="flex items-center justify-between border-b border-gray-200 pb-3">
           <div>
-            <h2 className="font-bold text-base text-[#111827] flex items-center space-x-2">
+            <h2 className="font-bold text-base text-nx-ink flex items-center space-x-2">
               <RotateCcw className="w-5 h-5 text-amber-600" />
               <span>Granular Section Data Reset Controls</span>
             </h2>
@@ -839,7 +839,7 @@ export default function SettingsPage() {
               <div className="font-bold text-xs text-gray-900">Reset Table QR sessions</div>
               <div className="text-[10px] text-gray-500">Frees every table that guests have opened by QR code. Use after a service if a table stayed marked as occupied.</div>
             </div>
-            <button type="button" onClick={resetTableSessions} className="px-3 py-1.5 bg-white border border-[#E5E7EB] rounded-xl text-xs font-bold text-[#111827] hover:bg-gray-50">Reset tables</button>
+            <button type="button" onClick={resetTableSessions} className="px-3 py-1.5 bg-white border border-gray-200 rounded-xl text-xs font-bold text-nx-ink hover:bg-gray-50">Reset tables</button>
           </div>
 
           {/* 4. Reset Items Stock */}
@@ -931,7 +931,7 @@ export default function SettingsPage() {
       {/* MODAL: Granular Reset Confirmation */}
       {resetTarget && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4 select-none">
-          <div className="bg-white border border-[#E5E7EB] rounded-2xl max-w-xs w-full p-5 shadow-2xl text-center space-y-3 font-sans">
+          <div className="bg-white border border-gray-200 rounded-2xl max-w-xs w-full p-5 shadow-2xl text-center space-y-3 font-sans">
             <div className="w-12 h-12 rounded-full bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center mx-auto">
               <AlertTriangle className="w-6 h-6" />
             </div>
@@ -1007,7 +1007,7 @@ export default function SettingsPage() {
                   downloadAnchor.remove();
                   setToastMessage("Data Backup Downloaded Successfully! 📥");
                 }}
-                className="px-3 py-1.5 bg-[#2563EB] text-white text-xs font-bold rounded-lg hover:bg-blue-700 cursor-pointer"
+                className="px-3 py-1.5 bg-nx-blue text-white text-xs font-bold rounded-lg hover:bg-blue-700 cursor-pointer"
               >
                 Download JSON
               </button>

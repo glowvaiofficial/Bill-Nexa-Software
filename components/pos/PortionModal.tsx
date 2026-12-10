@@ -47,7 +47,7 @@ export const PortionModal: React.FC<PortionModalProps> = ({
 
         {/* Header */}
         <div className="space-y-1">
-          <h2 className="text-xl font-extrabold text-[#111827]">{item.name}</h2>
+          <h2 className="text-xl font-extrabold text-nx-ink">{item.name}</h2>
           <p className="text-sm font-semibold text-gray-700">Choose portion (Required)</p>
         </div>
 
@@ -58,19 +58,19 @@ export const PortionModal: React.FC<PortionModalProps> = ({
             onClick={() => setSelectedVariant('half')}
             className={`flex items-center justify-between p-3.5 rounded-2xl cursor-pointer border transition-all ${
               selectedVariant === 'half'
-                ? 'border-[#2563EB] bg-blue-50/40 text-[#111827]'
-                : 'border-[#E5E7EB] bg-white text-[#4B5563] hover:border-gray-300'
+                ? 'border-nx-blue bg-blue-50/40 text-nx-ink'
+                : 'border-gray-200 bg-white text-gray-600 hover:border-gray-300'
             }`}
           >
             <div className="flex items-center space-x-3.5">
               <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${
-                selectedVariant === 'half' ? 'border-[#2563EB] bg-[#2563EB]' : 'border-gray-400 bg-white'
+                selectedVariant === 'half' ? 'border-nx-blue bg-nx-blue' : 'border-gray-400 bg-white'
               }`}>
                 {selectedVariant === 'half' && <div className="w-2 h-2 rounded-full bg-white" />}
               </div>
-              <span className="text-base font-semibold text-[#111827]">1 Person</span>
+              <span className="text-base font-semibold text-nx-ink">1 Person</span>
             </div>
-            <span className="text-base font-bold text-[#2563EB]">₹{halfPrice}</span>
+            <span className="text-base font-bold text-nx-blue">₹{halfPrice}</span>
           </label>
 
           {/* Option 2: 2 Persons / Full Portion */}
@@ -78,19 +78,19 @@ export const PortionModal: React.FC<PortionModalProps> = ({
             onClick={() => setSelectedVariant('full')}
             className={`flex items-center justify-between p-3.5 rounded-2xl cursor-pointer border transition-all ${
               selectedVariant === 'full'
-                ? 'border-[#2563EB] bg-blue-50/40 text-[#111827]'
-                : 'border-[#E5E7EB] bg-white text-[#4B5563] hover:border-gray-300'
+                ? 'border-nx-blue bg-blue-50/40 text-nx-ink'
+                : 'border-gray-200 bg-white text-gray-600 hover:border-gray-300'
             }`}
           >
             <div className="flex items-center space-x-3.5">
               <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors ${
-                selectedVariant === 'full' ? 'border-[#2563EB] bg-[#2563EB]' : 'border-gray-400 bg-white'
+                selectedVariant === 'full' ? 'border-nx-blue bg-nx-blue' : 'border-gray-400 bg-white'
               }`}>
                 {selectedVariant === 'full' && <div className="w-2 h-2 rounded-full bg-white" />}
               </div>
-              <span className="text-base font-semibold text-[#111827]">2 Persons</span>
+              <span className="text-base font-semibold text-nx-ink">2 Persons</span>
             </div>
-            <span className="text-base font-bold text-[#2563EB]">₹{fullPrice}</span>
+            <span className="text-base font-bold text-nx-blue">₹{fullPrice}</span>
           </label>
         </div>
 
@@ -99,7 +99,7 @@ export const PortionModal: React.FC<PortionModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="text-sm font-semibold text-[#2563EB] hover:text-blue-800 transition-colors px-4 py-2 cursor-pointer"
+            className="text-sm font-semibold text-nx-blue hover:text-blue-800 transition-colors px-4 py-2 cursor-pointer"
           >
             Cancel
           </button>
@@ -107,7 +107,7 @@ export const PortionModal: React.FC<PortionModalProps> = ({
           <button
             type="button"
             onClick={handleAdd}
-            className="px-6 py-2.5 bg-[#2563EB] text-white rounded-full text-sm font-bold hover:bg-blue-700 transition-all shadow-md cursor-pointer flex items-center space-x-1"
+            className="px-6 py-2.5 bg-nx-blue text-white rounded-full text-sm font-bold hover:bg-blue-700 transition-all shadow-md cursor-pointer flex items-center space-x-1"
           >
             <span>Add</span>
             <span>•</span>

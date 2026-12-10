@@ -47,15 +47,15 @@ export default function TableQRManagementPage() {
     <div className="space-y-6 bg-white font-sans min-h-screen">
       
       {/* Header (Hidden on Print) */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5E7EB] pb-5 no-print">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-200 pb-5 no-print">
         <div>
           <div className="flex items-center space-x-2">
-            <h1 className="text-xl font-bold text-[#111827]">Table QR Code Management</h1>
+            <h1 className="text-xl font-bold text-nx-ink">Table QR Code Management</h1>
             <span className="bg-blue-50 text-blue-700 text-xs font-extrabold px-2.5 py-0.5 rounded-full border border-blue-200">
               Zero App Download • Contactless Dining
             </span>
           </div>
-          <p className="text-xs text-[#9CA3AF]">
+          <p className="text-xs text-gray-400">
             Generate, preview & print high-resolution QR codes for dine-in tables.
           </p>
         </div>
@@ -65,7 +65,7 @@ export default function TableQRManagementPage() {
             setPrintingTable(null);
             setTimeout(() => window.print(), 100);
           }}
-          className="px-4 py-2 bg-[#2563EB] hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-colors flex items-center justify-center space-x-1.5 cursor-pointer shadow-xs"
+          className="px-4 py-2 bg-nx-blue hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-colors flex items-center justify-center space-x-1.5 cursor-pointer shadow-xs"
         >
           <Printer className="w-4 h-4" />
           <span>Print All Table Cards</span>
@@ -91,12 +91,12 @@ export default function TableQRManagementPage() {
                   ? 'border-amber-400 bg-amber-50/50'
                   : isActive
                   ? 'border-blue-300 bg-blue-50/40'
-                  : 'border-[#E5E7EB]'
+                  : 'border-gray-200'
               }`}
             >
               {/* Table Number & Status Badge */}
-              <div className="w-full flex items-center justify-between border-b border-[#E5E7EB] pb-3">
-                <span className="font-bold text-base text-[#111827]">Table #{tbl.table_number}</span>
+              <div className="w-full flex items-center justify-between border-b border-gray-200 pb-3">
+                <span className="font-bold text-base text-nx-ink">Table #{tbl.table_number}</span>
                 <span
                   className={`px-2.5 py-1 rounded-full text-[11px] font-bold flex items-center space-x-1 border ${
                     isBillRequested
@@ -116,7 +116,7 @@ export default function TableQRManagementPage() {
               </div>
 
               {/* Vector QR Code */}
-              <div className="p-3 border border-[#E5E7EB] rounded-2xl bg-white shadow-2xs flex items-center justify-center">
+              <div className="p-3 border border-gray-200 rounded-2xl bg-white shadow-2xs flex items-center justify-center">
                 <QRCodeSVG
                   value={targetUrl}
                   size={140}
@@ -127,15 +127,15 @@ export default function TableQRManagementPage() {
                 />
               </div>
 
-              <p className="text-[11px] text-[#9CA3AF] font-medium">Scan to open Bill Nexa Digital Menu & Order</p>
+              <p className="text-[11px] text-gray-400 font-medium">Scan to open Bill Nexa Digital Menu & Order</p>
 
               {/* Actions */}
-              <div className="w-full pt-2 border-t border-[#E5E7EB] grid grid-cols-2 gap-2">
+              <div className="w-full pt-2 border-t border-gray-200 grid grid-cols-2 gap-2">
                 <a
                   href={targetUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="py-2 bg-white border border-[#E5E7EB] text-[#111827] rounded-xl text-xs font-semibold hover:bg-gray-50 transition-colors flex items-center justify-center space-x-1"
+                  className="py-2 bg-white border border-gray-200 text-nx-ink rounded-xl text-xs font-semibold hover:bg-gray-50 transition-colors flex items-center justify-center space-x-1"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                   <span>Test Link</span>
@@ -143,7 +143,7 @@ export default function TableQRManagementPage() {
 
                 <button
                   onClick={() => handlePrintTableQR(tbl.table_number)}
-                  className="py-2 bg-[#2563EB] text-white rounded-xl text-xs font-bold hover:bg-blue-700 transition-colors flex items-center justify-center space-x-1 cursor-pointer"
+                  className="py-2 bg-nx-blue text-white rounded-xl text-xs font-bold hover:bg-blue-700 transition-colors flex items-center justify-center space-x-1 cursor-pointer"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>Print Card</span>

@@ -110,10 +110,10 @@ export default function ReturnsPage() {
     }
   };
 
-  const field = 'w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-[#C8102E] focus:outline-none';
+  const field = 'w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-nx-blue focus:outline-none';
 
   return (
-    <div className="space-y-6 font-sans text-[#111827]">
+    <div className="space-y-6 font-sans text-nx-ink">
       <div className="border-b border-gray-200 pb-5">
         <h1 className="text-xl font-bold">Returns &amp; Refunds</h1>
         <p className="text-xs text-gray-500">Find a bill by its number, choose what is coming back, and record the refund. Retail stock is restored and cash refunds are taken from the drawer.</p>
@@ -182,7 +182,7 @@ export default function ReturnsPage() {
               </div>
               <div className="flex items-center justify-between">
                 <p className="text-sm font-bold">Refund: {money(refundTotal)}</p>
-                <button type="button" onClick={submit} disabled={busy || !canRefund} className="inline-flex items-center gap-2 rounded-xl bg-[#C8102E] px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"><Undo2 className="h-4 w-4" />Record return</button>
+                <button type="button" onClick={submit} disabled={busy || !canRefund} className="inline-flex items-center gap-2 rounded-xl bg-nx-blue px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"><Undo2 className="h-4 w-4" />Record return</button>
               </div>
             </div>
           )}

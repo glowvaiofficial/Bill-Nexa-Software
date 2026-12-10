@@ -8,6 +8,20 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        // The workspace re-uses Tailwind's gray, blue and indigo names, so these scales retheme every screen at once:
+        // gray is a cool midnight-tinted neutral, blue and indigo are the Bill Nexa ultramarine.
+        gray: {
+          50: '#F6F7FC', 100: '#EDEFF8', 200: '#DCE0F0', 300: '#C3C9E0', 400: '#8E96B8',
+          500: '#636B8F', 600: '#4A5275', 700: '#343B5C', 800: '#1E2547', 900: '#0B1026', 950: '#070A1A',
+        },
+        blue: {
+          50: '#EEF0FF', 100: '#E6E9FF', 200: '#CDD3FF', 300: '#A9B3FF', 400: '#7482FF',
+          500: '#4D5DFF', 600: '#3347FF', 700: '#2231D9', 800: '#1B27AD', 900: '#172286', 950: '#0E1560',
+        },
+        indigo: {
+          50: '#EEF0FF', 100: '#E6E9FF', 200: '#CDD3FF', 300: '#A9B3FF', 400: '#7482FF',
+          500: '#4D5DFF', 600: '#3347FF', 700: '#2231D9', 800: '#1B27AD', 900: '#172286', 950: '#0E1560',
+        },
         brand: {
           50: '#EEF2FF',
           100: '#E0E7FF',

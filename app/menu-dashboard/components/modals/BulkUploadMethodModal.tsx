@@ -35,17 +35,17 @@ export const BulkUploadMethodModal: React.FC<BulkUploadMethodModalProps> = ({
         className="hidden"
       />
 
-      <div className="bg-white border border-[#E5E7EB] rounded-t-2xl sm:rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5 animate-in slide-in-from-bottom duration-200">
+      <div className="bg-white border border-gray-200 rounded-t-2xl sm:rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5 animate-in slide-in-from-bottom duration-200">
         
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-3">
+        <div className="flex items-center justify-between border-b border-gray-200 pb-3">
           <div>
-            <h2 className="text-xl font-bold text-[#111827]">Bulk Upload</h2>
-            <p className="text-xs text-[#9CA3AF]">Choose Upload Method</p>
+            <h2 className="text-xl font-bold text-nx-ink">Bulk Upload</h2>
+            <p className="text-xs text-gray-400">Choose Upload Method</p>
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-lg hover:bg-gray-100 text-[#9CA3AF] hover:text-[#111827]"
+            className="p-1 rounded-lg hover:bg-gray-100 text-gray-400 hover:text-nx-ink"
           >
             <X className="w-5 h-5" />
           </button>
@@ -57,15 +57,15 @@ export const BulkUploadMethodModal: React.FC<BulkUploadMethodModalProps> = ({
           {/* Card 1 — PHOTO */}
           <div
             onClick={() => fileInputRef.current?.click()}
-            className="p-4 bg-[#EEF2FF] border border-indigo-200 rounded-xl flex items-start space-x-4 cursor-pointer hover:bg-indigo-100/80 transition-colors shadow-xs"
+            className="p-4 bg-nx-blue-tint border border-indigo-200 rounded-xl flex items-start space-x-4 cursor-pointer hover:bg-indigo-100/80 transition-colors shadow-xs"
           >
-            <div className="w-12 h-12 rounded-xl bg-white border border-indigo-200 text-[#2563EB] flex items-center justify-center shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-white border border-indigo-200 text-nx-blue flex items-center justify-center shrink-0">
               <Camera className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="font-bold text-sm text-[#111827]">Photo</h3>
-              <p className="text-xs text-[#4B5563]">Upload menu card photo</p>
-              <span className="text-[11px] text-[#9CA3AF] mt-1 block">
+              <h3 className="font-bold text-sm text-nx-ink">Photo</h3>
+              <p className="text-xs text-gray-600">Upload menu card photo</p>
+              <span className="text-[11px] text-gray-400 mt-1 block">
                 📷 2/100 uploaded this year
               </span>
             </div>
@@ -77,9 +77,9 @@ export const BulkUploadMethodModal: React.FC<BulkUploadMethodModalProps> = ({
               <Mic className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="font-bold text-sm text-[#111827]">Voice Menu Create</h3>
-              <p className="text-xs text-[#4B5563]">Speak menu items with prices</p>
-              <span className="text-[11px] text-[#9CA3AF] mt-1 block">
+              <h3 className="font-bold text-sm text-nx-ink">Voice Menu Create</h3>
+              <p className="text-xs text-gray-600">Speak menu items with prices</p>
+              <span className="text-[11px] text-gray-400 mt-1 block">
                 🎤 1/10 used today (shared with voice orders)
               </span>
             </div>
@@ -91,8 +91,8 @@ export const BulkUploadMethodModal: React.FC<BulkUploadMethodModalProps> = ({
               <FileText className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="font-bold text-sm text-[#111827]">File</h3>
-              <p className="text-xs text-[#4B5563]">Upload CSV/Excel file</p>
+              <h3 className="font-bold text-sm text-nx-ink">File</h3>
+              <p className="text-xs text-gray-600">Upload CSV/Excel file</p>
               <p className="text-[11px] text-gray-500 mt-1">
                 Columns: Category, Item, Price + optional Portions (Half plate=100 | Full plate=200) and Extras (Extra gravy=30)
               </p>
@@ -105,7 +105,7 @@ export const BulkUploadMethodModal: React.FC<BulkUploadMethodModalProps> = ({
         <div className="pt-2 text-center">
           <button
             type="button"
-            className="px-4 py-2 border border-[#2563EB] text-[#2563EB] rounded-full text-xs font-semibold hover:bg-blue-50 transition-colors inline-flex items-center space-x-1.5 cursor-pointer"
+            className="px-4 py-2 border border-nx-blue text-nx-blue rounded-full text-xs font-semibold hover:bg-blue-50 transition-colors inline-flex items-center space-x-1.5 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Download Sample CSV</span>

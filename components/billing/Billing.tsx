@@ -24,7 +24,7 @@ export function PlanBadge() {
   const { userProfile, activeStaff } = useAppState();
   const view = usePlan();
   if (!userProfile || userProfile.is_super_admin) return null;
-  const tone = view.state === 'active' ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : view.state === 'grace' ? 'bg-amber-50 text-amber-800 border-amber-200' : view.state === 'locked' ? 'bg-red-50 text-red-700 border-red-200' : 'bg-blue-50 text-[#1D4ED8] border-blue-200';
+  const tone = view.state === 'active' ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : view.state === 'grace' ? 'bg-amber-50 text-amber-800 border-amber-200' : view.state === 'locked' ? 'bg-red-50 text-red-700 border-red-200' : 'bg-blue-50 text-nx-blue-dark border-blue-200';
   const detail =
     view.state === 'trial'
       ? `${view.daysLeft} ${view.daysLeft === 1 ? 'day' : 'days'} left`
@@ -63,11 +63,11 @@ export function PlanCard() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-wider text-gray-500">Your plan</p>
-          <h2 className="font-bold text-xl text-[#111827]">{view.planName}</h2>
+          <h2 className="font-bold text-xl text-nx-ink">{view.planName}</h2>
           <p className="text-xs text-gray-600 mt-1">{view.statusLine}</p>
         </div>
         {view.state === 'trial' && view.daysLeft !== null && (
-          <span className="rounded-full bg-blue-50 border border-blue-200 px-3 py-1 text-xs font-bold text-[#1D4ED8]">
+          <span className="rounded-full bg-blue-50 border border-blue-200 px-3 py-1 text-xs font-bold text-nx-blue-dark">
             {view.daysLeft} {view.daysLeft === 1 ? 'day' : 'days'} left
           </span>
         )}
@@ -98,10 +98,10 @@ export function PlanCard() {
                 type="button"
                 disabled={paying}
                 onClick={() => buy(p)}
-                className="rounded-xl border-2 border-[#C8102E] bg-white px-4 py-3 text-left hover:bg-red-50 disabled:opacity-60 cursor-pointer"
+                className="rounded-xl border-2 border-nx-blue bg-white px-4 py-3 text-left hover:bg-red-50 disabled:opacity-60 cursor-pointer"
               >
-                <span className="block text-xs font-bold text-[#C8102E]">{PRICES[p].label}</span>
-                <span className="block text-base font-black text-[#111827]">{PRICES[p].price}</span>
+                <span className="block text-xs font-bold text-nx-blue">{PRICES[p].label}</span>
+                <span className="block text-base font-black text-nx-ink">{PRICES[p].price}</span>
                 <span className="block text-[11px] text-gray-500">{PRICES[p].note}</span>
               </button>
             ))}
@@ -117,7 +117,7 @@ function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-xl bg-gray-50 border border-gray-100 px-3 py-2">
       <dt className="text-[10px] font-bold uppercase tracking-wider text-gray-500">{label}</dt>
-      <dd className="font-semibold text-[#111827]">{value}</dd>
+      <dd className="font-semibold text-nx-ink">{value}</dd>
     </div>
   );
 }
@@ -139,11 +139,11 @@ export function BillingGate({ staff }: { staff: boolean }) {
   };
 
   return (
-    <div role="dialog" aria-modal="true" aria-labelledby="billing-gate-title" className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#F9FAFB]/95 backdrop-blur-sm p-5">
+    <div role="dialog" aria-modal="true" aria-labelledby="billing-gate-title" className="fixed inset-0 z-[9999] flex items-center justify-center bg-gray-50/95 backdrop-blur-sm p-5">
       <div className="w-full max-w-lg rounded-3xl border border-gray-200 bg-white p-8 shadow-xl space-y-6">
         <div className="space-y-2">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-[#C8102E]">Subscription</p>
-          <h1 id="billing-gate-title" className="text-2xl font-black text-[#111827]">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-nx-blue">Subscription</p>
+          <h1 id="billing-gate-title" className="text-2xl font-black text-nx-ink">
             {view.state === 'locked' && view.trialEnd && view.planName === 'Free trial ended' ? 'Your free trial has expired' : 'Your subscription is not active'}
           </h1>
           <p className="text-sm text-gray-600 leading-relaxed">
@@ -162,7 +162,7 @@ export function BillingGate({ staff }: { staff: boolean }) {
                 type="button"
                 disabled={paying}
                 onClick={() => buy(p)}
-                className="rounded-xl bg-[#C8102E] px-4 py-4 text-left text-white hover:bg-[#A50D26] disabled:opacity-60 cursor-pointer"
+                className="rounded-xl bg-nx-blue px-4 py-4 text-left text-white hover:bg-[#A50D26] disabled:opacity-60 cursor-pointer"
               >
                 <span className="block text-xs font-bold uppercase tracking-wider text-white/80">{PRICES[p].label}</span>
                 <span className="block text-lg font-black">{PRICES[p].price}</span>
@@ -178,7 +178,7 @@ export function BillingGate({ staff }: { staff: boolean }) {
           <span className="text-gray-500">Signed in as {auth.currentUser?.email || 'your account'}</span>
           <button type="button" onClick={async () => { await signOut(auth);
             // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- full reload after sign-out intentionally clears app state
-            window.location.href = '/login'; }} className="font-bold text-gray-700 hover:text-[#111827] cursor-pointer">Sign out</button>
+            window.location.href = '/login'; }} className="font-bold text-gray-700 hover:text-nx-ink cursor-pointer">Sign out</button>
         </div>
       </div>
     </div>

@@ -126,7 +126,7 @@ export default function KitchenPage() {
                   <span className="text-base font-semibold text-gray-900">
                     {i.name}{i.variant === 'half' ? ' (half)' : ''}
                   </span>
-                  <span className="rounded-md bg-[#2563EB] px-2.5 py-0.5 text-sm font-bold text-white">×{i.qty}</span>
+                  <span className="rounded-md bg-nx-blue px-2.5 py-0.5 text-sm font-bold text-white">×{i.qty}</span>
                 </li>
               ))}
             </ul>
@@ -167,7 +167,7 @@ export default function KitchenPage() {
       <div className="border-b border-gray-200 bg-white px-6 py-5">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#C8102E] text-white">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-nx-blue text-white">
               <ChefHat className="h-6 w-6" />
             </span>
             <div>
@@ -195,7 +195,7 @@ export default function KitchenPage() {
               onClick={() => setStationFilter(s)}
               className={`rounded-full px-4 py-1.5 text-xs font-bold transition ${
                 stationFilter === s
-                  ? 'bg-[#2563EB] text-white shadow-sm'
+                  ? 'bg-nx-blue text-white shadow-sm'
                   : 'border border-gray-300 bg-white text-gray-700 hover:bg-gray-100'
               }`}
             >

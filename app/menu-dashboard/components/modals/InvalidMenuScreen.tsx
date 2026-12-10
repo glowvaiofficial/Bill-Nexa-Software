@@ -25,8 +25,8 @@ export const InvalidMenuScreen: React.FC<InvalidMenuScreenProps> = ({ isOpen, re
         </div>
 
         <div className="space-y-1.5">
-          <h2 className="text-2xl font-bold text-[#111827]">This doesn&rsquo;t look like a menu</h2>
-          <p className="text-xs text-[#6B7280]">
+          <h2 className="text-2xl font-bold text-nx-ink">This doesn&rsquo;t look like a menu</h2>
+          <p className="text-xs text-gray-500">
             This tool only reads food and drink menus — a menu card, a price list, or a menu board.
           </p>
         </div>
@@ -55,7 +55,7 @@ export const InvalidMenuScreen: React.FC<InvalidMenuScreenProps> = ({ isOpen, re
           <button
             type="button"
             onClick={onRetry}
-            className="flex-1 h-11 bg-[#2563EB] text-white rounded-xl text-xs font-bold hover:bg-blue-700 transition-colors cursor-pointer flex items-center justify-center gap-1.5 shadow-xs"
+            className="flex-1 h-11 bg-nx-blue text-white rounded-xl text-xs font-bold hover:bg-blue-700 transition-colors cursor-pointer flex items-center justify-center gap-1.5 shadow-xs"
           >
             <RotateCcw className="w-4 h-4" /> Try a different photo
           </button>

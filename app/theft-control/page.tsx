@@ -156,7 +156,7 @@ export default function TheftControlPage() {
     <div className="max-w-6xl space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-black text-[#111827]">🔒 Theft Control Center</h1>
+          <h1 className="text-2xl font-black text-nx-ink">🔒 Theft Control Center</h1>
           <p className="text-sm font-semibold text-gray-800">
             Last checked: {minutesAgo === 0 ? 'just now' : `${minutesAgo} min ago`}
           </p>
@@ -178,14 +178,14 @@ export default function TheftControlPage() {
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className={`${card} border-gray-200 bg-white`}>
           <p className="text-xs font-bold uppercase tracking-wider text-gray-700">Bills voided today</p>
-          <p className={`text-3xl font-black ${voidsToday.length >= 3 ? 'text-red-600' : 'text-[#111827]'}`}>{voidsToday.length}</p>
+          <p className={`text-3xl font-black ${voidsToday.length >= 3 ? 'text-red-600' : 'text-nx-ink'}`}>{voidsToday.length}</p>
           <p className="text-xs font-semibold text-gray-700">
             {voidsToday.length === voidsYesterday ? 'Same as yesterday' : voidsToday.length > voidsYesterday ? `▲ ${voidsToday.length - voidsYesterday} more than yesterday` : `▼ ${voidsYesterday - voidsToday.length} fewer than yesterday`}
           </p>
         </div>
         <div className={`${card} border-gray-200 bg-white`}>
           <p className="text-xs font-bold uppercase tracking-wider text-gray-700">Discounts today</p>
-          <p className="text-3xl font-black text-[#111827]">{money(discountTotal)}</p>
+          <p className="text-3xl font-black text-nx-ink">{money(discountTotal)}</p>
           <p className="text-xs font-semibold text-gray-700">{discountsToday.length} {discountsToday.length === 1 ? 'transaction' : 'transactions'}</p>
         </div>
         <div className={`${card} ${diff === null ? 'border-gray-200 bg-white' : diff < 0 ? 'border-red-200 bg-red-50' : 'border-emerald-200 bg-emerald-50'}`}>
@@ -210,8 +210,8 @@ export default function TheftControlPage() {
 
       <section id="alerts" className="space-y-3 rounded-2xl border border-gray-200 bg-white p-5">
         <div className="flex items-center justify-between">
-          <h2 className="text-base font-black text-[#111827]">Recent alerts</h2>
-          <Link href="/staff-access?tab=audit" className="text-xs font-bold text-[#2563EB] hover:underline">View all →</Link>
+          <h2 className="text-base font-black text-nx-ink">Recent alerts</h2>
+          <Link href="/staff-access?tab=audit" className="text-xs font-bold text-nx-blue hover:underline">View all →</Link>
         </div>
         {alerts.length === 0 && <p className="text-sm font-semibold text-gray-700">No alerts yet.</p>}
         <ul className="divide-y divide-gray-100">
@@ -219,7 +219,7 @@ export default function TheftControlPage() {
             <li key={a.id} className={`flex flex-wrap items-start justify-between gap-3 py-3 pl-3 ${a.is_read ? 'border-l-4 border-l-gray-200 opacity-70' : 'border-l-4 border-l-blue-500'}`}>
               <div className="space-y-1">
                 <span className={`inline-block rounded-md px-2 py-0.5 text-xs font-black uppercase ${SEVERITY_BADGE[a.severity] || SEVERITY_BADGE.low}`}>{a.severity}</span>
-                <p className="text-sm font-bold text-[#111827]">{a.details}</p>
+                <p className="text-sm font-bold text-nx-ink">{a.details}</p>
                 <p className="text-xs font-semibold text-gray-700">
                   {a.staff_name ? `${a.staff_name} · ` : ''}{when(a.timestamp)}{a.amount !== null ? ` · ${money(a.amount)}` : ''}
                 </p>
@@ -243,7 +243,7 @@ export default function TheftControlPage() {
       </section>
 
       <section id="exceptions" className="space-y-3 rounded-2xl border border-gray-200 bg-white p-5">
-        <h2 className="text-base font-black text-[#111827]">Exception report (today)</h2>
+        <h2 className="text-base font-black text-nx-ink">Exception report (today)</h2>
         {exceptions.length === 0 && <p className="text-sm font-semibold text-gray-700">Nothing unusual found today.</p>}
         <div className="grid gap-3 md:grid-cols-2">
           {exceptions.map((e, i) => (
@@ -261,7 +261,7 @@ export default function TheftControlPage() {
       </section>
 
       <section className="space-y-3 rounded-2xl border border-gray-200 bg-white p-5">
-        <h2 className="text-base font-black text-[#111827]">Staff today</h2>
+        <h2 className="text-base font-black text-nx-ink">Staff today</h2>
         {performance.length === 0 && <p className="text-sm font-semibold text-gray-700">No bills or actions today yet.</p>}
         {performance.length > 0 && (
           <div className="overflow-x-auto">
@@ -311,9 +311,9 @@ export default function TheftControlPage() {
       <StockCountCard />
 
       <section className="space-y-3 rounded-2xl border border-gray-200 bg-white p-5">
-        <h2 className="text-base font-black text-[#111827]">Quick actions</h2>
+        <h2 className="text-base font-black text-nx-ink">Quick actions</h2>
         <div className="flex flex-wrap gap-2">
-          <Link href="/staff-access?tab=audit" className="rounded-xl bg-[#2563EB] px-4 py-2 text-sm font-bold text-white hover:bg-blue-700">📋 View full audit log</Link>
+          <Link href="/staff-access?tab=audit" className="rounded-xl bg-nx-blue px-4 py-2 text-sm font-bold text-white hover:bg-blue-700">📋 View full audit log</Link>
           <Link href="/staff-access" className="rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm font-bold text-gray-800 hover:bg-gray-50">👥 Manage staff &amp; PINs</Link>
           <Link href="/staff-access?tab=alerts" className="rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm font-bold text-gray-800 hover:bg-gray-50">⚙️ Configure alerts</Link>
         </div>

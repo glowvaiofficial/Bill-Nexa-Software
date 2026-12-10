@@ -31,7 +31,7 @@ export default function NotificationsPage() {
   } as const;
 
   return (
-    <div className="space-y-6 font-sans text-[#111827]">
+    <div className="space-y-6 font-sans text-nx-ink">
       <div className="border-b border-gray-200 pb-5">
         <h1 className="text-xl font-bold">Notifications</h1>
         <p className="text-xs text-gray-500">Live alerts from your stock, orders and cash. Nothing here is stored; each alert clears when its cause is fixed.</p>

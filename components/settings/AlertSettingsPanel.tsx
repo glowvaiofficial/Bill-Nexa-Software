@@ -121,7 +121,7 @@ export function AlertSettingsPanel() {
           type="button"
           onClick={save}
           disabled={saving || !changed}
-          className="rounded-xl bg-[#2563EB] px-4 py-2 text-sm font-bold text-white hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
+          className="rounded-xl bg-nx-blue px-4 py-2 text-sm font-bold text-white hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
         >
           {saving ? 'Saving…' : 'Save alert settings'}
         </button>

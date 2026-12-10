@@ -91,8 +91,8 @@ export function VoidOrderModal({
         </button>
 
         <div className="flex items-center gap-2">
-          <Lock className="h-6 w-6 text-[#2563EB]" />
-          <h2 id="void-title" className="text-base font-black text-[#111827]">Void bill #{order.order_number ?? order.id}</h2>
+          <Lock className="h-6 w-6 text-nx-blue" />
+          <h2 id="void-title" className="text-base font-black text-nx-ink">Void bill #{order.order_number ?? order.id}</h2>
         </div>
         <p className="text-sm font-semibold text-gray-800">
           Amount: {money(order.total ?? 0)}. A voided bill is removed from sales and kept in the voids record with who voided it and who approved.
@@ -125,7 +125,7 @@ export function VoidOrderModal({
               <p className="mb-1 text-xs font-bold text-gray-800">Approver PIN</p>
               <div className="mb-3 flex justify-center gap-3" aria-label={`${pin.length} of 4 digits entered`}>
                 {[0, 1, 2, 3].map((i) => (
-                  <span key={i} className={`h-4 w-4 rounded-full border-2 ${i < pin.length ? 'border-[#2563EB] bg-[#2563EB]' : 'border-gray-300 bg-white'}`} />
+                  <span key={i} className={`h-4 w-4 rounded-full border-2 ${i < pin.length ? 'border-nx-blue bg-nx-blue' : 'border-gray-300 bg-white'}`} />
                 ))}
               </div>
               <div className="grid grid-cols-3 gap-2">

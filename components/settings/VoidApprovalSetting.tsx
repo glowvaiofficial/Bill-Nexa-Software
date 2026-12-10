@@ -34,10 +34,10 @@ export function VoidApprovalSetting() {
   };
 
   return (
-    <div className="bg-white border border-[#E5E7EB] rounded-2xl p-6 shadow-xs space-y-4">
-      <div className="flex items-center space-x-2 border-b border-[#E5E7EB] pb-3">
-        <ShieldCheck className="w-5 h-5 text-[#2563EB]" />
-        <h2 className="font-bold text-base text-[#111827]">Bill void approval</h2>
+    <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-xs space-y-4">
+      <div className="flex items-center space-x-2 border-b border-gray-200 pb-3">
+        <ShieldCheck className="w-5 h-5 text-nx-blue" />
+        <h2 className="font-bold text-base text-nx-ink">Bill void approval</h2>
       </div>
       <p className="text-sm font-semibold text-gray-800">
         Decide whether staff need a manager&apos;s PIN to void a bill. Small outlets can run without it. Bigger places
@@ -59,7 +59,7 @@ export function VoidApprovalSetting() {
         </div>
         <div className="rounded-xl border border-gray-200 bg-gray-50 px-4 py-3">
           <p className="text-xs font-bold uppercase tracking-wider text-gray-700">Right now</p>
-          <p className="text-sm font-bold text-[#111827]">
+          <p className="text-sm font-bold text-nx-ink">
             {needsApprovalNow ? 'Staff need a manager PIN to void.' : 'Staff can void without a PIN.'}
           </p>
         </div>
@@ -70,7 +70,7 @@ export function VoidApprovalSetting() {
           type="button"
           onClick={save}
           disabled={saving || mode === current}
-          className="rounded-xl bg-[#2563EB] px-4 py-2 text-sm font-bold text-white hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
+          className="rounded-xl bg-nx-blue px-4 py-2 text-sm font-bold text-white hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
         >
           {saving ? 'Saving…' : 'Save void rule'}
         </button>

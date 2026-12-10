@@ -108,10 +108,10 @@ export default function AggregatorsPage() {
     }
   };
 
-  const field = 'w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-[#C8102E] focus:outline-none';
+  const field = 'w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-nx-blue focus:outline-none';
 
   return (
-    <div className="space-y-6 font-sans text-[#111827]">
+    <div className="space-y-6 font-sans text-nx-ink">
       <div className="border-b border-gray-200 pb-5">
         <h1 className="text-xl font-bold">Zomato &amp; Swiggy Orders</h1>
         <p className="text-xs text-gray-500">Enter each platform order here. It goes to Ongoing Orders and the kitchen, and today&rsquo;s earnings are shown after the platform&rsquo;s commission.</p>
@@ -169,7 +169,7 @@ export default function AggregatorsPage() {
                 </tbody>
               </table>
             )}
-            <button type="submit" disabled={busy} className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60">Record order</button>
+            <button type="submit" disabled={busy} className="inline-flex items-center gap-2 rounded-xl bg-nx-blue px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60">Record order</button>
           </div>
         </form>
       ) : (

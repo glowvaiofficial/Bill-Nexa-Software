@@ -109,7 +109,7 @@ export const MenuView: React.FC<MenuViewProps> = ({
             onClick={() => setSelectedCatId('all')}
             className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
               selectedCatId === 'all'
-                ? 'bg-[#2563EB] text-white shadow-xs'
+                ? 'bg-nx-blue text-white shadow-xs'
                 : 'bg-gray-100 text-gray-700 hover:bg-gray-200 border border-gray-200'
             }`}
           >
@@ -121,7 +121,7 @@ export const MenuView: React.FC<MenuViewProps> = ({
               onClick={() => setSelectedCatId(cat.id)}
               className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                 selectedCatId === cat.id
-                  ? 'bg-[#2563EB] text-white shadow-xs'
+                  ? 'bg-nx-blue text-white shadow-xs'
                   : 'bg-gray-100 text-gray-700 hover:bg-gray-200 border border-gray-200'
               }`}
             >
@@ -175,7 +175,7 @@ export const MenuView: React.FC<MenuViewProps> = ({
                         onAddToCart(item, 'full', 'Standard');
                       }
                     }}
-                    className="px-4 py-2 bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-extrabold rounded-full transition-all shadow-xs cursor-pointer"
+                    className="px-4 py-2 bg-nx-blue hover:bg-blue-700 text-white text-xs font-extrabold rounded-full transition-all shadow-xs cursor-pointer"
                   >
                     + Add
                   </button>
@@ -224,7 +224,7 @@ export const MenuView: React.FC<MenuViewProps> = ({
         <div className="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-30 p-3 bg-white/90 backdrop-blur-md border-t border-gray-200">
           <button
             onClick={onViewCart}
-            className="w-full py-3.5 px-5 bg-[#2563EB] hover:bg-blue-700 text-white rounded-2xl font-bold text-sm flex items-center justify-between shadow-xl transition-all cursor-pointer"
+            className="w-full py-3.5 px-5 bg-nx-blue hover:bg-blue-700 text-white rounded-2xl font-bold text-sm flex items-center justify-between shadow-xl transition-all cursor-pointer"
           >
             <div className="flex items-center space-x-2">
               <ShoppingBag className="w-5 h-5" />

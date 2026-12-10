@@ -80,8 +80,8 @@ export function StaffPINModal({
           </div>
         ) : (
           <>
-            <Lock className="mx-auto h-7 w-7 text-[#2563EB]" />
-            <h2 id="staff-pin-title" className="mt-2 text-base font-black text-[#111827]">{title}</h2>
+            <Lock className="mx-auto h-7 w-7 text-nx-blue" />
+            <h2 id="staff-pin-title" className="mt-2 text-base font-black text-nx-ink">{title}</h2>
             <p className="mt-1 text-sm font-semibold text-gray-700">{subtitle}</p>
 
             {!fixedStaffId && (
@@ -98,7 +98,7 @@ export function StaffPINModal({
               {[0, 1, 2, 3].map((i) => (
                 <span
                   key={i}
-                  className={`h-12 w-12 rounded-full border-2 ${i < digits.length ? 'border-[#2563EB] bg-[#2563EB]' : 'border-gray-300 bg-white'}`}
+                  className={`h-12 w-12 rounded-full border-2 ${i < digits.length ? 'border-nx-blue bg-nx-blue' : 'border-gray-300 bg-white'}`}
                   style={{ width: 48, height: 48 }}
                 />
               ))}
@@ -117,7 +117,7 @@ export function StaffPINModal({
                 onClick={submit}
                 disabled={busy || digits.length !== 4}
                 aria-label="Submit PIN"
-                className="flex h-16 w-16 items-center justify-center rounded-full bg-[#2563EB] text-xl font-bold text-white disabled:opacity-40 cursor-pointer"
+                className="flex h-16 w-16 items-center justify-center rounded-full bg-nx-blue text-xl font-bold text-white disabled:opacity-40 cursor-pointer"
                 style={{ width: 64, height: 64 }}
               >
                 ✓

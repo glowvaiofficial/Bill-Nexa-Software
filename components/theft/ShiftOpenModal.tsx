@@ -74,7 +74,7 @@ export function ShiftOpenModal({ date, onClose, onOpened }: { date: string; onCl
       <div role="dialog" aria-modal="true" aria-labelledby="shift-open-title" className="relative max-h-[90vh] w-full max-w-md space-y-4 overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl">
         <button type="button" onClick={onClose} aria-label="Close" className="absolute right-3 top-3 rounded-lg p-1.5 text-gray-600 hover:bg-gray-100 cursor-pointer"><X className="h-5 w-5" /></button>
         <div>
-          <h2 id="shift-open-title" className="text-base font-black text-[#111827]">Open today&apos;s shift</h2>
+          <h2 id="shift-open-title" className="text-base font-black text-nx-ink">Open today&apos;s shift</h2>
           <p className="text-xs font-semibold text-gray-700">Date: {date}</p>
         </div>
 
@@ -106,7 +106,7 @@ export function ShiftOpenModal({ date, onClose, onOpened }: { date: string; onCl
                 <input aria-label="Coins total" inputMode="numeric" value={coins} onChange={(e) => setCoins(e.target.value.replace(/\D/g, '').slice(0, 6))} className={field} />
                 <span className="w-24" />
               </div>
-              <p className="border-t border-gray-200 pt-2 text-right text-sm font-black text-[#111827]">Total: ₹{denominationTotal}</p>
+              <p className="border-t border-gray-200 pt-2 text-right text-sm font-black text-nx-ink">Total: ₹{denominationTotal}</p>
             </div>
           ) : (
             <div>
@@ -118,7 +118,7 @@ export function ShiftOpenModal({ date, onClose, onOpened }: { date: string; onCl
 
         <div className="flex gap-3 pt-1">
           <button type="button" onClick={onClose} className="flex-1 rounded-xl border border-gray-300 bg-white py-2.5 text-sm font-bold text-gray-800 hover:bg-gray-50 cursor-pointer">Cancel</button>
-          <button type="button" onClick={proceed} className="flex-1 rounded-xl bg-[#2563EB] py-2.5 text-sm font-bold text-white hover:bg-blue-700 cursor-pointer">Open shift</button>
+          <button type="button" onClick={proceed} className="flex-1 rounded-xl bg-nx-blue py-2.5 text-sm font-bold text-white hover:bg-blue-700 cursor-pointer">Open shift</button>
         </div>
       </div>
     </div>

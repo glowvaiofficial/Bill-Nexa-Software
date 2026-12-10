@@ -72,7 +72,7 @@ export default function ExpiryPage() {
   const soon = grouped.week.length;
 
   return (
-    <div className="space-y-6 font-sans text-[#111827]">
+    <div className="space-y-6 font-sans text-nx-ink">
       <div className="flex flex-col gap-3 border-b border-gray-200 pb-5 md:flex-row md:items-end md:justify-between">
         <div>
           <h1 className="text-xl font-bold">Expiry Tracking</h1>
