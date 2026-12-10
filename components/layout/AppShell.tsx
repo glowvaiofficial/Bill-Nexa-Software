@@ -225,7 +225,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             <button type="button" onClick={() => setDismissedAt(broadcast!.at)} className="text-xs opacity-70 hover:opacity-100">Dismiss</button>
           </div>
         )}
-        <main className={`nx-app-main flex-1 ${pathname === '/place-order' ? 'p-2 sm:p-3 lg:p-4 pb-24 lg:pb-4' : 'p-4 md:p-6 lg:p-8 pb-28'}`}>
+        <main key={pathname} className={`nx-app-main nx-page flex-1 ${pathname === '/place-order' ? 'p-2 sm:p-3 lg:p-4 pb-24 lg:pb-4' : 'p-4 md:p-6 lg:p-8 pb-28'}`}>
           {children}
         </main>
       </Deck>

@@ -112,6 +112,25 @@ export const Deck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const routerRef = useRef(router);
   routerRef.current = router;
   const dockRef = useRef<HTMLDivElement>(null);
+  // macOS-style magnification: icons swell by how close the pointer is, written straight to the DOM (no re-render).
+  const magnify = (e: React.MouseEvent<HTMLElement>) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    e.currentTarget.querySelectorAll<HTMLElement>('[data-mag]').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      const d = Math.abs(e.clientX - (r.left + r.width / 2));
+      const f = Math.max(0, 1 - d / 120);
+      const sc = 1 + 0.6 * f * f;
+      el.style.transition = 'transform 70ms linear';
+      el.style.transformOrigin = '50% 100%';
+      el.style.transform = `translateY(${(-(sc - 1) * 12).toFixed(1)}px) scale(${sc.toFixed(3)})`;
+    });
+  };
+  const settle = (e: React.MouseEvent<HTMLElement>) => {
+    e.currentTarget.querySelectorAll<HTMLElement>('[data-mag]').forEach((el) => {
+      el.style.transition = 'transform 320ms cubic-bezier(.34,1.56,.64,1)';
+      el.style.transform = '';
+    });
+  };
   // Island behaviour: the dock rests as a small pill and unfolds when the pointer reaches the bottom edge.
   const [near, setNear] = useState(false);
   const [pinned, setPinned] = useState(false);
@@ -251,7 +270,7 @@ export const Deck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
               ) : initial}
             </button>
             {open === 'account' && (
-              <div className="absolute right-0 top-full mt-2 w-[290px] bg-white text-nx-ink border-[1.5px] border-nx-ink rounded-2xl shadow-[4px_4px_0_#0B1026] p-3 space-y-2">
+              <div className="nx-pop-d absolute right-0 top-full mt-2 w-[290px] bg-white text-nx-ink border-[1.5px] border-nx-ink rounded-2xl shadow-[4px_4px_0_#0B1026] p-3 space-y-2">
                 <div className="px-1">
                   <div className="font-head font-bold text-[15px] truncate">{name}</div>
                   <div className="text-xs text-gray-500 truncate">{userProfile?.owner_name || currentUser?.email}</div>
@@ -300,7 +319,7 @@ export const Deck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
           <span className={`w-2 h-2 rounded-full ${alertCount > 0 ? 'bg-nx-coral' : 'bg-nx-mint'}`} />
         </button>
         {openGroup && expanded && (
-          <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-[500px] bg-white text-nx-ink border-[1.5px] border-nx-ink rounded-2xl shadow-[5px_5px_0_#0B1026] p-3">
+          <div className="nx-pop absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-[500px] bg-white text-nx-ink border-[1.5px] border-nx-ink rounded-2xl shadow-[5px_5px_0_#0B1026] p-3">
             <div className="flex items-center justify-between px-1 pb-2">
               <span className="font-head font-bold text-[15px]">{openGroup.label}</span>
               <span className="text-[11px] font-bold text-gray-400">{openGroup.items.length} screens</span>
@@ -311,7 +330,7 @@ export const Deck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
                 const on = here(i.path);
                 return (
                   <div key={i.path} className="relative group/item">
-                  <Link href={i.path} className={`flex items-center gap-3 rounded-xl p-2.5 pr-9 transition-colors ${on ? 'bg-nx-blue text-white' : 'hover:bg-nx-canvas'}`}>
+                  <Link href={i.path} onMouseEnter={() => router.prefetch(i.path)} className={`flex items-center gap-3 rounded-xl p-2.5 pr-9 transition-colors ${on ? 'bg-nx-blue text-white' : 'hover:bg-nx-canvas'}`}>
                     <span className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${on ? 'bg-white/20 text-nx-gold' : 'bg-nx-blue-tint text-nx-blue'}`}><Icon className="w-[18px] h-[18px]" /></span>
                     <span className="min-w-0">
                       <span className="block text-[13px] font-bold leading-tight">{i.name}</span>
@@ -328,19 +347,19 @@ export const Deck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
             <p className="px-1 pt-2 text-[10px] text-gray-400">Tap the star on a screen to pin it to your dock.</p>
           </div>
         )}
-        <nav className={`flex items-end gap-1.5 px-3 pt-2 pb-2 rounded-[22px] bg-nx-ink/95 backdrop-blur border-[1.5px] border-white/15 shadow-[0_14px_40px_rgba(11,16,38,0.4)] origin-bottom transition-all duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] ${expanded ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-x-[.3] scale-y-50 translate-y-3 pointer-events-none'}`} aria-label="Workspace">
+        <nav className={`flex items-end gap-1.5 px-3 pt-2 pb-2 rounded-[22px] bg-nx-ink/95 backdrop-blur border-[1.5px] border-white/15 shadow-[0_14px_40px_rgba(11,16,38,0.4)] origin-bottom transition-all duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] ${expanded ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-x-[.3] scale-y-50 translate-y-3 pointer-events-none'}`} aria-label="Workspace" onMouseMove={magnify} onMouseLeave={settle}>
           <Link href="/place-order" className="group relative flex flex-col items-center rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-nx-gold active:scale-95 transition-transform" aria-label="New bill">
-            <span className="w-12 h-12 rounded-2xl bg-nx-gold text-nx-ink flex items-center justify-center shadow-[0_3px_0_#B98200] group-hover:-translate-y-1.5 group-hover:scale-110 transition-transform"><Plus className="w-6 h-6" strokeWidth={3} /></span>
+            <span data-mag className="w-12 h-12 rounded-2xl bg-nx-gold text-nx-ink flex items-center justify-center shadow-[0_3px_0_#B98200]"><Plus className="w-6 h-6" strokeWidth={3} /></span>
             <Tip>New bill</Tip>
           </Link>
           <span className="self-stretch w-px bg-white/15 mx-1" />
           <Link href="/dashboard" className="group relative flex flex-col items-center rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-nx-gold active:scale-95 transition-transform" aria-label="Home">
-            <span className={`w-12 h-12 rounded-2xl flex items-center justify-center group-hover:-translate-y-1.5 group-hover:scale-110 transition-transform ${here('/dashboard') ? 'bg-nx-blue text-white' : 'bg-white/10 text-white/80'}`}><Home className="w-5 h-5" /></span>
+            <span data-mag className={`w-12 h-12 rounded-2xl flex items-center justify-center ${here('/dashboard') ? 'bg-nx-blue text-white' : 'bg-white/10 text-white/80'}`}><Home className="w-5 h-5" /></span>
             <Dot on={here('/dashboard')} />
             <Tip>Home</Tip>
           </Link>
           <Link href="/ongoing-orders" className="group relative flex flex-col items-center rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-nx-gold active:scale-95 transition-transform" aria-label="Open orders">
-            <span className={`relative w-12 h-12 rounded-2xl flex items-center justify-center group-hover:-translate-y-1.5 group-hover:scale-110 transition-transform ${here('/ongoing-orders') ? 'bg-nx-blue text-white' : 'bg-white/10 text-white/80'}`}>
+            <span data-mag className={`relative w-12 h-12 rounded-2xl flex items-center justify-center ${here('/ongoing-orders') ? 'bg-nx-blue text-white' : 'bg-white/10 text-white/80'}`}>
               <Timer className="w-5 h-5" />
               {openCount > 0 && <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-nx-gold text-nx-ink text-[10px] font-extrabold flex items-center justify-center">{openCount > 99 ? '99+' : openCount}</span>}
             </span>
@@ -352,7 +371,7 @@ export const Deck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
             const FI = f.icon;
             return (
               <Link key={f.path} href={f.path} className="group relative flex flex-col items-center rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-nx-gold active:scale-95 transition-transform" aria-label={f.name}>
-                <span className={`w-12 h-12 rounded-2xl flex items-center justify-center group-hover:-translate-y-1.5 group-hover:scale-110 transition-transform ${here(f.path) ? 'bg-nx-blue text-white' : 'bg-nx-gold/15 text-nx-gold'}`}><FI className="w-5 h-5" /></span>
+                <span data-mag className={`w-12 h-12 rounded-2xl flex items-center justify-center ${here(f.path) ? 'bg-nx-blue text-white' : 'bg-nx-gold/15 text-nx-gold'}`}><FI className="w-5 h-5" /></span>
                 <Dot on={here(f.path)} />
                 <Tip>{f.name}</Tip>
               </Link>
@@ -365,7 +384,7 @@ export const Deck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
             const isOpen = open === g.key;
             return (
               <button key={g.key} type="button" onClick={() => setOpen(isOpen ? null : g.key)} aria-expanded={isOpen} aria-label={g.label} className="group relative flex flex-col items-center cursor-pointer rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-nx-gold active:scale-95 transition-transform">
-                <span className={`w-12 h-12 rounded-2xl flex items-center justify-center group-hover:-translate-y-1.5 group-hover:scale-110 transition-transform ${isOpen ? 'bg-white text-nx-ink' : active ? 'bg-nx-blue text-white' : 'bg-white/10 text-white/80'}`}><Icon className="w-5 h-5" /></span>
+                <span data-mag className={`w-12 h-12 rounded-2xl flex items-center justify-center ${isOpen ? 'bg-white text-nx-ink' : active ? 'bg-nx-blue text-white' : 'bg-white/10 text-white/80'}`}><Icon className="w-5 h-5" /></span>
                 <Dot on={active} />
                 <Tip>{g.label}</Tip>
               </button>
@@ -373,7 +392,7 @@ export const Deck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
           })}
           <span className="self-stretch w-px bg-white/15 mx-1" />
           <button type="button" onClick={togglePin} aria-pressed={pinned} aria-label={pinned ? 'Unpin dock' : 'Keep dock open'} className="group relative flex flex-col items-center cursor-pointer rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-nx-gold active:scale-95 transition-transform">
-            <span className={`w-12 h-12 rounded-2xl flex items-center justify-center ${pinned ? 'bg-nx-gold text-nx-ink' : 'text-white/50 hover:text-white'}`}>{pinned ? <Pin className="w-5 h-5" /> : <PinOff className="w-5 h-5" />}</span>
+            <span data-mag className={`w-12 h-12 rounded-2xl flex items-center justify-center ${pinned ? 'bg-nx-gold text-nx-ink' : 'text-white/50 hover:text-white'}`}>{pinned ? <Pin className="w-5 h-5" /> : <PinOff className="w-5 h-5" />}</span>
             <Dot on={false} />
             <Tip>{pinned ? 'Unpin dock' : 'Keep dock open'}</Tip>
           </button>
@@ -490,7 +509,7 @@ export const Deck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
         const choose = (r: R) => { setPalette(false); r.run(); };
         return (
           <div className="fixed inset-0 z-50 bg-nx-ink/60 backdrop-blur-[2px] flex items-start justify-center p-4 pt-[12vh]" onMouseDown={(e) => { if (e.target === e.currentTarget) setPalette(false); }}>
-            <div className="w-full max-w-lg bg-white text-nx-ink border-[1.5px] border-nx-ink rounded-2xl shadow-[5px_5px_0_#0B1026] overflow-hidden">
+            <div className="nx-pop-d w-full max-w-lg bg-white text-nx-ink border-[1.5px] border-nx-ink rounded-2xl shadow-[5px_5px_0_#0B1026] overflow-hidden">
               <div className="flex items-center gap-3 px-4 h-14 border-b border-gray-100">
                 <Search className="w-4 h-4 text-gray-400" />
                 <input

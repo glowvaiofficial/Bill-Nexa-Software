@@ -546,3 +546,12 @@ p, .body-text {
 /* the shell */
 .nx-app-main { background-image: radial-gradient(rgba(11,16,38,.10) 1px, transparent 1px); background-size: 18px 18px; }
 .nx-app *::-webkit-scrollbar-thumb { background: #C3C9E0; }
+
+/* Workspace shell motion */
+@keyframes nx-pop-up { from { opacity: 0; transform: translate(-50%, 10px) scale(.96); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+@keyframes nx-pop-down { from { opacity: 0; transform: translateY(-8px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes nx-page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.nx-pop { animation: nx-pop-up .26s cubic-bezier(.34,1.4,.64,1) both; transform-origin: 50% 100%; }
+.nx-pop-d { animation: nx-pop-down .2s cubic-bezier(.22,1,.36,1) both; transform-origin: 50% 0; }
+.nx-page { animation: nx-page-in .22s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .nx-pop, .nx-pop-d, .nx-page { animation: none; } }
