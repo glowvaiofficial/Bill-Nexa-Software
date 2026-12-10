@@ -110,6 +110,21 @@ export const Deck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [query, setQuery] = useState('');
   const barRef = useRef<HTMLDivElement>(null);
   const dockRef = useRef<HTMLDivElement>(null);
+  // Island behaviour: the dock rests as a small pill and unfolds when the pointer reaches the bottom edge.
+  const [near, setNear] = useState(false);
+  const [onDock, setOnDock] = useState(false);
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const move = (e: MouseEvent) => {
+      const atEdge = e.clientY > window.innerHeight - 70;
+      if (atEdge) { clearTimeout(timer); setNear(true); }
+      else { clearTimeout(timer); timer = setTimeout(() => setNear(false), 450); }
+    };
+    const leave = () => { clearTimeout(timer); timer = setTimeout(() => setNear(false), 250); };
+    document.addEventListener('mousemove', move);
+    document.documentElement.addEventListener('mouseleave', leave);
+    return () => { clearTimeout(timer); document.removeEventListener('mousemove', move); document.documentElement.removeEventListener('mouseleave', leave); };
+  }, []);
 
   // Close menus on navigation, outside click and Escape; Ctrl/Cmd+K opens search.
   useEffect(() => { setOpen(null); setLauncher(false); setPalette(false); }, [pathname]);
@@ -141,6 +156,7 @@ export const Deck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   };
   const onPos = pathname === '/place-order';
   const openGroup = groups.find((g) => g.key === open) ?? null;
+  const expanded = near || onDock || !!openGroup;
   const currentGroup = groups.find(groupActive) ?? null;
   const currentItem = all.find((i) => here(i.path)) ?? (pathname === '/dashboard' ? { name: 'Home' } : undefined);
 
@@ -231,10 +247,23 @@ export const Deck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       {/* ───────── The dock: every section, one tap (desktop) ───────── */}
       <div
         ref={dockRef}
-        className={`hidden lg:block fixed left-1/2 -translate-x-1/2 z-30 transition-transform duration-300 ${onPos ? 'bottom-0 translate-y-[calc(100%-12px)] hover:translate-y-[-1.25rem]' : 'bottom-5'}`}
+        onMouseEnter={() => setOnDock(true)}
+        onMouseLeave={() => setOnDock(false)}
+        className={`hidden lg:block fixed left-1/2 -translate-x-1/2 bottom-4 z-30 ${expanded ? '' : 'pointer-events-none'}`}
       >
-        {onPos && <div className="mx-auto mb-1 h-1.5 w-16 rounded-full bg-nx-ink/40" />}
-        {openGroup && (
+        {/* Resting pill: where you are, and whether anything needs you */}
+        <button
+          type="button"
+          onClick={() => setNear(true)}
+          aria-label="Open navigation"
+          tabIndex={expanded ? -1 : 0}
+          className={`absolute bottom-0 left-1/2 -translate-x-1/2 flex items-center gap-2 h-9 pl-2.5 pr-3.5 rounded-full bg-nx-ink/90 backdrop-blur text-white text-[12px] font-bold whitespace-nowrap border border-white/15 shadow-[0_8px_24px_rgba(11,16,38,0.3)] transition-all duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] ${expanded ? 'opacity-0 scale-50 pointer-events-none' : 'opacity-100 scale-100 pointer-events-auto'}`}
+        >
+          {(() => { const PI = currentGroup ? (GROUP_ICON[currentGroup.key] ?? LayoutGrid) : Home; return <PI className="w-4 h-4 text-nx-gold" />; })()}
+          <span>{currentItem?.name ?? 'Workspace'}</span>
+          <span className={`w-2 h-2 rounded-full ${alertCount > 0 ? 'bg-nx-coral' : 'bg-nx-mint'}`} />
+        </button>
+        {openGroup && expanded && (
           <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-[500px] bg-white text-nx-ink border-[1.5px] border-nx-ink rounded-2xl shadow-[5px_5px_0_#0B1026] p-3">
             <div className="flex items-center justify-between px-1 pb-2">
               <span className="font-head font-bold text-[15px]">{openGroup.label}</span>
@@ -257,13 +286,13 @@ export const Deck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
             </div>
           </div>
         )}
-        <nav className="flex items-end gap-1.5 px-3 pt-2 pb-2 rounded-[22px] bg-nx-ink/95 backdrop-blur border-[1.5px] border-white/15 shadow-[0_14px_40px_rgba(11,16,38,0.4)]" aria-label="Workspace">
-          <Link href="/place-order" className="group relative flex flex-col items-center" aria-label="New bill">
+        <nav className={`flex items-end gap-1.5 px-3 pt-2 pb-2 rounded-[22px] bg-nx-ink/95 backdrop-blur border-[1.5px] border-white/15 shadow-[0_14px_40px_rgba(11,16,38,0.4)] origin-bottom transition-all duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] ${expanded ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-x-[.3] scale-y-50 translate-y-3 pointer-events-none'}`} aria-label="Workspace">
+          <Link href="/place-order" className="group relative flex flex-col items-center rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-nx-gold active:scale-95 transition-transform" aria-label="New bill">
             <span className="w-12 h-12 rounded-2xl bg-nx-gold text-nx-ink flex items-center justify-center shadow-[0_3px_0_#B98200] group-hover:-translate-y-1.5 group-hover:scale-110 transition-transform"><Plus className="w-6 h-6" strokeWidth={3} /></span>
             <Tip>New bill</Tip>
           </Link>
           <span className="self-stretch w-px bg-white/15 mx-1" />
-          <Link href="/dashboard" className="group relative flex flex-col items-center" aria-label="Home">
+          <Link href="/dashboard" className="group relative flex flex-col items-center rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-nx-gold active:scale-95 transition-transform" aria-label="Home">
             <span className={`w-12 h-12 rounded-2xl flex items-center justify-center group-hover:-translate-y-1.5 group-hover:scale-110 transition-transform ${here('/dashboard') ? 'bg-nx-blue text-white' : 'bg-white/10 text-white/80'}`}><Home className="w-5 h-5" /></span>
             <Dot on={here('/dashboard')} />
             <Tip>Home</Tip>
@@ -273,7 +302,7 @@ export const Deck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
             const active = groupActive(g);
             const isOpen = open === g.key;
             return (
-              <button key={g.key} type="button" onClick={() => setOpen(isOpen ? null : g.key)} aria-expanded={isOpen} aria-label={g.label} className="group relative flex flex-col items-center cursor-pointer">
+              <button key={g.key} type="button" onClick={() => setOpen(isOpen ? null : g.key)} aria-expanded={isOpen} aria-label={g.label} className="group relative flex flex-col items-center cursor-pointer rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-nx-gold active:scale-95 transition-transform">
                 <span className={`w-12 h-12 rounded-2xl flex items-center justify-center group-hover:-translate-y-1.5 group-hover:scale-110 transition-transform ${isOpen ? 'bg-white text-nx-ink' : active ? 'bg-nx-blue text-white' : 'bg-white/10 text-white/80'}`}><Icon className="w-5 h-5" /></span>
                 <Dot on={active} />
                 <Tip>{g.label}</Tip>
