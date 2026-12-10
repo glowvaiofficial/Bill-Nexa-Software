@@ -84,6 +84,19 @@ const GROUP_ICON: Record<string, React.ElementType> = {
   ops: ChefHat, catalog: Utensils, money: Wallet, people: Users2, reports: BarChart2, grow: Megaphone, security: ShieldAlert,
 };
 
+// Game-style tiles: solid colour, chunky edge underneath, press to sink.
+const GROUP_COLOR: Record<string, [string, string]> = {
+  ops: ['#3347FF', '#1B2AB3'], catalog: ['#FF6B4A', '#B8391F'], money: ['#10B981', '#0A7A55'], people: ['#8B5CF6', '#5B33B8'],
+  reports: ['#0EA5E9', '#0A6C9C'], grow: ['#F59E0B', '#A86A00'], security: ['#EF4444', '#9E1F1F'],
+};
+const BTN = 'group relative flex flex-col items-center rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-white active:translate-y-[3px] transition-transform';
+const TILE = 'w-12 h-12 rounded-[14px] flex items-center justify-center border-2 border-[#0B1026] group-active:![--e:1px]';
+const tile = (bg: string, edge: string, active: boolean): React.CSSProperties => ({
+  background: bg,
+  ['--e' as string]: '5px',
+  boxShadow: `0 var(--e) 0 ${edge}${active ? ', 0 0 0 3px #FFFFFF' : ''}`,
+});
+
 const Tip: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-white text-nx-ink text-[11px] font-bold px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity shadow-md">{children}</span>
 );
@@ -218,7 +231,7 @@ export const Deck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return (
     <>
       {/* ───────── Top bar: place, search, status ───────── */}
-      <header ref={barRef} className="sticky top-0 z-40 bg-white/85 backdrop-blur-md text-nx-ink border-b-[1.5px] border-nx-ink">
+      <header ref={barRef} className="sticky top-0 z-40 bg-white text-nx-ink border-b-[1.5px] border-nx-ink">
         <div className="h-14 px-3 lg:px-5 flex items-center gap-3">
           <Link href="/dashboard" className="flex items-center gap-2.5 shrink-0 min-w-0" aria-label="Dashboard">
             <BrandMark size={30} />
@@ -312,7 +325,7 @@ export const Deck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
           onClick={() => setNear(true)}
           aria-label="Open navigation"
           tabIndex={expanded ? -1 : 0}
-          className={`absolute bottom-0 left-1/2 -translate-x-1/2 flex items-center gap-2 h-9 pl-2.5 pr-3.5 rounded-full bg-nx-ink/90 backdrop-blur text-white text-[12px] font-bold whitespace-nowrap border border-white/15 shadow-[0_8px_24px_rgba(11,16,38,0.3)] transition-all duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] ${expanded ? 'opacity-0 scale-50 pointer-events-none' : 'opacity-100 scale-100 pointer-events-auto'}`}
+          className={`absolute bottom-0 left-1/2 -translate-x-1/2 flex items-center gap-2 h-9 pl-2.5 pr-3.5 rounded-full bg-[#0B1026] text-white text-[12px] font-bold whitespace-nowrap border-2 border-[#2A3470] shadow-[0_4px_0_#05081A,0_10px_24px_rgba(11,16,38,0.35)] transition-all duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] ${expanded ? 'opacity-0 scale-50 pointer-events-none' : 'opacity-100 scale-100 pointer-events-auto'}`}
         >
           {(() => { const PI = currentGroup ? (GROUP_ICON[currentGroup.key] ?? LayoutGrid) : Home; return <PI className="w-4 h-4 text-nx-gold" />; })()}
           <span>{currentItem?.name ?? 'Workspace'}</span>
@@ -347,52 +360,53 @@ export const Deck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
             <p className="px-1 pt-2 text-[10px] text-gray-400">Tap the star on a screen to pin it to your dock.</p>
           </div>
         )}
-        <nav className={`flex items-end gap-1.5 px-3 pt-2 pb-2 rounded-[22px] bg-nx-ink/95 backdrop-blur border-[1.5px] border-white/15 shadow-[0_14px_40px_rgba(11,16,38,0.4)] origin-bottom transition-all duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] ${expanded ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-x-[.3] scale-y-50 translate-y-3 pointer-events-none'}`} aria-label="Workspace" onMouseMove={magnify} onMouseLeave={settle}>
-          <Link href="/place-order" className="group relative flex flex-col items-center rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-nx-gold active:scale-95 transition-transform" aria-label="New bill">
-            <span data-mag className="w-12 h-12 rounded-2xl bg-nx-gold text-nx-ink flex items-center justify-center shadow-[0_3px_0_#B98200]"><Plus className="w-6 h-6" strokeWidth={3} /></span>
-            <Tip>New bill</Tip>
+        <nav className={`flex items-end gap-2 px-3.5 pt-2.5 pb-3 rounded-[24px] bg-[#0B1026] border-[2px] border-[#2A3470] shadow-[0_6px_0_#05081A,0_18px_36px_rgba(11,16,38,0.45)] origin-bottom transition-all duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] ${expanded ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-x-[.3] scale-y-50 translate-y-3 pointer-events-none'}`} aria-label="Workspace" onMouseMove={magnify} onMouseLeave={settle}>
+          <Link href="/place-order" className={BTN} aria-label="New bill">
+            <span data-mag className={TILE} style={tile('#FFB81C', '#B77F00', true)}><Plus className="w-6 h-6 text-[#0B1026]" strokeWidth={3.2} /></span>
+            <Tip>New bill · Alt N</Tip>
           </Link>
-          <span className="self-stretch w-px bg-white/15 mx-1" />
-          <Link href="/dashboard" className="group relative flex flex-col items-center rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-nx-gold active:scale-95 transition-transform" aria-label="Home">
-            <span data-mag className={`w-12 h-12 rounded-2xl flex items-center justify-center ${here('/dashboard') ? 'bg-nx-blue text-white' : 'bg-white/10 text-white/80'}`}><Home className="w-5 h-5" /></span>
+          <span className="self-stretch w-[2px] bg-[#2A3470] mx-0.5 rounded" />
+          <Link href="/dashboard" className={BTN} aria-label="Home">
+            <span data-mag className={TILE} style={tile('#5560A8', '#343C78', here('/dashboard'))}><Home className="w-5 h-5 text-white" /></span>
             <Dot on={here('/dashboard')} />
-            <Tip>Home</Tip>
+            <Tip>Home · Alt H</Tip>
           </Link>
-          <Link href="/ongoing-orders" className="group relative flex flex-col items-center rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-nx-gold active:scale-95 transition-transform" aria-label="Open orders">
-            <span data-mag className={`relative w-12 h-12 rounded-2xl flex items-center justify-center ${here('/ongoing-orders') ? 'bg-nx-blue text-white' : 'bg-white/10 text-white/80'}`}>
-              <Timer className="w-5 h-5" />
-              {openCount > 0 && <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-nx-gold text-nx-ink text-[10px] font-extrabold flex items-center justify-center">{openCount > 99 ? '99+' : openCount}</span>}
+          <Link href="/ongoing-orders" className={BTN} aria-label="Open orders">
+            <span data-mag className={`${TILE} relative`} style={tile('#3347FF', '#1B2AB3', here('/ongoing-orders'))}>
+              <Timer className="w-5 h-5 text-white" />
+              {openCount > 0 && <span className="absolute -top-2 -right-2 min-w-[20px] h-5 px-1 rounded-full bg-[#FFB81C] border-2 border-[#0B1026] text-[#0B1026] text-[10px] font-extrabold flex items-center justify-center">{openCount > 99 ? '99+' : openCount}</span>}
             </span>
             <Dot on={here('/ongoing-orders')} />
             <Tip>Open orders · Alt O</Tip>
           </Link>
-          {favItems.length > 0 && <span className="self-stretch w-px bg-white/15 mx-1" />}
+          {favItems.length > 0 && <span className="self-stretch w-[2px] bg-[#2A3470] mx-0.5 rounded" />}
           {favItems.map((f) => {
             const FI = f.icon;
             return (
-              <Link key={f.path} href={f.path} className="group relative flex flex-col items-center rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-nx-gold active:scale-95 transition-transform" aria-label={f.name}>
-                <span data-mag className={`w-12 h-12 rounded-2xl flex items-center justify-center ${here(f.path) ? 'bg-nx-blue text-white' : 'bg-nx-gold/15 text-nx-gold'}`}><FI className="w-5 h-5" /></span>
+              <Link key={f.path} href={f.path} className={BTN} aria-label={f.name}>
+                <span data-mag className={TILE} style={tile('#FFD36B', '#C28A0E', here(f.path))}><FI className="w-5 h-5 text-[#0B1026]" /></span>
                 <Dot on={here(f.path)} />
                 <Tip>{f.name}</Tip>
               </Link>
             );
           })}
-          <span className="self-stretch w-px bg-white/15 mx-1" />
+          <span className="self-stretch w-[2px] bg-[#2A3470] mx-0.5 rounded" />
           {groups.map((g) => {
             const Icon = GROUP_ICON[g.key] ?? LayoutGrid;
             const active = groupActive(g);
             const isOpen = open === g.key;
+            const [c, e] = GROUP_COLOR[g.key] ?? ['#3347FF', '#1B2AB3'];
             return (
-              <button key={g.key} type="button" onClick={() => setOpen(isOpen ? null : g.key)} aria-expanded={isOpen} aria-label={g.label} className="group relative flex flex-col items-center cursor-pointer rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-nx-gold active:scale-95 transition-transform">
-                <span data-mag className={`w-12 h-12 rounded-2xl flex items-center justify-center ${isOpen ? 'bg-white text-nx-ink' : active ? 'bg-nx-blue text-white' : 'bg-white/10 text-white/80'}`}><Icon className="w-5 h-5" /></span>
+              <button key={g.key} type="button" onClick={() => setOpen(isOpen ? null : g.key)} aria-expanded={isOpen} aria-label={g.label} className={`${BTN} cursor-pointer`}>
+                <span data-mag className={TILE} style={tile(c, e, active || isOpen)}><Icon className="w-5 h-5 text-white" /></span>
                 <Dot on={active} />
                 <Tip>{g.label}</Tip>
               </button>
             );
           })}
-          <span className="self-stretch w-px bg-white/15 mx-1" />
-          <button type="button" onClick={togglePin} aria-pressed={pinned} aria-label={pinned ? 'Unpin dock' : 'Keep dock open'} className="group relative flex flex-col items-center cursor-pointer rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-nx-gold active:scale-95 transition-transform">
-            <span data-mag className={`w-12 h-12 rounded-2xl flex items-center justify-center ${pinned ? 'bg-nx-gold text-nx-ink' : 'text-white/50 hover:text-white'}`}>{pinned ? <Pin className="w-5 h-5" /> : <PinOff className="w-5 h-5" />}</span>
+          <span className="self-stretch w-[2px] bg-[#2A3470] mx-0.5 rounded" />
+          <button type="button" onClick={togglePin} aria-pressed={pinned} aria-label={pinned ? 'Unpin dock' : 'Keep dock open'} className={`${BTN} cursor-pointer`}>
+            <span data-mag className={TILE} style={tile(pinned ? '#FFB81C' : '#2A3470', pinned ? '#B77F00' : '#161D45', pinned)}>{pinned ? <Pin className="w-5 h-5 text-[#0B1026]" /> : <PinOff className="w-5 h-5 text-white/80" />}</span>
             <Dot on={false} />
             <Tip>{pinned ? 'Unpin dock' : 'Keep dock open'}</Tip>
           </button>
