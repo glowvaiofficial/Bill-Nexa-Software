@@ -1,9 +1,8 @@
-// Prepaid plans: the owner pays for 1, 3, 6 or 12 months in one Razorpay payment. The paid period is
+// Prepaid plans: the owner pays for 1, 3, 6 or 12 months in one Cashfree payment. The paid period is
 // extended from its current end (or from now, if it has ended), so paying again early adds to the time
 // already paid. No autopay: nothing is charged again unless the owner pays again.
-import { createHmac, timingSafeEqual } from 'crypto';
 import { adminDb } from '@/lib/firebaseAdmin';
-import { razorpay, razorpayKeys } from '@/lib/billing';
+import { cashfree } from '@/lib/cashfree';
 import { refreshPaymentTotals } from '@/lib/billingSync';
 import { SITE_URL } from '@/lib/constants';
 
@@ -45,35 +44,27 @@ export function paidPlanLabel(months: number): string {
   return `${months} months prepaid`;
 }
 
-// Razorpay's signature for the return page: HMAC-SHA256 of "link_id|reference_id|status|payment_id".
-export function verifyPaymentLinkSignature(p: { linkId: string; referenceId: string; status: string; paymentId: string; signature: string }): boolean {
-  const { keySecret } = razorpayKeys();
-  const expected = createHmac('sha256', keySecret).update(`${p.linkId}|${p.referenceId}|${p.status}|${p.paymentId}`).digest('hex');
-  const a = Buffer.from(expected);
-  const b = Buffer.from(p.signature || '');
-  return a.length === b.length && timingSafeEqual(a, b);
-}
-
-// Creates a Razorpay payment link for the period and records it as created. Razorpay sends the owner
+// Creates a Cashfree payment link for the period and records it as created. Cashfree sends the owner
 // back to our billing page when they finish.
 export async function createPaymentLink(args: { ownerUid: string; months: number; name: string; phone: string; email: string }) {
-  const amount = priceFor(args.months);
-  const ref = `vd${Date.now().toString(36)}${args.ownerUid.slice(0, 8)}`.slice(0, 40);
+  const amount = priceFor(args.months); // paise
+  const ref = `bn${Date.now().toString(36)}${args.ownerUid.slice(0, 8)}`.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
+  const phone = /^[6-9]\d{9}$/.test(args.phone) ? args.phone : '';
+  if (!phone) throw new Error('A valid 10-digit mobile number is needed to pay.');
   const body: Record<string, unknown> = {
-    amount,
-    currency: 'INR',
-    accept_partial: false,
-    description: `Bill Nexa: ${paidPlanLabel(args.months)}`,
-    reference_id: ref,
-    customer: { name: args.name.slice(0, 80) || 'Outlet owner', ...(/^[6-9]\d{9}$/.test(args.phone) ? { contact: `+91${args.phone}` } : {}), ...(args.email ? { email: args.email } : {}) },
-    notify: { sms: false, email: false },
-    reminder_enable: false,
-    callback_url: `${BASE_URL}/billing?ref=${ref}`,
-    callback_method: 'get',
-    expire_by: Math.floor(Date.now() / 1000) + 2 * 24 * 60 * 60,
-    notes: { owner_uid: args.ownerUid, months: String(args.months) },
+    link_id: ref,
+    link_amount: amount / 100,
+    link_currency: 'INR',
+    link_purpose: `Bill Nexa: ${paidPlanLabel(args.months)}`,
+    customer_details: { customer_name: args.name.slice(0, 80) || 'Outlet owner', customer_phone: phone, ...(args.email ? { customer_email: args.email } : {}) },
+    link_partial_payments: false,
+    link_notify: { send_sms: false, send_email: false },
+    link_auto_reminders: false,
+    link_expiry_time: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString(),
+    link_meta: { return_url: `${BASE_URL}/billing?ref=${ref}`, notify_url: `${BASE_URL}/api/billing/cashfree-webhook` },
+    link_notes: { owner_uid: args.ownerUid, months: String(args.months) },
   };
-  const link = await razorpay<{ id: string; short_url: string }>('POST', '/payment_links', body);
+  const link = await cashfree<{ link_id: string; link_url: string }>('POST', '/links', body);
   const db = adminDb();
   await db.collection('billing_payments').doc(ref).set({
     owner_uid: args.ownerUid,
@@ -81,15 +72,16 @@ export async function createPaymentLink(args: { ownerUid: string; months: number
     months: args.months,
     amount,
     status: 'created',
-    payment_link_id: link.id,
-    short_url: link.short_url,
+    payment_link_id: link.link_id || ref,
+    short_url: link.link_url,
+    provider: 'cashfree',
     created_at: new Date().toISOString(),
   });
   await db.collection('users').doc(args.ownerUid).set({ payment_pending_ref: ref }, { merge: true });
-  return { reference_id: ref, short_url: link.short_url, amount };
+  return { reference_id: ref, short_url: link.link_url, amount };
 }
 
-// Applies a paid payment link once: checks Razorpay says it is paid, extends the period, and writes the
+// Applies a paid payment link once: checks Cashfree says it is paid, extends the period, and writes the
 // ledger row. Safe to call from the return page, the webhook and the status check: the second call does nothing.
 export async function applyPaidPayment(referenceId: string): Promise<'applied' | 'already' | 'not_paid' | 'unknown'> {
   if (!referenceId) return 'unknown';
@@ -100,12 +92,13 @@ export async function applyPaidPayment(referenceId: string): Promise<'applied' |
   const p = snap.data() as Record<string, any>;
   if (p.status === 'paid') return 'already';
 
-  const link = await razorpay<{ status: string; payments?: { id?: string; status?: string }[] }>('GET', `/payment_links/${encodeURIComponent(String(p.payment_link_id))}`);
-  if (link.status !== 'paid') return 'not_paid';
+  const link = await cashfree<{ link_status: string }>('GET', `/links/${encodeURIComponent(String(p.payment_link_id))}`);
+  if (link.link_status !== 'PAID') return 'not_paid';
 
-  // The payment that actually succeeded. The list also holds failed attempts, which can come first.
-  const succeeded = (link.payments || []).find((x) => x.status === 'captured' || x.status === 'paid');
-  const paymentId = succeeded?.id || link.payments?.[0]?.id || null;
+  // The order that actually succeeded, so the ledger can point at the real payment.
+  const orders = await cashfree<{ order_id?: string; cf_order_id?: string | number; order_status?: string }[]>('GET', `/links/${encodeURIComponent(String(p.payment_link_id))}/orders?status=PAID`).catch(() => []);
+  const first = Array.isArray(orders) ? orders[0] : undefined;
+  const paymentId = first?.order_id || (first?.cf_order_id != null ? String(first.cf_order_id) : null);
   const now = new Date();
   const userRef = db.collection('users').doc(p.owner_uid);
 
@@ -170,10 +163,10 @@ export async function applyPaidPayment(referenceId: string): Promise<'applied' |
 //   partial   : part of the amount paid; the period is not extended until the full amount is paid
 //   paid      : paid, period extended (final)
 //   expired   : the link ran out (final)
-//   cancelled : cancelled by us or by Razorpay (final)
+//   cancelled : cancelled by us or by Cashfree (final)
 export const OPEN_STATUSES = ['created', 'partial'] as const;
 
-// Reads the payment link from Razorpay and moves our record to match. This is the one place a payment's
+// Reads the payment link from Cashfree and moves our record to match. This is the one place a payment's
 // outcome is decided, so the webhook, the return page, the cron and the admin all agree.
 export async function syncPaymentLink(referenceId: string): Promise<string> {
   const db = adminDb();
@@ -183,17 +176,15 @@ export async function syncPaymentLink(referenceId: string): Promise<string> {
   const p = snap.data() as Record<string, any>;
   if (p.status === 'paid' || p.status === 'expired' || p.status === 'cancelled') return p.status;
 
-  const link = await razorpay<{ status: string; payments?: any[] }>('GET', `/payment_links/${encodeURIComponent(String(p.payment_link_id))}`);
-  if (link.status === 'paid') {
+  const link = await cashfree<{ link_status: string }>('GET', `/links/${encodeURIComponent(String(p.payment_link_id))}`);
+  if (link.link_status === 'PAID') {
     const result = await applyPaidPayment(referenceId);
     return result === 'applied' || result === 'already' ? 'paid' : 'created';
   }
 
-  const failed = (link.payments || []).filter((x) => x.status === 'failed');
-  const last = failed[failed.length - 1];
-  const next = link.status === 'expired' ? 'expired' : link.status === 'cancelled' ? 'cancelled' : link.status === 'partially_paid' ? 'partial' : 'created';
+  const next = link.link_status === 'EXPIRED' ? 'expired' : link.link_status === 'CANCELLED' ? 'cancelled' : link.link_status === 'PARTIALLY_PAID' ? 'partial' : 'created';
   // Written inside a transaction that refuses to touch a payment that has reached a final state in the meantime. Another
-  // caller (the webhook, the return page) may have marked this payment paid while Razorpay was being asked; an unconditional
+  // caller (the webhook, the return page) may have marked this payment paid while Cashfree was being asked; an unconditional
   // write here used to put a paid payment back to "created", and the next sweep then extended the subscription again.
   const wrote = await db.runTransaction(async (tx) => {
     const fresh = (await tx.get(ref)).data() as Record<string, any> | undefined;
@@ -202,8 +193,6 @@ export async function syncPaymentLink(referenceId: string): Promise<string> {
       ref,
       {
         status: next,
-        attempts_failed: failed.length,
-        last_failure_reason: last ? last.error_description || last.error_reason || 'Payment was not completed' : null,
         checked_at: new Date().toISOString(),
       },
       { merge: true },

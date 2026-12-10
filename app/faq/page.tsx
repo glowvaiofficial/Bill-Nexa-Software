@@ -56,7 +56,7 @@ const GROUPS: { title: string; items: { q: string; a: string }[] }[] = [
   {
     title: 'Plans and billing',
     items: [
-      { q: 'Does my plan renew by itself?', a: 'No. You pay for 1, 3, 6 or 12 months at a time through Razorpay, and nothing is charged again unless you pay again.' },
+      { q: 'Does my plan renew by itself?', a: 'No. You pay for 1, 3, 6 or 12 months at a time through Cashfree, and nothing is charged again unless you pay again.' },
       { q: 'What happens when my plan ends?', a: 'Billing and online ordering pause until you pay again. Your data stays in your account.' },
       { q: 'Can I get a refund?', a: 'The refund policy explains when payments are refunded, for example if you were charged twice.' },
     ],

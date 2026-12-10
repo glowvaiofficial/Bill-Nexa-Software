@@ -1,5 +1,5 @@
-// Paying for the plan. The owner chooses 1, 3, 6 or 12 months, is sent to Razorpay's payment page, and
-// Razorpay sends them back to /billing. The server confirms every payment, so the browser never has to
+// Paying for the plan. The owner chooses 1, 3, 6 or 12 months, is sent to Cashfree's payment page, and
+// Cashfree sends them back to /billing. The server confirms every payment, so the browser never has to
 // be trusted.
 import { auth } from '@/lib/firebase';
 
@@ -11,7 +11,7 @@ async function authToken(): Promise<string | null> {
   return user.getIdToken();
 }
 
-// Creates a payment for the chosen months and sends the browser to Razorpay's payment page.
+// Creates a payment for the chosen months and sends the browser to Cashfree's payment page.
 export async function goToPayment(months: number): Promise<void> {
   const token = await authToken();
   if (!token) throw new Error('Sign in to continue.');
@@ -26,11 +26,11 @@ export async function goToPayment(months: number): Promise<void> {
 }
 
 // Monthly is one month; yearly is twelve months at the yearly price.
-export async function goToRazorpayActivation(period: CheckoutPeriod): Promise<void> {
+export async function goToCashfreeActivation(period: CheckoutPeriod): Promise<void> {
   return goToPayment(period === 'yearly' ? 12 : 1);
 }
 
-// Reads any open payments and the subscription from Razorpay, and updates the outlet.
+// Reads any open payments and the subscription from Cashfree, and updates the outlet.
 export async function checkPaymentStatus(): Promise<{ status: string | null; paid_invoices: number }> {
   const token = await authToken();
   if (!token) throw new Error('Sign in again to continue.');
@@ -40,7 +40,7 @@ export async function checkPaymentStatus(): Promise<{ status: string | null; pai
   return data;
 }
 
-// Razorpay's return parameters, passed to the server to confirm the payment.
+// Cashfree's return parameters, passed to the server to confirm the payment.
 export async function confirmReturnedPayment(params: Record<string, string>): Promise<{ ok: boolean; error?: string }> {
   const token = await authToken();
   if (!token) throw new Error('Sign in again to continue.');

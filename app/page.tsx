@@ -18,7 +18,7 @@ const FACTS = [
   { value: `${PLAN.trialDays} days`, label: 'free, with no card needed' },
 ];
 
-const WORKS_WITH = ['Google sign-in', 'Razorpay', 'UPI QR', 'WhatsApp', 'Google Gemini', 'Zomato*', 'Swiggy*', 'USB printers', 'Bluetooth printers', 'Barcode scanners', 'CSV & GSTR-1'];
+const WORKS_WITH = ['Google sign-in', 'Cashfree', 'UPI QR', 'WhatsApp', 'Google Gemini', 'Zomato*', 'Swiggy*', 'USB printers', 'Bluetooth printers', 'Barcode scanners', 'CSV & GSTR-1'];
 
 const SHOWCASE: ShowcaseItem[] = [
   {
@@ -399,7 +399,7 @@ export default function HomePage() {
           <div>
             <Eyebrow>Pricing</Eyebrow>
             <H2 className="mt-5">One plan. <span className="nx-mark">Every</span> feature.</H2>
-            <p className="mt-5 max-w-[520px] text-[17px] leading-[1.6] text-nx-ink/70">Start with {PLAN.trialDays} free days. Then pay for 1, 3, 6 or 12 months at a time through Razorpay. Nothing renews by itself, and there is no commission on your orders.</p>
+            <p className="mt-5 max-w-[520px] text-[17px] leading-[1.6] text-nx-ink/70">Start with {PLAN.trialDays} free days. Then pay for 1, 3, 6 or 12 months at a time through Cashfree. Nothing renews by itself, and there is no commission on your orders.</p>
             <div className="mt-8 flex flex-wrap items-center gap-6">
               <PrimaryCTA>Start free</PrimaryCTA>
               <GhostCTA href="/pricing">See pricing</GhostCTA>

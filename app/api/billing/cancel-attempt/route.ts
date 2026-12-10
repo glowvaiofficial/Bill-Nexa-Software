@@ -2,11 +2,11 @@ import { verifyOwnerOrStaffToken } from '@/lib/verifiedFirebaseAuth';
 import { NextRequest, NextResponse } from 'next/server';
 import { adminDb } from '@/lib/firebaseAdmin';
 import { limitRequest } from '@/lib/rateLimit';
-import { razorpay } from '@/lib/billing';
+import { cashfree } from '@/lib/cashfree';
 
 export const runtime = 'nodejs';
 
-// The owner cancels a payment they started and have not paid. The payment link is cancelled on Razorpay
+// The owner cancels a payment they started and have not paid. The payment link is cancelled on Cashfree
 // as well, so it cannot be paid later. Nothing is charged.
 export async function POST(req: NextRequest) {
   const limited = await limitRequest(req, 'billing_cancel', 30, 10 * 60_000);
@@ -39,10 +39,10 @@ export async function POST(req: NextRequest) {
   if (pay.status === 'cancelled' || pay.status === 'expired') return NextResponse.json({ ok: true, status: pay.status });
 
   try {
-    await razorpay('POST', `/payment_links/${encodeURIComponent(String(pay.payment_link_id))}/cancel`);
+    await cashfree('POST', `/links/${encodeURIComponent(String(pay.payment_link_id))}/cancel`);
   } catch (err: unknown) {
-    // Razorpay says the link is already closed (paid, expired or cancelled). Check what it is now, instead of guessing.
-    const current = await razorpay<{ status: string }>('GET', `/payment_links/${encodeURIComponent(String(pay.payment_link_id))}`).catch(() => null);
+    // Cashfree says the link is already closed (paid, expired or cancelled). Check what it is now, instead of guessing.
+    const current = await cashfree<{ link_status: string }>('GET', `/links/${encodeURIComponent(String(pay.payment_link_id))}`).then((r) => ({ status: r.link_status.toLowerCase() })).catch(() => null);
     if (current?.status === 'paid') return NextResponse.json({ error: 'This payment has already been paid, so it cannot be cancelled.' }, { status: 409 });
     if (!current || (current.status !== 'cancelled' && current.status !== 'expired')) {
       console.error('Cancel payment link failed:', err);

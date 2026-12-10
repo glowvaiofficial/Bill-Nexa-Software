@@ -29,7 +29,7 @@ const FAQS = [
   { q: 'What if I pay before my current period ends?', a: 'The new months are added to the end of your current period, so you never lose days you have paid for.' },
   { q: 'Are some features only in a higher plan?', a: 'No. There is one plan, and every feature is in it.' },
   { q: 'Do you charge a commission on orders?', a: 'No. Not on counter bills, table orders or your online ordering page.' },
-  { q: 'How do I pay?', a: 'From the Billing page in the app, through Razorpay’s payment page, by UPI, card or net banking. We never see your card or UPI details.' },
+  { q: 'How do I pay?', a: 'From the Billing page in the app, through Cashfree’s payment page, by UPI, card or net banking. We never see your card or UPI details.' },
   { q: 'What happens when my plan ends?', a: 'Billing pauses until you pay again, and your online ordering page stops taking orders. Your data stays in your account.' },
   { q: 'Do I need to buy hardware from you?', a: 'No. Use the phone, tablet or computer you have. A thermal printer and a barcode scanner are optional; the hardware page lists what works.' },
   { q: 'I have several branches. How is that priced?', a: 'Each branch is its own outlet account with its own plan, and branches can share their figures with a group owner.' },
@@ -92,16 +92,16 @@ export default function PricingPage() {
             <PrimaryCTA>Start your {PLAN.trialDays}-day free trial</PrimaryCTA>
             <GhostCTA href="/billing">Already with us? Pay in the app</GhostCTA>
           </div>
-          <p className="mt-5 text-[13px] text-nx-ink/65">Prices in Indian rupees. Payments are processed by Razorpay. See the <Link href="/refund-policy" className="underline underline-offset-4">refund policy</Link>.</p>
+          <p className="mt-5 text-[13px] text-nx-ink/65">Prices in Indian rupees. Payments are processed by Cashfree. See the <Link href="/refund-policy" className="underline underline-offset-4">refund policy</Link>.</p>
         </div>
       </section>
 
       <Band>
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div>
-            <SectionTitle kicker="How paying works" title="Pay for the months you want, from inside the app." intro="Open Billing Plan, choose 1, 3, 6 or 12 months, and pay on Razorpay’s page. The months are added to the end of your current period, so paying early never wastes a day." />
+            <SectionTitle kicker="How paying works" title="Pay for the months you want, from inside the app." intro="Open Billing Plan, choose 1, 3, 6 or 12 months, and pay on Cashfree’s page. The months are added to the end of your current period, so paying early never wastes a day." />
             <ol className="mt-8 flex flex-wrap gap-3 text-[14px] font-semibold">
-              {['Open Billing Plan', 'Choose your months', 'Pay on Razorpay'].map((t, i) => (
+              {['Open Billing Plan', 'Choose your months', 'Pay on Cashfree'].map((t, i) => (
                 <li key={t} className="flex items-center gap-2 rounded-lg border-[1.5px] border-nx-ink bg-white px-3 py-2"><span className="grid h-6 w-6 place-items-center rounded-md bg-nx-ink text-[12px] text-nx-gold">{i + 1}</span>{t}</li>
               ))}
             </ol>

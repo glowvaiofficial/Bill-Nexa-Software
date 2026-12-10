@@ -1209,7 +1209,7 @@ export const MEGA_MENU = {
     { label: 'FAQ', href: '/faq', blurb: 'Common questions, answered' },
     { label: 'Hardware', href: '/hardware', blurb: 'Phones, tablets, printers and scanners that work' },
     { label: 'Printing setup', href: '/printing', blurb: 'Connect your thermal printer' },
-    { label: 'Integrations', href: '/integrations', blurb: 'Google, Razorpay, UPI, WhatsApp and more' },
+    { label: 'Integrations', href: '/integrations', blurb: 'Google, Cashfree, UPI, WhatsApp and more' },
     { label: 'Blog', href: '/blog', blurb: 'Practical notes for outlet owners' },
     { label: 'Security', href: '/security', blurb: 'How your data and money are protected' },
   ],
@@ -1218,7 +1218,7 @@ export const MEGA_MENU = {
 // What Bill Nexa connects to. Each one is something the product really uses today.
 export const INTEGRATIONS: { slug: string; name: string; what: string; detail: string }[] = [
   { slug: 'google-sign-in', name: 'Google sign-in', what: 'No password to keep', detail: 'Owners sign in with their Google account. There is no password for us to store and none for you to forget.' },
-  { slug: 'razorpay', name: 'Razorpay', what: 'Plan payments', detail: 'Plans are paid through Razorpay’s payment page. Bill Nexa never sees or stores card or UPI details.' },
+  { slug: 'razorpay', name: 'Cashfree', what: 'Plan payments', detail: 'Plans are paid through Cashfree’s payment page. Bill Nexa never sees or stores card or UPI details.' },
   { slug: 'upi-qr', name: 'UPI QR on bills', what: 'Customers scan and pay', detail: 'Your UPI ID prints on the bill as a QR code, so customers can pay straight from their phone.' },
   { slug: 'whatsapp-bills', name: 'WhatsApp', what: 'Bills, offers and support', detail: 'Send bills, campaign messages and the day’s summary from your own WhatsApp, and reach our team there.' },
   { slug: 'printing', name: 'Thermal printers', what: 'USB and Bluetooth, 58 to 80 mm', detail: 'ESC/POS printers print directly from Chrome or Edge, and any printer works through the browser’s print window.' },

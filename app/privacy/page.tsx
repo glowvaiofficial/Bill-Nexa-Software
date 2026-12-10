@@ -49,7 +49,7 @@ const SECTIONS: LegalSection[] = [
     bullets: [
       'Google Firebase (sign-in and the database where your data is stored).',
       'Vercel (hosting of the website and the application).',
-      'Razorpay (subscription and online payments). Card and UPI details are entered on Razorpay\'s own screens. We never see or store them.',
+      'Cashfree (subscription and online payments). Card and UPI details are entered on Cashfree\'s own screens. We never see or store them.',
       'Google (for sign-in, and for AI menu import if you choose to use it; the photo you upload is processed to read the menu).',
     ],
   },

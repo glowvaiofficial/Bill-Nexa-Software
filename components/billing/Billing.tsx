@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { useAppState } from '@/lib/store';
 import { accessFor, fmt, BillingView } from '@/lib/billingAccess';
-import { goToRazorpayActivation, CheckoutPeriod } from '@/lib/checkout';
+import { goToCashfreeActivation, CheckoutPeriod } from '@/lib/checkout';
 import { auth, signOut } from '@/lib/firebase';
 
 // Plan display shared by the sidebar badge, the Settings plan card and the trial pop-up. Everything
@@ -52,7 +52,7 @@ export function PlanCard() {
   const buy = (period: CheckoutPeriod) => {
     setError('');
     setPaying(true);
-    goToRazorpayActivation(period).catch((err) => {
+    goToCashfreeActivation(period).catch((err) => {
       setError(err instanceof Error ? err.message : 'Could not start the subscription.');
       setPaying(false);
     });
@@ -132,7 +132,7 @@ export function BillingGate({ staff }: { staff: boolean }) {
   const buy = (period: CheckoutPeriod) => {
     setError('');
     setPaying(true);
-    goToRazorpayActivation(period).catch((err) => {
+    goToCashfreeActivation(period).catch((err) => {
       setError(err instanceof Error ? err.message : 'Could not start the subscription.');
       setPaying(false);
     });

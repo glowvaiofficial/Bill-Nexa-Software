@@ -10,7 +10,7 @@ import { goToPayment, checkPaymentStatus, confirmReturnedPayment } from '@/lib/c
 import { missingOutletDetails } from '@/lib/outletProfile';
 import { BillingHistory } from '@/components/settings/BillingHistory';
 
-// The owner's Billing plan. Pay for 1, 3, 6 or 12 months in one payment. Razorpay sends the owner back
+// The owner's Billing plan. Pay for 1, 3, 6 or 12 months in one payment. Cashfree sends the owner back
 // here; the server confirms the payment and extends the paid period from its current end.
 
 const OPTIONS = [
@@ -56,13 +56,13 @@ export default function BillingPage() {
   const pending = payment === 'pending';
   const isPaid = payment === 'paid';
 
-  // Back from Razorpay: confirm the payment with the server, then take the owner into the software.
+  // Back from Cashfree: confirm the payment with the server, then take the owner into the software.
   useEffect(() => {
     if (billingStaff || !userProfile) return;
     const params = new URLSearchParams(window.location.search);
-    if (!params.get('razorpay_payment_link_id')) return;
+    if (!params.get('ref')) return;
     const data: Record<string, string> = {};
-    ['razorpay_payment_link_id', 'razorpay_payment_link_reference_id', 'razorpay_payment_link_status', 'razorpay_payment_id', 'razorpay_signature'].forEach((k) => {
+    ['ref'].forEach((k) => {
       data[k] = params.get(k) || '';
     });
     window.history.replaceState(null, '', '/billing');
@@ -82,7 +82,7 @@ export default function BillingPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [billingStaff, !!userProfile]);
 
-  // A payment was started in this tab. While it is pending, check Razorpay every 5 seconds until it shows up.
+  // A payment was started in this tab. While it is pending, check Cashfree every 5 seconds until it shows up.
   useEffect(() => {
     if (!pending || billingStaff || !startedHere()) return;
     let stopped = false;
@@ -118,7 +118,7 @@ export default function BillingPage() {
     return () => clearTimeout(timer);
   }, [isPaid, router]);
 
-  // Every payment attempt of this outlet, live. Razorpay's status is the truth; the server records it.
+  // Every payment attempt of this outlet, live. Cashfree's status is the truth; the server records it.
   const [attempts, setAttempts] = useState<any[]>([]);
   const ownerUid = userProfile?.uid;
   useEffect(() => {
@@ -131,7 +131,7 @@ export default function BillingPage() {
   }, [ownerUid, billingStaff]);
   const openCount = attempts.filter((a) => a.status === 'created' || a.status === 'partial').length;
 
-  // While any payment is open, check Razorpay every 10 seconds so the status here stays current.
+  // While any payment is open, check Cashfree every 10 seconds so the status here stays current.
   useEffect(() => {
     if (billingStaff || openCount === 0) return;
     let stopped = false;
@@ -153,7 +153,7 @@ export default function BillingPage() {
     return <p className="text-sm text-gray-700">The outlet owner manages the billing plan.</p>;
   }
 
-  // Cancels a payment the owner started and has not paid. Razorpay's link is closed too, so it cannot be paid later.
+  // Cancels a payment the owner started and has not paid. Cashfree's link is closed too, so it cannot be paid later.
   const cancelAttempt = async (referenceId: string) => {
     if (!window.confirm('Cancel this payment? Nothing will be charged.')) return;
     setError('');
@@ -198,7 +198,7 @@ export default function BillingPage() {
       setNotice(
         result.paid_invoices > 0
           ? 'Payment received. Your plan is active.'
-          : 'No successful payment yet. If you have just finished on Razorpay, give it a minute and check again.',
+          : 'No successful payment yet. If you have just finished on Cashfree, give it a minute and check again.',
       );
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not check the payment right now.');
@@ -262,19 +262,19 @@ export default function BillingPage() {
           <Row label="Paid period started" value={view.periodStart ? fmt(view.periodStart) : '—'} />
           <Row label="Paid period ends" value={view.periodEnd ? fmt(view.periodEnd) : '—'} />
           <Row label="Last payment" value={userProfile?.last_paid_at ? fmt(new Date(userProfile.last_paid_at)) : 'No payment yet'} />
-          <Row label="Total paid through Razorpay" value={money(userProfile?.paid_total_paise || 0)} />
+          <Row label="Total paid through Cashfree" value={money(userProfile?.paid_total_paise || 0)} />
         </dl>
 
         {pending && (
           <div className="space-y-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-4">
-            <p className="text-sm font-bold text-amber-900">Your payment is in progress. Finish it on Razorpay, then come back here.</p>
+            <p className="text-sm font-bold text-amber-900">Your payment is in progress. Finish it on Cashfree, then come back here.</p>
             <button
               type="button"
               disabled={!!busy}
               onClick={check}
               className="rounded-xl border border-gray-300 bg-white px-4 py-2 text-sm font-bold text-gray-900 hover:bg-gray-50 disabled:opacity-60 cursor-pointer"
             >
-              {busy === 'check' ? 'Checking Razorpay…' : 'I have paid, check payment status'}
+              {busy === 'check' ? 'Checking Cashfree…' : 'I have paid, check payment status'}
             </button>
           </div>
         )}
@@ -293,7 +293,7 @@ export default function BillingPage() {
               let tone = 'text-gray-800';
               if (a.status === 'paid') { line = 'Paid ' + when; tone = 'text-emerald-800'; }
               else if (a.status === 'created' && a.attempts_failed > 0) { line = 'Your last attempt did not go through' + (a.last_failure_reason ? ': ' + a.last_failure_reason : '') + '. Try again.'; tone = 'text-red-700'; }
-              else if (a.status === 'created') { line = 'Waiting for payment on Razorpay'; tone = 'text-amber-800'; }
+              else if (a.status === 'created') { line = 'Waiting for payment on Cashfree'; tone = 'text-amber-800'; }
               else if (a.status === 'partial') { line = 'Partly paid. The rest is still due.'; tone = 'text-blue-800'; }
               else if (a.status === 'expired') { line = 'Link expired. Choose the months again to pay.'; tone = 'text-gray-700'; }
               else if (a.status === 'cancelled') { line = 'Cancelled. Nothing was charged.'; tone = 'text-gray-700'; }
@@ -320,7 +320,7 @@ export default function BillingPage() {
               );
             })}
           </ul>
-          <p className="text-xs text-gray-600">Checked with Razorpay automatically while a payment is open.</p>
+          <p className="text-xs text-gray-600">Checked with Cashfree automatically while a payment is open.</p>
         </section>
       )}
 
@@ -328,7 +328,7 @@ export default function BillingPage() {
       <section className="space-y-4 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
         <div>
           <h2 className="text-base font-black text-nx-ink">Pay for more months</h2>
-          <p className="text-sm text-gray-700">One payment on Razorpay. You are sent back here once it is done, and then straight into the software.</p>
+          <p className="text-sm text-gray-700">One payment on Cashfree. You are sent back here once it is done, and then straight into the software.</p>
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {OPTIONS.map((o) => (
@@ -342,7 +342,7 @@ export default function BillingPage() {
               <span className="block text-xs font-bold uppercase tracking-wider text-nx-blue">{o.label}</span>
               <span className="block text-2xl font-black text-nx-ink">₹{o.price.toLocaleString('en-IN')}</span>
               <span className="mt-1 block text-xs text-gray-700">{o.note}</span>
-              <span className="mt-3 block text-sm font-bold text-nx-blue">{busy === String(o.months) ? 'Opening Razorpay…' : 'Pay on Razorpay →'}</span>
+              <span className="mt-3 block text-sm font-bold text-nx-blue">{busy === String(o.months) ? 'Opening Cashfree…' : 'Pay on Cashfree →'}</span>
             </button>
           ))}
         </div>

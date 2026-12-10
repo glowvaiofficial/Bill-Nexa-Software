@@ -1,4 +1,4 @@
-// Brings an outlet's payment and subscription state up to date from Razorpay. Used by the webhook
+// Brings an outlet's payment and subscription state up to date from Cashfree. Used by the webhook
 // (every invoice.paid) and by the owner's "check payment status" button, so both paths agree.
 //
 // Money is only ever counted from billing_ledger rows with type invoice.paid. Each invoice has one row
@@ -53,7 +53,7 @@ export async function refreshPaymentTotals(ownerUid: string) {
   );
 }
 
-// Reads the outlet's Razorpay subscription and its paid invoices, and updates the outlet to match.
+// Reads the outlet's Cashfree subscription and its paid invoices, and updates the outlet to match.
 export async function syncSubscription(ownerUid: string): Promise<{ status: string | null; paid_invoices: number }> {
   const db = adminDb();
   const ref = db.collection('users').doc(ownerUid);

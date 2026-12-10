@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
   if (reason.length < 3) return NextResponse.json({ error: 'Write a short reason (at least 3 characters).' }, { status: 400 });
 
   if (body.op?.action === 'sync') {
-    // Pull the outlet's subscription and paid invoices from Razorpay, and audit it.
+    // Pull the outlet's subscription and paid invoices from Cashfree, and audit it.
     try {
       const applied = await syncPrepaidPayments(targetUid);
       const subscription = await syncSubscription(targetUid);
@@ -57,7 +57,7 @@ export async function POST(req: NextRequest) {
       });
       return NextResponse.json({ ok: true, result });
     } catch (err: unknown) {
-      return NextResponse.json({ error: (err instanceof Error && err.message) || 'Could not reach Razorpay.' }, { status: 502 });
+      return NextResponse.json({ error: (err instanceof Error && err.message) || 'Could not reach Cashfree.' }, { status: 502 });
     }
   }
 

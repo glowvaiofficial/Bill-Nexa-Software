@@ -8,7 +8,7 @@ import { createPaymentLink, MONTH_OPTIONS } from '@/lib/billingPrepaid';
 
 export const runtime = 'nodejs';
 
-// Starts a one-time payment for 1, 3, 6 or 12 months and returns Razorpay's payment page. Razorpay sends
+// Starts a one-time payment for 1, 3, 6 or 12 months and returns Cashfree's payment page. Cashfree sends
 // the owner back to /billing when they finish. The paid period is extended once the payment is confirmed.
 export async function POST(req: NextRequest) {
   const L = (await billingRateLimits()).pay;

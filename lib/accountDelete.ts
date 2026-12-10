@@ -48,7 +48,7 @@ export async function deleteOutletCompletely(uid: string): Promise<Record<string
   }
   const subscriptionStatus = String(data.razorpay_status || '');
   if (data.razorpay_subscription_id && !['cancelled', 'completed', ''].includes(subscriptionStatus)) {
-    throw new DeleteRefused('This outlet has a live Razorpay subscription. Cancel it first, or the charges would continue.');
+    throw new DeleteRefused('This outlet has a live Cashfree subscription. Cancel it first, or the charges would continue.');
   }
 
   const counts: Record<string, number> = {};

@@ -89,7 +89,7 @@ export function accessFor(p: BillingFields | null | undefined, now: Date = new D
       ...base,
       state: 'grace',
       planName: paidPlanName,
-      statusLine: 'A renewal payment failed. Razorpay is retrying; update your payment method to avoid interruption.',
+      statusLine: 'A renewal payment failed. Cashfree is retrying; update your payment method to avoid interruption.',
       daysLeft: daysUntil(periodEnd, now),
     };
   }
@@ -117,9 +117,9 @@ export function accessFor(p: BillingFields | null | undefined, now: Date = new D
   };
 }
 
-// What the money side looks like, separate from access. Only a successful Razorpay invoice counts as paid.
-//   paid    : at least one invoice has been paid through Razorpay
-//   pending : a Razorpay subscription exists but no payment has succeeded yet (checkout not finished,
+// What the money side looks like, separate from access. Only a successful Cashfree invoice counts as paid.
+//   paid    : at least one invoice has been paid through Cashfree
+//   pending : a Cashfree subscription exists but no payment has succeeded yet (checkout not finished,
 //             card saved for the trial end, first charge failing, and so on)
 //   manual  : the plan was set by an admin or an old manual grant. No payment was taken.
 //   none    : no subscription and no payment

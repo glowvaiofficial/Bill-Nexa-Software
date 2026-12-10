@@ -72,3 +72,12 @@ See 54_TESTING_GUIDE.md. Payments use live Razorpay keys, so every real payment 
 ## 9. Legacy subscriptions
 
 Before the prepaid model, outlets could start a recurring Razorpay subscription. Those routes (`/api/billing/subscribe`, `/api/billing/verify`, and the `subscription.*` webhook branch) still exist so existing records stay consistent. The owner screens no longer offer them.
+
+## Payments now run on Cashfree
+
+One-time prepaid payments (1, 3, 6 or 12 months) are created as Cashfree Payment Links (`lib/cashfree.ts`, `lib/billingPrepaid.ts`).
+
+- Environment: `CASHFREE_APP_ID`, `CASHFREE_SECRET_KEY` (production). Set `CASHFREE_ENV=sandbox` to use test keys.
+- Webhook: in the Cashfree dashboard (Developers, Webhooks) add `https://<your-domain>/api/billing/cashfree-webhook`. It is signed with the same secret key. The server never trusts the event body: it reads the payment link back from Cashfree before extending a plan.
+- The return page is `/billing?ref=<reference>`; the server confirms the payment with Cashfree before anything is applied.
+- The old Razorpay subscription routes remain in the code but are unused.

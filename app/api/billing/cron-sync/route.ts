@@ -4,7 +4,7 @@ import { runPaymentSweep } from '@/lib/paymentSweep';
 export const runtime = 'nodejs';
 export const maxDuration = 60;
 
-// Scheduled sync (see vercel.json). Checks every open payment with Razorpay, so a payment is recorded
+// Scheduled sync (see vercel.json). Checks every open payment with Cashfree, so a payment is recorded
 // even when the customer never came back and the webhook was missed. Vercel sends CRON_SECRET as the
 // bearer token; anything else is refused.
 export async function GET(req: NextRequest) {

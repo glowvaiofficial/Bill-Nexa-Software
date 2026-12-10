@@ -6,7 +6,7 @@ import { db, collection, getDocs, query, where } from '@/lib/firebase';
 import { fmt as fmtDate } from '@/lib/billingAccess';
 
 // The owner's subscription history: each paid invoice (amount, invoice number, invoice link) and each
-// subscription event. Rows are written by the Razorpay webhook; this section only reads them.
+// subscription event. Rows are written by the Cashfree webhook; this section only reads them.
 
 interface LedgerRow {
   id: string;

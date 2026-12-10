@@ -32,7 +32,7 @@ const BLOCKS: { kicker: string; title: string; points: string[] }[] = [
     points: [
       'A manager’s PIN can be required to void a bill, give a large discount, or take cash out',
       'Three wrong PINs lock approvals for five minutes, and the owner is alerted',
-      'Plan payments are handled by Razorpay; Bill Nexa never sees or stores card or UPI details',
+      'Plan payments are handled by Cashfree; Bill Nexa never sees or stores card or UPI details',
     ],
   },
   {

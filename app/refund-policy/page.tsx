@@ -13,7 +13,7 @@ const SECTIONS: LegalSection[] = [
   {
     heading: 'How plans are paid',
     paragraphs: [
-      `Every new outlet gets ${PLAN.trialDays} days free. After that, you pay in advance for 1, 3, 6 or 12 months through Razorpay. There is no autopay: nothing is charged again unless you choose to pay again.`,
+      `Every new outlet gets ${PLAN.trialDays} days free. After that, you pay in advance for 1, 3, 6 or 12 months through Cashfree. There is no autopay: nothing is charged again unless you choose to pay again.`,
       'If you pay before your current period ends, the new months are added to the end of the period you already have.',
     ],
   },
@@ -35,7 +35,7 @@ const SECTIONS: LegalSection[] = [
   {
     heading: 'How refunds are made',
     paragraphs: [
-      'Approved refunds go back to the original payment method through Razorpay, usually within 5 to 7 working days of approval. Your bank may take longer to show it.',
+      'Approved refunds go back to the original payment method through Cashfree, usually within 5 to 7 working days of approval. Your bank may take longer to show it.',
       `To ask for a refund, call ${SITE.phoneDisplay} or message us on WhatsApp with your outlet name and the payment date.`,
     ],
   },

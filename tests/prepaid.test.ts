@@ -1,12 +1,13 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import { createHmac } from 'crypto';
-import { priceFor, addMonths, extendPeriod, paidPlanLabel, verifyPaymentLinkSignature } from '@/lib/billingPrepaid';
+import { priceFor, addMonths, extendPeriod, paidPlanLabel } from '@/lib/billingPrepaid';
+import { verifyCashfreeWebhook } from '@/lib/cashfree';
 import { accessFor } from '@/lib/billingAccess';
 
 const SECRET = 'test_key_secret_for_prepaid';
 beforeAll(() => {
-  process.env.RAZOR_PAY_KEY = 'rzp_test_example';
-  process.env.RAZOR_PAY_VALUE_SECRET = SECRET;
+  process.env.CASHFREE_APP_ID = 'test_app_id';
+  process.env.CASHFREE_SECRET_KEY = SECRET;
 });
 
 describe('prepaid prices', () => {
@@ -79,18 +80,19 @@ describe('extending the paid period', () => {
   });
 });
 
-describe('payment return signature', () => {
-  const payload = { linkId: 'plink_1', referenceId: 'vd123', status: 'paid', paymentId: 'pay_1' };
-  const good = createHmac('sha256', SECRET).update('plink_1|vd123|paid|pay_1').digest('hex');
+describe('Cashfree webhook signature', () => {
+  const body = '{"type":"PAYMENT_LINK_EVENT","data":{"link_id":"bn123"}}';
+  const ts = '1760000000000';
+  const good = createHmac('sha256', SECRET).update(ts + body).digest('base64');
 
-  it('accepts the signature Razorpay produces for the return', () => {
-    expect(verifyPaymentLinkSignature({ ...payload, signature: good })).toBe(true);
+  it('accepts the signature Cashfree produces', () => {
+    expect(verifyCashfreeWebhook(body, good, ts)).toBe(true);
   });
 
-  it('refuses a changed status or reference', () => {
-    expect(verifyPaymentLinkSignature({ ...payload, status: 'created', signature: good })).toBe(false);
-    expect(verifyPaymentLinkSignature({ ...payload, referenceId: 'vd999', signature: good })).toBe(false);
-    expect(verifyPaymentLinkSignature({ ...payload, signature: '' })).toBe(false);
+  it('refuses a changed body, a changed timestamp or a missing signature', () => {
+    expect(verifyCashfreeWebhook(body.replace('bn123', 'bn999'), good, ts)).toBe(false);
+    expect(verifyCashfreeWebhook(body, good, '1760000000001')).toBe(false);
+    expect(verifyCashfreeWebhook(body, '', ts)).toBe(false);
   });
 });
 

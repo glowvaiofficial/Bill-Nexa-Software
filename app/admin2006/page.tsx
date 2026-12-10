@@ -464,7 +464,7 @@ export default function Admin2006Page() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isSuperAdmin]);
 
-  // Automatic sync: checks every open payment with Razorpay now, then every minute while the panel is open.
+  // Automatic sync: checks every open payment with Cashfree now, then every minute while the panel is open.
   // The scheduled job does the same every five minutes when the panel is closed.
   const runSweep = async () => {
     setSweeping(true);
@@ -505,7 +505,7 @@ export default function Admin2006Page() {
   const [subSearch, setSubSearch] = useState('');
   const [syncingUid, setSyncingUid] = useState<string | null>(null);
 
-  // Pulls one outlet's subscription and paid invoices from Razorpay, and records it in the audit log.
+  // Pulls one outlet's subscription and paid invoices from Cashfree, and records it in the audit log.
   const syncFromRazorpay = async (uid: string) => {
     setSyncingUid(uid);
     try {
@@ -513,12 +513,12 @@ export default function Admin2006Page() {
       const res = await fetch('/api/admin/billing', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + (token || '') },
-        body: JSON.stringify({ uid, op: { action: 'sync' }, reason: 'Sync from Razorpay (admin)' }),
+        body: JSON.stringify({ uid, op: { action: 'sync' }, reason: 'Sync from Cashfree (admin)' }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || 'Sync failed.');
       const paid = Number(data.result?.paid_invoices) || 0;
-      setToastMessage(paid > 0 ? 'Synced: ' + paid + ' paid invoice(s) found.' : 'Synced: no successful payment yet (Razorpay status: ' + (data.result?.status || 'none') + ').');
+      setToastMessage(paid > 0 ? 'Synced: ' + paid + ' paid invoice(s) found.' : 'Synced: no successful payment yet (Cashfree status: ' + (data.result?.status || 'none') + ').');
       await fetchAdminAccountsData();
       await loadInvoices();
     } catch (e) {
@@ -832,7 +832,7 @@ export default function Admin2006Page() {
     }
   };
 
-  // Every paid invoice across all outlets, from the billing ledger (written by the Razorpay webhook
+  // Every paid invoice across all outlets, from the billing ledger (written by the Cashfree webhook
   // and the status check). Only invoice.paid rows are shown here.
   const [invoiceRows, setInvoiceRows] = useState<any[]>([]);
   const loadInvoices = async () => {
@@ -1558,7 +1558,7 @@ export default function Admin2006Page() {
               <div className="flex flex-col gap-3 rounded-2xl border border-blue-200 bg-blue-50 px-5 py-4 md:flex-row md:items-center md:justify-between">
                 <div className="text-sm text-blue-900">
                   <p className="font-bold">Automatic sync is on.</p>
-                  <p className="text-xs">Every open payment is checked with Razorpay every minute while this panel is open, and every five minutes in the background.</p>
+                  <p className="text-xs">Every open payment is checked with Cashfree every minute while this panel is open, and every five minutes in the background.</p>
                   <p className="mt-1 text-xs font-semibold">Last run: {stamp(sweepInfo?.finished_at)} ({sweepInfo?.source || 'not yet'}) {sweepInfo?.ok === false ? '· failed: ' + (sweepInfo?.error || '') : sweepInfo ? '· checked ' + (sweepInfo.checked ?? 0) + ', paid ' + (sweepInfo.paid ?? 0) : ''}</p>
                 </div>
                 <button type="button" disabled={sweeping} onClick={runSweep} className="rounded-xl bg-nx-blue px-4 py-2 text-sm font-bold text-white hover:bg-blue-700 disabled:opacity-60 cursor-pointer">{sweeping ? 'Syncing…' : 'Sync now'}</button>
@@ -1610,7 +1610,7 @@ export default function Admin2006Page() {
                 <table className="w-full text-left text-sm">
                   <thead className="text-gray-600 uppercase text-xs"><tr><th className="py-2 pr-4">Action</th><th className="py-2 pr-4">Max requests</th><th className="py-2">Window (minutes)</th></tr></thead>
                   <tbody>
-                    {([['pay', 'Start a payment'], ['sync', 'Check payment status'], ['payment_return', 'Return from Razorpay'], ['admin_billing', 'Admin billing changes']] as const).map(([key, text]) => (
+                    {([['pay', 'Start a payment'], ['sync', 'Check payment status'], ['payment_return', 'Return from Cashfree'], ['admin_billing', 'Admin billing changes']] as const).map(([key, text]) => (
                       <tr key={key} className="border-t border-gray-100">
                         <td className="py-2 pr-4 font-semibold text-gray-900">{text}</td>
                         <td className="py-2 pr-4"><input type="number" min={1} max={10000} value={rateLimits[key]?.max ?? DEFAULT_LIMITS[key].max} onChange={(e) => setRateLimits({ ...rateLimits, [key]: { ...(rateLimits[key] || DEFAULT_LIMITS[key]), max: Number(e.target.value) || 1 } })} className="w-28 rounded-lg border border-gray-300 px-2 py-1" /></td>
@@ -1677,7 +1677,7 @@ export default function Admin2006Page() {
             <div className="space-y-5">
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-4">
-                  <p className="text-xs font-black uppercase tracking-wider text-emerald-800">Collected through Razorpay</p>
+                  <p className="text-xs font-black uppercase tracking-wider text-emerald-800">Collected through Cashfree</p>
                   <p className="text-3xl font-black text-emerald-900">{money(collected)}</p>
                 </div>
                 <div className="rounded-2xl border border-blue-200 bg-blue-50 px-5 py-4">
@@ -1704,7 +1704,7 @@ export default function Admin2006Page() {
                   <h2 className="font-black text-lg text-nx-ink">Every outlet&apos;s subscription</h2>
                   <button type="button" onClick={() => { fetchAdminAccountsData(); loadInvoices(); }} className="text-xs font-bold text-gray-600 hover:text-red-600">Refresh</button>
                 </div>
-                <p className="text-xs text-gray-700">Paid means a Razorpay payment has succeeded. Pending means a Razorpay subscription exists but no payment has succeeded yet. Manual means a plan set by an admin, with no payment. Use Sync to pull the latest from Razorpay for one outlet.</p>
+                <p className="text-xs text-gray-700">Paid means a Cashfree payment has succeeded. Pending means a Cashfree subscription exists but no payment has succeeded yet. Manual means a plan set by an admin, with no payment. Use Sync to pull the latest from Cashfree for one outlet.</p>
                 <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                   <div className="flex flex-wrap gap-2">
                     {chips.map(([key, label, n]) => (
@@ -1725,7 +1725,7 @@ export default function Admin2006Page() {
                   <table className="w-full text-left text-xs">
                     <thead className="text-gray-700 uppercase tracking-wide">
                       <tr className="border-b border-gray-200">
-                        <th className="py-2 pr-3">Outlet</th><th className="py-2 pr-3">Plan</th><th className="py-2 pr-3">Price</th><th className="py-2 pr-3">Payment</th><th className="py-2 pr-3 text-right">Paid so far</th><th className="py-2 pr-3">Last payment</th><th className="py-2 pr-3 text-right">Last invoice</th><th className="py-2 pr-3">Subscription started</th><th className="py-2 pr-3">Renews / trial ends</th><th className="py-2 pr-3">Razorpay status</th><th className="py-2"></th>
+                        <th className="py-2 pr-3">Outlet</th><th className="py-2 pr-3">Plan</th><th className="py-2 pr-3">Price</th><th className="py-2 pr-3">Payment</th><th className="py-2 pr-3 text-right">Paid so far</th><th className="py-2 pr-3">Last payment</th><th className="py-2 pr-3 text-right">Last invoice</th><th className="py-2 pr-3">Subscription started</th><th className="py-2 pr-3">Renews / trial ends</th><th className="py-2 pr-3">Cashfree status</th><th className="py-2"></th>
                       </tr>
                     </thead>
                     <tbody>
@@ -1925,7 +1925,7 @@ export default function Admin2006Page() {
                     {cell('Payment', PAYMENT_LABEL[paymentStatusFor(inspectOutlet)])}
                     {cell('Plan price', planPrice(inspectOutlet.razorpay_plan, inspectOutlet.subscription_source, inspectOutlet.subscription_status))}
                     {cell('Last payment', inspectOutlet.last_paid_at ? fmtDate(new Date(inspectOutlet.last_paid_at)) : 'No payment yet')}
-                    {cell('Total paid via Razorpay', `₹${((inspectOutlet.paid_total_paise || 0) / 100).toLocaleString('en-IN')}`)}
+                    {cell('Total paid via Cashfree', `₹${((inspectOutlet.paid_total_paise || 0) / 100).toLocaleString('en-IN')}`)}
                     {cell('Trial extended by', `${inspectOutlet.trial_extended_days || 0} days`)}
                   </div>
                   <p className="text-xs text-gray-700">{v.statusLine}</p>
@@ -1937,7 +1937,7 @@ export default function Admin2006Page() {
                     className="w-full px-3 py-2 bg-white border border-gray-300 rounded-xl text-xs font-semibold text-gray-900 focus:outline-none focus:border-nx-blue"
                   />
                   <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-                    <button type="button" disabled={billingBusy || !inspectOutlet.razorpay_subscription_id} onClick={() => syncFromRazorpay(inspectOutlet.uid)} className="px-2.5 py-1.5 bg-nx-blue text-white rounded-lg hover:bg-blue-700 disabled:opacity-60 cursor-pointer">Sync from Razorpay</button>
+                    <button type="button" disabled={billingBusy || !inspectOutlet.razorpay_subscription_id} onClick={() => syncFromRazorpay(inspectOutlet.uid)} className="px-2.5 py-1.5 bg-nx-blue text-white rounded-lg hover:bg-blue-700 disabled:opacity-60 cursor-pointer">Sync from Cashfree</button>
                     <label className="flex items-center gap-1.5 text-gray-700">
                       Days
                       <input

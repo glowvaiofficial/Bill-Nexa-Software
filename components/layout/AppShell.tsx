@@ -74,7 +74,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       .catch(() => {});
   }, [isAuthLoading, currentUser, billingStaff, userProfile]);
 
-  // A payment that was started but not yet confirmed: check Razorpay once when the owner opens the app.
+  // A payment that was started but not yet confirmed: check Cashfree once when the owner opens the app.
   // If it has been paid, send them to the Billing plan, which then takes them into the software.
   const paymentChecked = useRef(false);
   useEffect(() => {

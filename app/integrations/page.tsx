@@ -7,7 +7,7 @@ import { iconFor, toneFor } from '@/components/site/Art';
 
 export const metadata: Metadata = {
   title: 'Integrations | Bill Nexa',
-  description: 'Google sign-in, Razorpay, UPI QR on bills, WhatsApp, thermal printers, Google Gemini, Zomato and Swiggy entry, barcode scanners and CSV and GSTR-1 export.',
+  description: 'Google sign-in, Cashfree, UPI QR on bills, WhatsApp, thermal printers, Google Gemini, Zomato and Swiggy entry, barcode scanners and CSV and GSTR-1 export.',
   alternates: { canonical: '/integrations' },
 };
 

@@ -8,7 +8,7 @@ import { syncPrepaidPayments } from '@/lib/billingPrepaid';
 
 export const runtime = 'nodejs';
 
-// "Check payment status": reads any open payment links and the subscription from Razorpay now, rather
+// "Check payment status": reads any open payment links and the subscription from Cashfree now, rather
 // than waiting for the webhook.
 export async function POST(req: NextRequest) {
   // The billing page checks every few seconds while a payment is pending, so allow a steady poll.
@@ -37,6 +37,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true, status: result.status, paid_invoices: applied + result.paid_invoices });
   } catch (err) {
     console.error('Payment status check failed:', err);
-    return NextResponse.json({ error: 'Could not reach Razorpay just now. Please try again.' }, { status: 502 });
+    return NextResponse.json({ error: 'Could not reach Cashfree just now. Please try again.' }, { status: 502 });
   }
 }

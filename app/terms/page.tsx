@@ -32,7 +32,7 @@ const SECTIONS: LegalSection[] = [
     heading: 'Plans and payments',
     bullets: [
       'Every new outlet gets a free trial. After it, you pay in advance for the months you choose, at the prices on the Pricing page. Nothing renews by itself.',
-      'Payments are taken through Razorpay. We never see or store your card or UPI details.',
+      'Payments are taken through Cashfree. We never see or store your card or UPI details.',
       'When a paid period ends, billing and online ordering pause until you pay again. We will not delete your data for that reason alone.',
       'Refunds follow the Cancellation & Refund Policy.',
     ],
