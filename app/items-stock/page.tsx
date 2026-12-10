@@ -337,7 +337,7 @@ export default function ItemsStockPage() {
           </div>
 
           {/* FIXED BOTTOM: Apply Stock Button */}
-          <div className="fixed bottom-4 left-4 right-4 lg:left-72 z-30">
+          <div className="fixed bottom-[78px] left-4 right-4 lg:bottom-5 lg:left-auto lg:right-6 lg:w-72 z-40">
             <button
               disabled={!hasChanges}
               onClick={handleApplyStock}

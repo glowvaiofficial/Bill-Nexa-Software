@@ -317,7 +317,7 @@ export const Deck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
         ref={dockRef}
         onMouseEnter={() => setOnDock(true)}
         onMouseLeave={() => setOnDock(false)}
-        className={`hidden lg:block fixed left-1/2 -translate-x-1/2 bottom-4 z-30 ${expanded ? '' : 'pointer-events-none'}`}
+        className={`hidden lg:block fixed left-1/2 -translate-x-1/2 bottom-4 ${expanded ? 'z-[45]' : 'z-30'} ${expanded ? '' : 'pointer-events-none'}`}
       >
         {/* Resting pill: where you are, and whether anything needs you */}
         <button
@@ -515,10 +515,10 @@ export const Deck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
           { key: 'a-out', name: 'Sign out', hint: 'Leave this device', icon: LogOut, tag: 'Action', run: signOut },
         ];
         const screens: R[] = all.map((i) => ({ key: i.path, name: i.name, hint: i.hint, icon: i.icon, tag: i.group, run: go(i.path) }));
-        const recent: R[] = recents.map(byPath).filter(Boolean).map((i) => ({ key: 'r-' + i!.path, name: i!.name, hint: 'Recently opened', icon: History, tag: 'Recent', run: go(i!.path) }));
+        const recent: R[] = recents.filter((r) => r.split('?')[0] !== pathname).map(byPath).filter(Boolean).map((i) => ({ key: 'r-' + i!.path, name: i!.name, hint: 'Recently opened', icon: History, tag: 'Recent', run: go(i!.path) }));
         const results: R[] = q
           ? [...actions, ...screens].filter((r) => (r.name + ' ' + r.hint + ' ' + r.tag).toLowerCase().includes(q)).slice(0, 9)
-          : [...recent, ...actions.slice(0, 3), ...screens].slice(0, 9);
+          : [...recent, ...actions.slice(0, 3), ...screens.filter((sc) => !recents.includes(sc.key))].slice(0, 9);
         const idx = Math.min(sel, Math.max(results.length - 1, 0));
         const choose = (r: R) => { setPalette(false); r.run(); };
         return (

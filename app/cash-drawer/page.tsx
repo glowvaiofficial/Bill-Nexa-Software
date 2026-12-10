@@ -627,7 +627,7 @@ export default function CashDrawerPage() {
       </div>
 
       {/* FAB — CASH ENTRY BUTTON */}
-      <div className="fixed bottom-6 right-6 z-40">
+      <div className="fixed bottom-[78px] right-4 lg:bottom-5 lg:right-6 z-40">
         <button
           type="button"
           onClick={() => setCashEntryModalOpen(true)}

@@ -550,8 +550,8 @@ p, .body-text {
 /* Workspace shell motion */
 @keyframes nx-pop-up { from { opacity: 0; transform: translate(-50%, 10px) scale(.96); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
 @keyframes nx-pop-down { from { opacity: 0; transform: translateY(-8px) scale(.97); } to { opacity: 1; transform: none; } }
-@keyframes nx-page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes nx-page-in { from { opacity: 0; } to { opacity: 1; } }
 .nx-pop { animation: nx-pop-up .26s cubic-bezier(.34,1.4,.64,1) both; transform-origin: 50% 100%; }
 .nx-pop-d { animation: nx-pop-down .2s cubic-bezier(.22,1,.36,1) both; transform-origin: 50% 0; }
-.nx-page { animation: nx-page-in .22s ease-out both; }
+.nx-page { animation: nx-page-in .18s ease-out backwards; }
 @media (prefers-reduced-motion: reduce) { .nx-pop, .nx-pop-d, .nx-page { animation: none; } }

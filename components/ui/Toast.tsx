@@ -13,7 +13,7 @@ export const Toast: React.FC<ToastProps> = ({ message, type = 'success', onClose
   if (!message) return null;
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 flex items-center space-x-2.5 bg-nx-ink text-white px-4 py-3 rounded-2xl shadow-2xl border border-gray-800 text-xs font-semibold animate-in slide-in-from-bottom-5 fade-in duration-300 max-w-sm">
+    <div className="fixed bottom-20 lg:bottom-4 right-4 z-50 flex items-center space-x-2.5 bg-nx-ink text-white px-4 py-3 rounded-2xl shadow-2xl border border-gray-800 text-xs font-semibold animate-in slide-in-from-bottom-5 fade-in duration-300 max-w-sm">
       {type === 'success' && <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />}
       {type === 'error' && <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />}
       {type === 'info' && <Info className="w-4 h-4 text-blue-400 shrink-0" />}
