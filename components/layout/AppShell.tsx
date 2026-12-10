@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from 'react';
-import { Sidebar } from './Sidebar';
-import { Header } from './Header';
+import { Deck } from './Deck';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAppState } from '@/lib/store';
 import { db, doc, onSnapshot } from '@/lib/firebase';
@@ -27,7 +26,6 @@ function isPublicPath(pathname: string | null): boolean {
 }
 
 export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [mobileOpen, setMobileOpen] = useState(false);
   const [broadcast, setBroadcast] = useState<{ message: string; at: string } | null>(null);
   const [dismissedAt, setDismissedAt] = useState<string | null>(null);
   const pathname = usePathname();
@@ -218,10 +216,8 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   const showBroadcast = broadcast && broadcast.at !== dismissedAt;
 
   return (
-    <div className="nx-app min-h-screen flex flex-col lg:flex-row text-nx-ink">
-      <Sidebar mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
-      <div className="flex-1 flex flex-col min-w-0 min-h-screen">
-        <Header onMenuClick={() => setMobileOpen(true)} />
+    <div className="nx-app min-h-screen flex flex-col text-nx-ink">
+      <Deck>
         {showBroadcast && (
           <div className="flex items-center gap-3 bg-nx-gold text-nx-ink border-b-[1.5px] border-nx-ink px-5 py-3 text-sm font-semibold">
             <Megaphone className="w-4 h-4 shrink-0" />
@@ -229,10 +225,10 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             <button type="button" onClick={() => setDismissedAt(broadcast!.at)} className="text-xs opacity-70 hover:opacity-100">Dismiss</button>
           </div>
         )}
-        <main className={`nx-app-main flex-1 overflow-y-auto ${pathname === '/place-order' ? 'p-2 sm:p-3 lg:p-4' : 'p-4 md:p-6 lg:p-8'}`}>
+        <main className={`nx-app-main flex-1 ${pathname === '/place-order' ? 'p-2 sm:p-3 lg:p-4 pb-24 lg:pb-4' : 'p-4 md:p-6 lg:p-8 pb-28'}`}>
           {children}
         </main>
-      </div>
+      </Deck>
       {billingLocked && !isPublicRoute && <BillingGate staff={billingStaff} />}
     </div>
   );
