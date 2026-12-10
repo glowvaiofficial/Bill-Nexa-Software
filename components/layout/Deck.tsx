@@ -11,7 +11,7 @@ import {
   BarChart2, Bell, Bike, CalendarDays, ChefHat, ChevronDown, CreditCard, FileText, Gift, Grid3X3, Home,
   LayoutGrid, LogOut, Megaphone, MessageCircle, Network, Package, Phone, QrCode, Receipt, RotateCcw,
   Search, Settings, ShieldAlert, ShoppingCart, Store, Timer, Truck, UserCog, Users, Users2, Utensils, Wallet,
-  Warehouse, X, ClipboardList, ScrollText, Plus,
+  Warehouse, X, ClipboardList, ScrollText, Plus, Pin, PinOff, Star, History, Zap,
 } from 'lucide-react';
 import { outletName } from '@/lib/receiptOutlet';
 import { liveAlerts } from '@/lib/liveAlerts';
@@ -109,9 +109,26 @@ export const Deck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [launcher, setLauncher] = useState(false);
   const [query, setQuery] = useState('');
   const barRef = useRef<HTMLDivElement>(null);
+  const routerRef = useRef(router);
+  routerRef.current = router;
   const dockRef = useRef<HTMLDivElement>(null);
   // Island behaviour: the dock rests as a small pill and unfolds when the pointer reaches the bottom edge.
   const [near, setNear] = useState(false);
+  const [pinned, setPinned] = useState(false);
+  const [favs, setFavs] = useState<string[]>([]);
+  const [recents, setRecents] = useState<string[]>([]);
+  const [sel, setSel] = useState(0);
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('nx-deck') || '{}');
+      if (typeof saved.pinned === 'boolean') setPinned(saved.pinned);
+      if (Array.isArray(saved.favs)) setFavs(saved.favs);
+      if (Array.isArray(saved.recents)) setRecents(saved.recents);
+    } catch { /* first visit */ }
+  }, []);
+  const persist = (next: { pinned?: boolean; favs?: string[]; recents?: string[] }) => {
+    try { localStorage.setItem('nx-deck', JSON.stringify({ pinned, favs, recents, ...next })); } catch { /* private mode */ }
+  };
   const [onDock, setOnDock] = useState(false);
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -133,17 +150,19 @@ export const Deck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     const key = (e: KeyboardEvent) => {
       if (e.key === 'Escape') { setOpen(null); setPalette(false); setLauncher(false); }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setQuery(''); setPalette(true); }
+      const el = e.target as HTMLElement;
+      const typing = el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable);
+      if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); setQuery(''); setPalette(true); }
+      if (e.altKey && !e.ctrlKey && !e.metaKey) {
+        const go: Record<string, string> = { n: '/place-order', h: '/dashboard', o: '/ongoing-orders', k: '/kitchen', f: '/floor' };
+        const dest = go[e.key.toLowerCase()];
+        if (dest) { e.preventDefault(); routerRef.current.push(dest); }
+      }
     };
     document.addEventListener('mousedown', down);
     document.addEventListener('keydown', key);
     return () => { document.removeEventListener('mousedown', down); document.removeEventListener('keydown', key); };
   }, []);
-
-  const matches = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const list = q ? all.filter((i) => i.name.toLowerCase().includes(q) || i.hint.toLowerCase().includes(q) || i.group.toLowerCase().includes(q)) : all;
-    return list.slice(0, 9);
-  }, [all, query]);
 
   const here = (path: string) => pathname === path.split('?')[0];
   const groupActive = (g: Group) => g.items.some((i) => here(i.path));
@@ -156,7 +175,24 @@ export const Deck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   };
   const onPos = pathname === '/place-order';
   const openGroup = groups.find((g) => g.key === open) ?? null;
-  const expanded = near || onDock || !!openGroup;
+  const expanded = pinned || near || onDock || !!openGroup;
+  const byPath = (path: string) => all.find((i) => i.path === path);
+  const favItems = favs.map(byPath).filter(Boolean).slice(0, 4) as (Item & { group: string })[];
+  const toggleFav = (path: string) => {
+    const next = favs.includes(path) ? favs.filter((f) => f !== path) : [...favs, path].slice(-4);
+    setFavs(next); persist({ favs: next });
+  };
+  const togglePin = () => { setPinned(!pinned); persist({ pinned: !pinned }); };
+  const openCount = useMemo(() => orders.filter((o) => !o.is_deleted && ['pending', 'cooking', 'served'].includes(o.status)).length, [orders]);
+
+  // Remember the last screens opened, for the search box.
+  useEffect(() => {
+    const here0 = all.find((i) => i.path.split('?')[0] === pathname);
+    if (!here0 || pathname === '/dashboard') return;
+    const next = [here0.path, ...recents.filter((r) => r !== here0.path)].slice(0, 5);
+    if (next.join() !== recents.join()) { setRecents(next); persist({ recents: next }); }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs on navigation only
+  }, [pathname]);
   const currentGroup = groups.find(groupActive) ?? null;
   const currentItem = all.find((i) => here(i.path)) ?? (pathname === '/dashboard' ? { name: 'Home' } : undefined);
 
@@ -274,16 +310,22 @@ export const Deck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
                 const Icon = i.icon;
                 const on = here(i.path);
                 return (
-                  <Link key={i.path} href={i.path} className={`flex items-center gap-3 rounded-xl p-2.5 transition-colors ${on ? 'bg-nx-blue text-white' : 'hover:bg-nx-canvas'}`}>
+                  <div key={i.path} className="relative group/item">
+                  <Link href={i.path} className={`flex items-center gap-3 rounded-xl p-2.5 pr-9 transition-colors ${on ? 'bg-nx-blue text-white' : 'hover:bg-nx-canvas'}`}>
                     <span className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${on ? 'bg-white/20 text-nx-gold' : 'bg-nx-blue-tint text-nx-blue'}`}><Icon className="w-[18px] h-[18px]" /></span>
                     <span className="min-w-0">
                       <span className="block text-[13px] font-bold leading-tight">{i.name}</span>
                       <span className={`block text-[11px] leading-snug mt-0.5 ${on ? 'text-white/75' : 'text-gray-500'}`}>{i.hint}</span>
                     </span>
                   </Link>
+                  <button type="button" onClick={() => toggleFav(i.path)} aria-label={favs.includes(i.path) ? `Unpin ${i.name} from dock` : `Pin ${i.name} to dock`} title={favs.includes(i.path) ? 'Remove from dock' : 'Pin to dock'} className={`absolute right-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-md flex items-center justify-center cursor-pointer ${favs.includes(i.path) ? 'text-nx-gold' : 'text-gray-300 opacity-0 group-hover/item:opacity-100 focus-visible:opacity-100 hover:text-nx-gold'}`}>
+                    <Star className="w-4 h-4" fill={favs.includes(i.path) ? 'currentColor' : 'none'} />
+                  </button>
+                  </div>
                 );
               })}
             </div>
+            <p className="px-1 pt-2 text-[10px] text-gray-400">Tap the star on a screen to pin it to your dock.</p>
           </div>
         )}
         <nav className={`flex items-end gap-1.5 px-3 pt-2 pb-2 rounded-[22px] bg-nx-ink/95 backdrop-blur border-[1.5px] border-white/15 shadow-[0_14px_40px_rgba(11,16,38,0.4)] origin-bottom transition-all duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] ${expanded ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-x-[.3] scale-y-50 translate-y-3 pointer-events-none'}`} aria-label="Workspace">
@@ -297,6 +339,26 @@ export const Deck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
             <Dot on={here('/dashboard')} />
             <Tip>Home</Tip>
           </Link>
+          <Link href="/ongoing-orders" className="group relative flex flex-col items-center rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-nx-gold active:scale-95 transition-transform" aria-label="Open orders">
+            <span className={`relative w-12 h-12 rounded-2xl flex items-center justify-center group-hover:-translate-y-1.5 group-hover:scale-110 transition-transform ${here('/ongoing-orders') ? 'bg-nx-blue text-white' : 'bg-white/10 text-white/80'}`}>
+              <Timer className="w-5 h-5" />
+              {openCount > 0 && <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-nx-gold text-nx-ink text-[10px] font-extrabold flex items-center justify-center">{openCount > 99 ? '99+' : openCount}</span>}
+            </span>
+            <Dot on={here('/ongoing-orders')} />
+            <Tip>Open orders · Alt O</Tip>
+          </Link>
+          {favItems.length > 0 && <span className="self-stretch w-px bg-white/15 mx-1" />}
+          {favItems.map((f) => {
+            const FI = f.icon;
+            return (
+              <Link key={f.path} href={f.path} className="group relative flex flex-col items-center rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-nx-gold active:scale-95 transition-transform" aria-label={f.name}>
+                <span className={`w-12 h-12 rounded-2xl flex items-center justify-center group-hover:-translate-y-1.5 group-hover:scale-110 transition-transform ${here(f.path) ? 'bg-nx-blue text-white' : 'bg-nx-gold/15 text-nx-gold'}`}><FI className="w-5 h-5" /></span>
+                <Dot on={here(f.path)} />
+                <Tip>{f.name}</Tip>
+              </Link>
+            );
+          })}
+          <span className="self-stretch w-px bg-white/15 mx-1" />
           {groups.map((g) => {
             const Icon = GROUP_ICON[g.key] ?? LayoutGrid;
             const active = groupActive(g);
@@ -309,6 +371,12 @@ export const Deck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
               </button>
             );
           })}
+          <span className="self-stretch w-px bg-white/15 mx-1" />
+          <button type="button" onClick={togglePin} aria-pressed={pinned} aria-label={pinned ? 'Unpin dock' : 'Keep dock open'} className="group relative flex flex-col items-center cursor-pointer rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-nx-gold active:scale-95 transition-transform">
+            <span className={`w-12 h-12 rounded-2xl flex items-center justify-center ${pinned ? 'bg-nx-gold text-nx-ink' : 'text-white/50 hover:text-white'}`}>{pinned ? <Pin className="w-5 h-5" /> : <PinOff className="w-5 h-5" />}</span>
+            <Dot on={false} />
+            <Tip>{pinned ? 'Unpin dock' : 'Keep dock open'}</Tip>
+          </button>
         </nav>
       </div>
 
@@ -401,43 +469,70 @@ export const Deck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
         </div>
       )}
 
-      {/* ───────── Search palette ───────── */}
-      {palette && (
-        <div className="fixed inset-0 z-50 bg-nx-ink/60 backdrop-blur-[2px] flex items-start justify-center p-4 pt-[12vh]" onMouseDown={(e) => { if (e.target === e.currentTarget) setPalette(false); }}>
-          <div className="w-full max-w-lg bg-white text-nx-ink border-[1.5px] border-nx-ink rounded-2xl shadow-[5px_5px_0_#0B1026] overflow-hidden">
-            <div className="flex items-center gap-3 px-4 h-14 border-b border-gray-100">
-              <Search className="w-4 h-4 text-gray-400" />
-              <input
-                autoFocus
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                onKeyDown={(e) => { if (e.key === 'Enter' && matches[0]) { router.push(matches[0].path); } }}
-                placeholder="Jump to a screen: orders, stock, reports…"
-                className="flex-1 outline-none bg-transparent text-[15px] !shadow-none !border-0"
-              />
-              <kbd className="text-[10px] font-bold bg-gray-100 rounded px-1.5 py-0.5 text-gray-500">Esc</kbd>
+      {/* ───────── Search + actions palette ───────── */}
+      {palette && (() => {
+        type R = { key: string; name: string; hint: string; icon: React.ElementType; tag: string; run: () => void };
+        const go = (path: string) => () => router.push(path);
+        const q = query.trim().toLowerCase();
+        const actions: R[] = [
+          { key: 'a-bill', name: 'New bill', hint: 'Open the POS · Alt N', icon: Plus, tag: 'Action', run: go('/place-order') },
+          { key: 'a-orders', name: 'Open orders', hint: `${openCount} in progress · Alt O`, icon: Timer, tag: 'Action', run: go('/ongoing-orders') },
+          { key: 'a-alerts', name: 'Alerts', hint: alertCount ? `${alertCount} need attention` : 'Nothing needs attention', icon: Bell, tag: 'Action', run: go('/notifications') },
+          { key: 'a-pin', name: pinned ? 'Let the dock hide' : 'Keep the dock open', hint: 'Dock behaviour', icon: Pin, tag: 'Action', run: togglePin },
+          { key: 'a-out', name: 'Sign out', hint: 'Leave this device', icon: LogOut, tag: 'Action', run: signOut },
+        ];
+        const screens: R[] = all.map((i) => ({ key: i.path, name: i.name, hint: i.hint, icon: i.icon, tag: i.group, run: go(i.path) }));
+        const recent: R[] = recents.map(byPath).filter(Boolean).map((i) => ({ key: 'r-' + i!.path, name: i!.name, hint: 'Recently opened', icon: History, tag: 'Recent', run: go(i!.path) }));
+        const results: R[] = q
+          ? [...actions, ...screens].filter((r) => (r.name + ' ' + r.hint + ' ' + r.tag).toLowerCase().includes(q)).slice(0, 9)
+          : [...recent, ...actions.slice(0, 3), ...screens].slice(0, 9);
+        const idx = Math.min(sel, Math.max(results.length - 1, 0));
+        const choose = (r: R) => { setPalette(false); r.run(); };
+        return (
+          <div className="fixed inset-0 z-50 bg-nx-ink/60 backdrop-blur-[2px] flex items-start justify-center p-4 pt-[12vh]" onMouseDown={(e) => { if (e.target === e.currentTarget) setPalette(false); }}>
+            <div className="w-full max-w-lg bg-white text-nx-ink border-[1.5px] border-nx-ink rounded-2xl shadow-[5px_5px_0_#0B1026] overflow-hidden">
+              <div className="flex items-center gap-3 px-4 h-14 border-b border-gray-100">
+                <Search className="w-4 h-4 text-gray-400" />
+                <input
+                  autoFocus
+                  value={query}
+                  onChange={(e) => { setQuery(e.target.value); setSel(0); }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'ArrowDown') { e.preventDefault(); setSel(Math.min(idx + 1, results.length - 1)); }
+                    else if (e.key === 'ArrowUp') { e.preventDefault(); setSel(Math.max(idx - 1, 0)); }
+                    else if (e.key === 'Enter' && results[idx]) { choose(results[idx]); }
+                  }}
+                  placeholder="Type a screen or an action…"
+                  className="flex-1 outline-none bg-transparent text-[15px] !shadow-none !border-0"
+                />
+                <kbd className="text-[10px] font-bold bg-gray-100 rounded px-1.5 py-0.5 text-gray-500">Esc</kbd>
+              </div>
+              <ul className="max-h-[50vh] overflow-y-auto p-1.5">
+                {results.length === 0 && <li className="px-3 py-6 text-center text-sm text-gray-500">Nothing matches &ldquo;{query}&rdquo;.</li>}
+                {results.map((r, n) => {
+                  const Icon = r.icon;
+                  const isAction = r.tag === 'Action';
+                  return (
+                    <li key={r.key}>
+                      <button type="button" onClick={() => choose(r)} onMouseEnter={() => setSel(n)} className={`w-full text-left flex items-center gap-3 px-3 py-2.5 rounded-xl cursor-pointer ${n === idx ? 'bg-nx-blue-tint' : ''}`}>
+                        <span className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${isAction ? 'bg-nx-gold text-nx-ink' : 'bg-nx-ink text-nx-gold'}`}>{isAction ? <Zap className="w-4 h-4" /> : <Icon className="w-4 h-4" />}</span>
+                        <span className="flex-1 min-w-0">
+                          <span className="block text-[13px] font-bold">{r.name}</span>
+                          <span className="block text-[11px] text-gray-500 truncate">{r.hint}</span>
+                        </span>
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400">{r.tag}</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+              <div className="flex items-center gap-4 px-4 py-2 border-t border-gray-100 text-[10px] font-semibold text-gray-400">
+                <span>↑ ↓ choose</span><span>Enter open</span><span>/ opens this anywhere</span>
+              </div>
             </div>
-            <ul className="max-h-[50vh] overflow-y-auto p-1.5">
-              {matches.length === 0 && <li className="px-3 py-6 text-center text-sm text-gray-500">Nothing matches &ldquo;{query}&rdquo;.</li>}
-              {matches.map((i, n) => {
-                const Icon = i.icon;
-                return (
-                  <li key={i.path}>
-                    <Link href={i.path} className={`flex items-center gap-3 px-3 py-2.5 rounded-xl ${n === 0 ? 'bg-nx-blue-tint' : 'hover:bg-nx-canvas'}`}>
-                      <span className="w-8 h-8 rounded-lg bg-nx-ink text-nx-gold flex items-center justify-center shrink-0"><Icon className="w-4 h-4" /></span>
-                      <span className="flex-1 min-w-0">
-                        <span className="block text-[13px] font-bold">{i.name}</span>
-                        <span className="block text-[11px] text-gray-500 truncate">{i.hint}</span>
-                      </span>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400">{i.group}</span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
           </div>
-        </div>
-      )}
+        );
+      })()}
     </>
   );
 };
