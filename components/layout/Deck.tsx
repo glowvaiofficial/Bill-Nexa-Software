@@ -80,6 +80,15 @@ const DOCK: Item[] = [
   { name: 'Orders', path: '/ongoing-orders', icon: Timer, hint: '' },
 ];
 
+const GROUP_ICON: Record<string, React.ElementType> = {
+  ops: ChefHat, catalog: Utensils, money: Wallet, people: Users2, reports: BarChart2, grow: Megaphone, security: ShieldAlert,
+};
+
+const Tip: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-white text-nx-ink text-[11px] font-bold px-2 py-1 opacity-0 group-hover:opacity-100 transition-opacity shadow-md">{children}</span>
+);
+const Dot: React.FC<{ on: boolean }> = ({ on }) => <span className={`mt-1 h-1 w-1 rounded-full ${on ? 'bg-nx-gold' : 'bg-transparent'}`} />;
+
 export const Deck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const pathname = usePathname() || '';
   const router = useRouter();
@@ -100,11 +109,12 @@ export const Deck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [launcher, setLauncher] = useState(false);
   const [query, setQuery] = useState('');
   const barRef = useRef<HTMLDivElement>(null);
+  const dockRef = useRef<HTMLDivElement>(null);
 
   // Close menus on navigation, outside click and Escape; Ctrl/Cmd+K opens search.
   useEffect(() => { setOpen(null); setLauncher(false); setPalette(false); }, [pathname]);
   useEffect(() => {
-    const down = (e: MouseEvent) => { if (barRef.current && !barRef.current.contains(e.target as Node)) setOpen(null); };
+    const down = (e: MouseEvent) => { const t = e.target as Node; if (!barRef.current?.contains(t) && !dockRef.current?.contains(t)) setOpen(null); };
     const key = (e: KeyboardEvent) => {
       if (e.key === 'Escape') { setOpen(null); setPalette(false); setLauncher(false); }
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setQuery(''); setPalette(true); }
@@ -130,89 +140,48 @@ export const Deck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     window.location.href = '/login';
   };
   const onPos = pathname === '/place-order';
+  const openGroup = groups.find((g) => g.key === open) ?? null;
+  const currentGroup = groups.find(groupActive) ?? null;
+  const currentItem = all.find((i) => here(i.path)) ?? (pathname === '/dashboard' ? { name: 'Home' } : undefined);
 
   return (
     <>
-      {/* ───────── Top command bar ───────── */}
-      <header ref={barRef} className="sticky top-0 z-40 bg-nx-ink text-white border-b-[1.5px] border-nx-ink">
-        <div className="h-14 px-3 lg:px-5 flex items-center gap-2">
-          <Link href="/dashboard" className="flex items-center gap-2.5 shrink-0 min-w-0 pr-2" aria-label="Dashboard">
+      {/* ───────── Top bar: place, search, status ───────── */}
+      <header ref={barRef} className="sticky top-0 z-40 bg-white/85 backdrop-blur-md text-nx-ink border-b-[1.5px] border-nx-ink">
+        <div className="h-14 px-3 lg:px-5 flex items-center gap-3">
+          <Link href="/dashboard" className="flex items-center gap-2.5 shrink-0 min-w-0" aria-label="Dashboard">
             <BrandMark size={30} />
-            <span className="hidden sm:block font-head font-bold text-[15px] tracking-tight truncate max-w-[180px]">{name}</span>
+            <span className="hidden sm:flex flex-col leading-tight min-w-0">
+              <span className="font-head font-bold text-[14px] tracking-tight truncate max-w-[200px]">{name}</span>
+              <span className="text-[11px] font-semibold text-gray-500 truncate max-w-[200px]">
+                {currentGroup ? `${currentGroup.label} · ${currentItem?.name ?? ''}` : currentItem?.name ?? 'Workspace'}
+              </span>
+            </span>
           </Link>
 
-          {/* Grouped menus (desktop) */}
-          <nav className="hidden lg:flex items-center gap-0.5 ml-2" aria-label="Workspace">
-            {groups.map((g) => {
-              const active = groupActive(g);
-              const isOpen = open === g.key;
-              return (
-                <div key={g.key} className="relative">
-                  <button
-                    type="button"
-                    onClick={() => setOpen(isOpen ? null : g.key)}
-                    aria-expanded={isOpen}
-                    className={`h-14 px-3 flex items-center gap-1 text-[13px] font-semibold border-b-[3px] transition-colors ${
-                      active ? 'border-nx-gold text-white' : isOpen ? 'border-white/30 text-white' : 'border-transparent text-white/70 hover:text-white'
-                    }`}
-                  >
-                    {g.label}
-                    <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
-                  </button>
-                  {isOpen && (
-                    <div className="absolute left-0 top-full mt-0 w-[460px] max-w-[90vw] bg-white text-nx-ink border-[1.5px] border-nx-ink rounded-b-2xl shadow-[4px_4px_0_#0B1026] p-2 grid grid-cols-2 gap-1">
-                      {g.items.map((i) => {
-                        const Icon = i.icon;
-                        const on = here(i.path);
-                        return (
-                          <Link
-                            key={i.path}
-                            href={i.path}
-                            className={`flex items-start gap-3 rounded-xl p-2.5 transition-colors ${on ? 'bg-nx-blue-tint' : 'hover:bg-nx-canvas'}`}
-                          >
-                            <span className={`mt-0.5 w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${on ? 'bg-nx-blue text-white' : 'bg-nx-ink text-nx-gold'}`}>
-                              <Icon className="w-4 h-4" />
-                            </span>
-                            <span className="min-w-0">
-                              <span className="block text-[13px] font-bold leading-tight">{i.name}</span>
-                              <span className="block text-[11px] text-gray-500 leading-snug mt-0.5">{i.hint}</span>
-                            </span>
-                          </Link>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </nav>
+          <div className="flex-1 flex justify-center min-w-0">
+            <button
+              type="button"
+              onClick={() => { setQuery(''); setPalette(true); }}
+              className="hidden md:flex items-center gap-2.5 h-10 w-full max-w-[460px] px-4 rounded-full bg-nx-canvas border-[1.5px] border-nx-ink/15 hover:border-nx-ink text-gray-500 text-[13px] transition-colors"
+            >
+              <Search className="w-4 h-4" />
+              <span className="flex-1 text-left">Search any screen or action</span>
+              <kbd className="text-[10px] font-bold bg-white border border-gray-200 rounded px-1.5 py-0.5">Ctrl K</kbd>
+            </button>
+          </div>
 
-          <div className="flex-1" />
-
-          {/* Search */}
-          <button
-            type="button"
-            onClick={() => { setQuery(''); setPalette(true); }}
-            className="hidden md:flex items-center gap-2 h-9 pl-3 pr-2 rounded-lg bg-white/10 hover:bg-white/15 text-white/70 text-[13px] min-w-[190px] transition-colors"
-          >
-            <Search className="w-4 h-4" />
-            <span className="flex-1 text-left">Jump to…</span>
-            <kbd className="text-[10px] font-bold bg-white/10 rounded px-1.5 py-0.5">Ctrl K</kbd>
-          </button>
-          <button type="button" onClick={() => { setQuery(''); setPalette(true); }} className="md:hidden w-9 h-9 rounded-lg hover:bg-white/10 flex items-center justify-center" aria-label="Search">
+          <button type="button" onClick={() => { setQuery(''); setPalette(true); }} className="md:hidden w-9 h-9 rounded-full hover:bg-nx-ink/5 flex items-center justify-center" aria-label="Search">
             <Search className="w-5 h-5" />
           </button>
 
-          <Link href="/place-order" className="hidden sm:flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-nx-gold text-nx-ink text-[13px] font-extrabold hover:brightness-95 transition">
-            <Plus className="w-4 h-4" /> New bill
-          </Link>
-
-          {/* Alerts */}
-          <Link href="/notifications" className="relative w-9 h-9 rounded-lg hover:bg-white/10 flex items-center justify-center" aria-label="Notifications">
-            <Bell className="w-5 h-5" />
-            {alertCount > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-nx-gold text-nx-ink text-[10px] font-extrabold flex items-center justify-center">{badge}</span>
-            )}
+          <Link href="/notifications" className={`relative h-9 pl-2.5 pr-3 rounded-full border-[1.5px] flex items-center gap-1.5 text-[12px] font-bold transition-colors ${alertCount > 0 ? 'border-nx-ink bg-nx-gold-tint hover:bg-nx-gold/40' : 'border-nx-ink/15 text-gray-500 hover:border-nx-ink'}`} aria-label="Notifications">
+            <span className="relative flex w-2 h-2">
+              {alertCount > 0 && <span className="absolute inset-0 rounded-full bg-nx-coral animate-ping opacity-70" />}
+              <span className={`relative w-2 h-2 rounded-full ${alertCount > 0 ? 'bg-nx-coral' : 'bg-nx-mint'}`} />
+            </span>
+            <Bell className="w-4 h-4" />
+            <span>{alertCount > 0 ? `${badge} alert${alertCount === 1 ? '' : 's'}` : 'All clear'}</span>
           </Link>
 
           {/* Account */}
@@ -221,7 +190,7 @@ export const Deck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
               type="button"
               onClick={() => setOpen(open === 'account' ? null : 'account')}
               aria-expanded={open === 'account'}
-              className="w-9 h-9 rounded-lg overflow-hidden bg-nx-gold text-nx-ink font-extrabold text-sm flex items-center justify-center ring-2 ring-white/20 hover:ring-white/50 transition"
+              className="w-9 h-9 rounded-full overflow-hidden bg-nx-ink text-nx-gold font-extrabold text-sm flex items-center justify-center ring-2 ring-nx-ink/10 hover:ring-nx-blue transition"
               aria-label="Account"
             >
               {currentUser?.photoURL ? (
@@ -259,20 +228,60 @@ export const Deck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       {/* ───────── Page ───────── */}
       {children}
 
-      {/* ───────── Floating dock (desktop) ───────── */}
-      {!onPos && (
-        <nav className="hidden lg:flex fixed bottom-5 left-1/2 -translate-x-1/2 z-30 items-center gap-1 p-1.5 rounded-2xl bg-nx-ink border-[1.5px] border-white/10 shadow-[0_10px_30px_rgba(11,16,38,0.35)]" aria-label="Quick access">
-          {DOCK.map((d) => {
-            const Icon = d.icon;
-            const on = here(d.path);
+      {/* ───────── The dock: every section, one tap (desktop) ───────── */}
+      <div
+        ref={dockRef}
+        className={`hidden lg:block fixed left-1/2 -translate-x-1/2 z-30 transition-transform duration-300 ${onPos ? 'bottom-0 translate-y-[calc(100%-12px)] hover:translate-y-[-1.25rem]' : 'bottom-5'}`}
+      >
+        {onPos && <div className="mx-auto mb-1 h-1.5 w-16 rounded-full bg-nx-ink/40" />}
+        {openGroup && (
+          <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-[500px] bg-white text-nx-ink border-[1.5px] border-nx-ink rounded-2xl shadow-[5px_5px_0_#0B1026] p-3">
+            <div className="flex items-center justify-between px-1 pb-2">
+              <span className="font-head font-bold text-[15px]">{openGroup.label}</span>
+              <span className="text-[11px] font-bold text-gray-400">{openGroup.items.length} screens</span>
+            </div>
+            <div className="grid grid-cols-2 gap-1">
+              {openGroup.items.map((i) => {
+                const Icon = i.icon;
+                const on = here(i.path);
+                return (
+                  <Link key={i.path} href={i.path} className={`flex items-center gap-3 rounded-xl p-2.5 transition-colors ${on ? 'bg-nx-blue text-white' : 'hover:bg-nx-canvas'}`}>
+                    <span className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${on ? 'bg-white/20 text-nx-gold' : 'bg-nx-blue-tint text-nx-blue'}`}><Icon className="w-[18px] h-[18px]" /></span>
+                    <span className="min-w-0">
+                      <span className="block text-[13px] font-bold leading-tight">{i.name}</span>
+                      <span className={`block text-[11px] leading-snug mt-0.5 ${on ? 'text-white/75' : 'text-gray-500'}`}>{i.hint}</span>
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        )}
+        <nav className="flex items-end gap-1.5 px-3 pt-2 pb-2 rounded-[22px] bg-nx-ink/95 backdrop-blur border-[1.5px] border-white/15 shadow-[0_14px_40px_rgba(11,16,38,0.4)]" aria-label="Workspace">
+          <Link href="/place-order" className="group relative flex flex-col items-center" aria-label="New bill">
+            <span className="w-12 h-12 rounded-2xl bg-nx-gold text-nx-ink flex items-center justify-center shadow-[0_3px_0_#B98200] group-hover:-translate-y-1.5 group-hover:scale-110 transition-transform"><Plus className="w-6 h-6" strokeWidth={3} /></span>
+            <Tip>New bill</Tip>
+          </Link>
+          <span className="self-stretch w-px bg-white/15 mx-1" />
+          <Link href="/dashboard" className="group relative flex flex-col items-center" aria-label="Home">
+            <span className={`w-12 h-12 rounded-2xl flex items-center justify-center group-hover:-translate-y-1.5 group-hover:scale-110 transition-transform ${here('/dashboard') ? 'bg-nx-blue text-white' : 'bg-white/10 text-white/80'}`}><Home className="w-5 h-5" /></span>
+            <Dot on={here('/dashboard')} />
+            <Tip>Home</Tip>
+          </Link>
+          {groups.map((g) => {
+            const Icon = GROUP_ICON[g.key] ?? LayoutGrid;
+            const active = groupActive(g);
+            const isOpen = open === g.key;
             return (
-              <Link key={d.path} href={d.path} className={`flex items-center gap-2 h-10 px-3.5 rounded-xl text-[13px] font-bold transition-colors ${on ? 'bg-nx-blue text-white' : 'text-white/70 hover:bg-white/10 hover:text-white'}`}>
-                <Icon className={`w-4 h-4 ${on ? 'text-nx-gold' : ''}`} /> {d.name}
-              </Link>
+              <button key={g.key} type="button" onClick={() => setOpen(isOpen ? null : g.key)} aria-expanded={isOpen} aria-label={g.label} className="group relative flex flex-col items-center cursor-pointer">
+                <span className={`w-12 h-12 rounded-2xl flex items-center justify-center group-hover:-translate-y-1.5 group-hover:scale-110 transition-transform ${isOpen ? 'bg-white text-nx-ink' : active ? 'bg-nx-blue text-white' : 'bg-white/10 text-white/80'}`}><Icon className="w-5 h-5" /></span>
+                <Dot on={active} />
+                <Tip>{g.label}</Tip>
+              </button>
             );
           })}
         </nav>
-      )}
+      </div>
 
       {/* ───────── Bottom tab bar (phone) ───────── */}
       <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-nx-ink text-white border-t-[1.5px] border-nx-ink pb-[env(safe-area-inset-bottom)]" aria-label="Quick access">
