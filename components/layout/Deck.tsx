@@ -283,7 +283,7 @@ export const Deck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
               ) : initial}
             </button>
             {open === 'account' && (
-              <div className="nx-pop-d absolute right-0 top-full mt-2 w-[290px] bg-white text-nx-ink border-[1.5px] border-nx-ink rounded-2xl shadow-[4px_4px_0_#0B1026] p-3 space-y-2">
+              <div className="nx-dockpop-d absolute right-0 top-full mt-2 w-[290px] bg-white text-nx-ink border-[1.5px] border-nx-ink rounded-2xl shadow-[4px_4px_0_#0B1026] p-3 space-y-2">
                 <div className="px-1">
                   <div className="font-head font-bold text-[15px] truncate">{name}</div>
                   <div className="text-xs text-gray-500 truncate">{userProfile?.owner_name || currentUser?.email}</div>
@@ -332,7 +332,7 @@ export const Deck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
           <span className={`w-2 h-2 rounded-full ${alertCount > 0 ? 'bg-nx-coral' : 'bg-nx-mint'}`} />
         </button>
         {openGroup && expanded && (
-          <div className="nx-pop absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-[500px] bg-white text-nx-ink border-[1.5px] border-nx-ink rounded-2xl shadow-[5px_5px_0_#0B1026] p-3">
+          <div className="nx-dockpop absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-[500px] bg-white text-nx-ink border-[1.5px] border-nx-ink rounded-2xl shadow-[5px_5px_0_#0B1026] p-3">
             <div className="flex items-center justify-between px-1 pb-2">
               <span className="font-head font-bold text-[15px]">{openGroup.label}</span>
               <span className="text-[11px] font-bold text-gray-400">{openGroup.items.length} screens</span>
@@ -523,7 +523,7 @@ export const Deck: React.FC<{ children: React.ReactNode }> = ({ children }) => {
         const choose = (r: R) => { setPalette(false); r.run(); };
         return (
           <div className="fixed inset-0 z-50 bg-nx-ink/60 backdrop-blur-[2px] flex items-start justify-center p-4 pt-[12vh]" onMouseDown={(e) => { if (e.target === e.currentTarget) setPalette(false); }}>
-            <div className="nx-pop-d w-full max-w-lg bg-white text-nx-ink border-[1.5px] border-nx-ink rounded-2xl shadow-[5px_5px_0_#0B1026] overflow-hidden">
+            <div className="nx-dockpop-d w-full max-w-lg bg-white text-nx-ink border-[1.5px] border-nx-ink rounded-2xl shadow-[5px_5px_0_#0B1026] overflow-hidden">
               <div className="flex items-center gap-3 px-4 h-14 border-b border-gray-100">
                 <Search className="w-4 h-4 text-gray-400" />
                 <input

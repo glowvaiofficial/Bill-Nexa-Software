@@ -545,16 +545,17 @@ p, .body-text {
 
 /* the shell */
 .nx-app-main { background-image: radial-gradient(rgba(11,16,38,.10) 1px, transparent 1px); background-size: 18px 18px; }
+.nx-app-main > .bg-white, .nx-app-main > div > .bg-white.min-h-screen { background-color: transparent; }
 .nx-app *::-webkit-scrollbar-thumb { background: #C3C9E0; }
 
 /* Workspace shell motion */
-@keyframes nx-pop-up { from { opacity: 0; transform: translate(-50%, 10px) scale(.96); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
-@keyframes nx-pop-down { from { opacity: 0; transform: translateY(-8px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes nx-dockpop-up { from { opacity: 0; transform: translate(-50%, 10px) scale(.96); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+@keyframes nx-dockpop-down { from { opacity: 0; transform: translateY(-8px) scale(.97); } to { opacity: 1; transform: none; } }
 @keyframes nx-page-in { from { opacity: 0; } to { opacity: 1; } }
-.nx-pop { animation: nx-pop-up .26s cubic-bezier(.34,1.4,.64,1) both; transform-origin: 50% 100%; }
-.nx-pop-d { animation: nx-pop-down .2s cubic-bezier(.22,1,.36,1) both; transform-origin: 50% 0; }
+.nx-dockpop { animation: nx-dockpop-up .26s cubic-bezier(.34,1.4,.64,1) both; transform-origin: 50% 100%; }
+.nx-dockpop-d { animation: nx-dockpop-down .2s cubic-bezier(.22,1,.36,1) both; transform-origin: 50% 0; }
 .nx-page { animation: nx-page-in .18s ease-out backwards; }
-@media (prefers-reduced-motion: reduce) { .nx-pop, .nx-pop-d, .nx-page { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .nx-dockpop, .nx-dockpop-d, .nx-page { animation: none; } }
 
 /* Super admin control room */
 .nx-gridbg-dark { background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 36px 36px; }

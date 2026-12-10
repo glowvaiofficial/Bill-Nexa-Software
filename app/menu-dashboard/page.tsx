@@ -154,7 +154,7 @@ export default function MenuDashboardPage() {
     <div className="bg-white min-h-screen pb-20 font-sans">
       
       {/* HEADER ROW */}
-      <div className="flex items-center justify-between border-b border-gray-200 pb-4 mb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 pb-4 mb-4">
         <div className="flex items-center space-x-3">
           <div>
             <h1 className="text-xl font-bold text-nx-ink">Menu Management</h1>
@@ -162,7 +162,7 @@ export default function MenuDashboardPage() {
           </div>
         </div>
 
-        <div className="flex items-center space-x-2">
+        <div className="flex flex-wrap items-center gap-2">
           {menuItems.length > 0 ? (
             <button
               type="button"

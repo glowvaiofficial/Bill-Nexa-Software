@@ -96,7 +96,7 @@ export default function OrderHistoryPage() {
           onChange={(e) => setModeFilter(e.target.value)}
           className="bg-white border border-gray-300 text-nx-ink px-3 py-1.5 rounded-full text-xs font-semibold focus:outline-none cursor-pointer shadow-xs"
         >
-          <option value="all">Mo... (All Modes) ▼</option>
+          <option value="all">All modes</option>
           <option value="table">● Table</option>
           <option value="pickup">● Pick Up</option>
           <option value="delivery">● Delivery</option>
@@ -108,7 +108,7 @@ export default function OrderHistoryPage() {
           onChange={(e) => setPaymentFilter(e.target.value)}
           className="bg-white border border-gray-300 text-nx-ink px-3 py-1.5 rounded-full text-xs font-semibold focus:outline-none cursor-pointer shadow-xs"
         >
-          <option value="all">Pa... (All Payments) ▼</option>
+          <option value="all">All payments</option>
           <option value="cash">● Cash</option>
           <option value="upi">● UPI</option>
           <option value="card">● Card</option>
@@ -121,7 +121,7 @@ export default function OrderHistoryPage() {
           onChange={(e) => setByFilter(e.target.value)}
           className="bg-white border border-gray-300 text-nx-ink px-3 py-1.5 rounded-full text-xs font-semibold focus:outline-none cursor-pointer shadow-xs"
         >
-          <option value="all">By... (All Orders) ▼</option>
+          <option value="all">All orders</option>
           <option value="customer">● Per Customer</option>
         </select>
 
@@ -131,7 +131,7 @@ export default function OrderHistoryPage() {
           onChange={(e) => setStatusFilter(e.target.value)}
           className="bg-white border border-gray-300 text-nx-ink px-3 py-1.5 rounded-full text-xs font-semibold focus:outline-none cursor-pointer shadow-xs"
         >
-          <option value="all">St... (All Status) ▼</option>
+          <option value="all">All status</option>
           <option value="deleted">● Only Deleted</option>
         </select>
 

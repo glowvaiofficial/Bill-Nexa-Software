@@ -109,7 +109,7 @@ export default function PurchasesPage() {
 
   const removeSupplier = (s: Supplier) => { if (confirm(`Delete ${s.name}?`)) deleteDoc(doc(db, 'suppliers', s.id)); };
 
-  const field = 'w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-nx-blue focus:outline-none';
+  const field = 'w-full min-w-0 rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-nx-blue focus:outline-none';
 
   if (!canManage) {
     return <p className="p-10 text-center text-sm text-gray-500">Purchases are managed by the owner or a manager.</p>;
@@ -128,7 +128,7 @@ export default function PurchasesPage() {
         <form onSubmit={addSupplier} className="space-y-3 rounded-2xl border border-gray-200 p-5">
           <p className="text-[11px] font-bold uppercase tracking-wide text-gray-500">Add a supplier</p>
           <input value={sName} onChange={(e) => setSName(e.target.value)} placeholder="Supplier name" className={field} />
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <input value={sPhone} onChange={(e) => setSPhone(e.target.value)} placeholder="Phone" className={field} />
             <input value={sGstin} onChange={(e) => setSGstin(e.target.value)} placeholder="GSTIN (optional)" className={field} />
           </div>
@@ -145,7 +145,7 @@ export default function PurchasesPage() {
 
         <form onSubmit={savePurchase} className="space-y-3 rounded-2xl border border-gray-200 p-5">
           <p className="text-[11px] font-bold uppercase tracking-wide text-gray-500">Receive a purchase</p>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <select value={supplierId} onChange={(e) => setSupplierId(e.target.value)} className={field}>
               <option value="">Choose supplier</option>
               {suppliers.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
@@ -156,7 +156,7 @@ export default function PurchasesPage() {
           </div>
 
           <div className="rounded-xl bg-gray-50 p-3 space-y-2">
-            <div className="grid grid-cols-[1.4fr_0.6fr_0.7fr_0.9fr_auto] gap-2">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-[1.4fr_0.6fr_0.7fr_0.9fr_auto]">
               <select value={pick} onChange={(e) => setPick(e.target.value)} className={field}>
                 <option value="">Product</option>
                 {products.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}

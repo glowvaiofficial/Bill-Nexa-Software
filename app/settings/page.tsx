@@ -546,14 +546,14 @@ export default function SettingsPage() {
           </div>
 
           {/* Owner Account Security Banner */}
-          <div className="p-3 bg-emerald-50/80 border border-emerald-200 rounded-xl text-xs flex items-center justify-between">
+          <div className="p-3 bg-emerald-50/80 border border-emerald-200 rounded-xl text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex items-center space-x-2 text-emerald-900 font-medium">
               <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
               <span>
                 <strong>Strict Privacy Enabled:</strong> Showing only branches created under your owner account (<strong>{currentOwnerEmail}</strong>). Other restaurants are completely invisible.
               </span>
             </div>
-            <span className="px-2.5 py-1 bg-emerald-600 text-white text-[10px] font-extrabold rounded-full uppercase shrink-0">
+            <span className="px-2.5 py-1 bg-emerald-600 text-white text-[10px] font-extrabold rounded-full uppercase shrink-0 self-start">
               {ownerBranches.length} {ownerBranches.length === 1 ? 'Branch' : 'Branches'} Connected
             </span>
           </div>
