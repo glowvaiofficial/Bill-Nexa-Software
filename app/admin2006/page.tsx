@@ -136,13 +136,6 @@ export default function Admin2006Page() {
   const [selectedFilter, setSelectedFilter] = useState<'all' | 'google' | 'online' | 'paid' | 'expired' | 'trial' | 'frozen'>('all');
 
   // Network Financial & Subscription Metrics
-  const [networkSalesTotal, setNetworkSalesTotal] = useState<number>(0);
-  const [networkOrdersTotal, setNetworkOrdersTotal] = useState<number>(0);
-  const [onlineCount, setOnlineCount] = useState<number>(0);
-  const [paidCount, setPaidCount] = useState<number>(0);
-  const [expiredCount, setExpiredCount] = useState<number>(0);
-  const [trialCount, setTrialCount] = useState<number>(0);
-  const [frozenCount, setFrozenCount] = useState<number>(0);
 
   // Selected Outlet Modal State for Inspection
   const [inspectOutlet, setInspectOutlet] = useState<OutletAccount | null>(null);
@@ -256,6 +249,23 @@ export default function Admin2006Page() {
   }, [accounts, nowTick]);
   const getSubDetails = (acc: OutletAccount) => subByUid[acc.uid] ?? computeSub(acc, new Date());
 
+  // Every headline number is derived from the live account list, so it moves the moment an outlet changes.
+  const live = useMemo(() => {
+    const list = accounts;
+    const status = (a: OutletAccount) => subByUid[a.uid] ?? computeSub(a, new Date());
+    return {
+      networkSalesTotal: list.reduce((sum, a) => sum + (a.total_revenue || 0), 0),
+      networkOrdersTotal: list.reduce((sum, a) => sum + (a.orders_count || 0), 0),
+      onlineCount: list.filter((a) => getOnlineStatusDetails(a.uid, a.last_active_at).isOnline).length,
+      paidCount: list.filter((a) => paymentStatusFor(a) === 'paid').length,
+      expiredCount: list.filter((a) => status(a).status === 'expired').length,
+      trialCount: list.filter((a) => { const s = status(a); return s.status === 'trial' || s.plan === 'free_trial'; }).length,
+      frozenCount: list.filter((a) => a.is_frozen).length,
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- getOnlineStatusDetails only reads the clock; nowTick re-runs it
+  }, [accounts, subByUid, nowTick]);
+  const { networkSalesTotal, networkOrdersTotal, onlineCount, paidCount, expiredCount, trialCount, frozenCount } = live;
+
   // Escape closes the outlet panel.
   useEffect(() => {
     if (!inspectOutlet) return;
@@ -266,10 +276,54 @@ export default function Admin2006Page() {
 
 
 
+  // The fields of an outlet that come from its profile document. Used by the full load and by the live listener.
+  const buildAccountBase = (uid: string, data: Record<string, any>) => {
+    const email: string = data.email || '';
+    const isGoogle = data.auth_provider === 'google' || !!data.is_google_verified || email.endsWith('@gmail.com') || email.endsWith('@googlemail.com');
+    return {
+        uid,
+        restaurant_name: data.restaurant_name || 'Outlet Account (no name yet)',
+        owner_name: data.owner_name || 'Owner',
+        email,
+        phone: data.phone || 'N/A',
+        role: data.role || 'owner',
+        created_at: data.created_at || '',
+        last_active_at: data.last_active_at,
+        last_login_at: data.last_login_at,
+        session_count: Number(data.session_count) || 0,
+        plan: data.plan || 'free_trial',
+        subscription_status: data.subscription_status || 'trial',
+        subscription_expires_at: data.subscription_expires_at,
+        trial_ends_at: data.trial_ends_at,
+        trial_started_at: data.trial_started_at,
+        subscription_current_start: data.subscription_current_start,
+        subscription_current_end: data.subscription_current_end,
+        subscription_start_at: data.subscription_start_at,
+        razorpay_plan: data.razorpay_plan,
+        razorpay_subscription_id: data.razorpay_subscription_id,
+        trial_extended_days: data.trial_extended_days,
+        subscription_source: data.subscription_source,
+        raw: data,
+        last_paid_at: data.last_paid_at,
+        paid_total_paise: data.paid_total_paise,
+        razorpay_status: data.razorpay_status,
+        razorpay_short_url: data.razorpay_short_url,
+        menu_limit: data.menu_limit || 15,
+        is_online: false,
+        is_frozen: data.is_frozen || false,
+        account_status: data.account_status || 'active',
+        auth_provider: isGoogle ? 'google' : 'email',
+        is_google_verified: isGoogle,
+        image: data.image || '',
+        profile_complete: !!(data.restaurant_name && data.phone && data.address && data.owner_name),
+        profile_percent: profileCompletion(data).percent,
+    };
+  };
+
   // Per-outlet totals come from Firestore's server-side aggregation: the count and sum are computed
   // on Google's side and only the results are returned, so opening this panel never downloads every
   // order just to add them up. Nothing polls — the panel loads when it opens and again on Refresh.
-  const getWorkspaceStats = async (uid: string) => {
+  const getWorkspaceStats = async (uid: string, strict = false) => {
     try {
       const [orderAgg, menuCount, customersSnap] = await Promise.all([
         getAggregateFromServer(query(collection(db, 'orders'), where('owner_id', '==', uid)), {
@@ -288,6 +342,7 @@ export default function Admin2006Page() {
       };
     } catch (e) {
       console.warn('Outlet stats notice:', e);
+      if (strict) throw e;
       return { orders_count: 0, total_revenue: 0, menu_items_count: 0, due_customers_count: 0 };
     }
   };
@@ -304,60 +359,13 @@ export default function Admin2006Page() {
           const uid = docSnap.id;
           if (data.is_super_admin === true) return null;
           const stats = await getWorkspaceStats(uid);
-          const email: string = data.email || '';
-          const isGoogle = data.auth_provider === 'google' || !!data.is_google_verified || email.endsWith('@gmail.com') || email.endsWith('@googlemail.com');
-          const account: OutletAccount = {
-            uid,
-            restaurant_name: data.restaurant_name || 'Outlet Account (no name yet)',
-            owner_name: data.owner_name || 'Owner',
-            email,
-            phone: data.phone || 'N/A',
-            role: data.role || 'owner',
-            created_at: data.created_at || '',
-            last_active_at: data.last_active_at,
-            last_login_at: data.last_login_at,
-            session_count: Number(data.session_count) || 0,
-            plan: data.plan || 'free_trial',
-            subscription_status: data.subscription_status || 'trial',
-            subscription_expires_at: data.subscription_expires_at,
-            trial_ends_at: data.trial_ends_at,
-            trial_started_at: data.trial_started_at,
-            subscription_current_start: data.subscription_current_start,
-            subscription_current_end: data.subscription_current_end,
-            subscription_start_at: data.subscription_start_at,
-            razorpay_plan: data.razorpay_plan,
-            razorpay_subscription_id: data.razorpay_subscription_id,
-            trial_extended_days: data.trial_extended_days,
-            subscription_source: data.subscription_source,
-            raw: data,
-            last_paid_at: data.last_paid_at,
-            paid_total_paise: data.paid_total_paise,
-            razorpay_status: data.razorpay_status,
-            razorpay_short_url: data.razorpay_short_url,
-            menu_limit: data.menu_limit || 15,
-            is_online: false,
-            is_frozen: data.is_frozen || false,
-            account_status: data.account_status || 'active',
-            auth_provider: isGoogle ? 'google' : 'email',
-            is_google_verified: isGoogle,
-            image: data.image || '',
-            profile_complete: !!(data.restaurant_name && data.phone && data.address && data.owner_name),
-            profile_percent: profileCompletion(data).percent,
-            ...stats,
-          };
+          const account: OutletAccount = { ...buildAccountBase(uid, data), ...stats };
           return account;
         })
       );
       const list = rows.filter((r): r is OutletAccount => r !== null);
       setAccounts(list);
 
-      setNetworkSalesTotal(list.reduce((sum, a) => sum + (a.total_revenue || 0), 0));
-      setNetworkOrdersTotal(list.reduce((sum, a) => sum + (a.orders_count || 0), 0));
-      setOnlineCount(list.filter((a) => getOnlineStatusDetails(a.uid, a.last_active_at).isOnline).length);
-      setPaidCount(list.filter((a) => paymentStatusFor(a) === 'paid').length);
-      setExpiredCount(list.filter((a) => getSubDetails(a).status === 'expired').length);
-      setTrialCount(list.filter((a) => { const s = getSubDetails(a); return s.status === 'trial' || s.plan === 'free_trial'; }).length);
-      setFrozenCount(list.filter((a) => a.is_frozen).length);
       setLastSyncTime(new Date().toLocaleTimeString());
     } catch (e) {
       console.warn('Admin accounts load notice:', e);
@@ -366,6 +374,29 @@ export default function Admin2006Page() {
       setIsLoading(false);
     }
   };
+
+  // Order totals are server-side aggregates, so they are refreshed on a steady beat (every 30 seconds while the
+  // Outlets or Analytics tab is on screen and the browser tab is visible) instead of listening to every order.
+  const [statsAt, setStatsAt] = useState('');
+  const accountsRef = useRef<OutletAccount[]>([]);
+  accountsRef.current = accounts;
+  const refreshStats = async () => {
+    const list = accountsRef.current;
+    if (list.length === 0) return;
+    const results = await Promise.all(list.map(async (a) => {
+      try { return [a.uid, await getWorkspaceStats(a.uid, true)] as const; } catch { return null; }
+    }));
+    const map = new Map(results.filter((r): r is NonNullable<typeof r> => r !== null));
+    if (map.size === 0) return;
+    setAccounts((prev) => prev.map((a) => (map.has(a.uid) ? { ...a, ...map.get(a.uid)! } : a)));
+    setStatsAt(new Date().toLocaleTimeString());
+  };
+  useEffect(() => {
+    if (!isUnlocked || (activeTab !== 'outlets' && activeTab !== 'analytics')) return;
+    const id = setInterval(() => { if (document.visibilityState === 'visible') void refreshStats(); }, 30_000);
+    return () => clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isUnlocked, activeTab]);
 
   // Loads when the panel opens. Online/offline labels are recalculated locally every 30 seconds
   // from each outlet's last heartbeat — that costs nothing on the network.
@@ -397,31 +428,10 @@ export default function Admin2006Page() {
         setAccounts((previous) => previous.map((account) => {
           const data = liveOutlets.get(account.uid);
           if (!data) return account;
-          return {
-            ...account,
-            restaurant_name: data.restaurant_name || account.restaurant_name,
-            owner_name: data.owner_name || account.owner_name,
-            email: data.email || account.email,
-            phone: data.phone || account.phone,
-            last_active_at: data.last_active_at,
-            last_login_at: data.last_login_at,
-            session_count: Number(data.session_count) || 0,
-            plan: data.plan || 'free_trial',
-            subscription_status: data.subscription_status || 'trial',
-            subscription_expires_at: data.subscription_expires_at,
-            trial_ends_at: data.trial_ends_at,
-            is_frozen: data.is_frozen === true,
-            account_status: data.account_status || 'active',
-            menu_limit: Number(data.menu_limit) || 15,
-            raw: data,
-            profile_complete: !!(data.restaurant_name && data.phone && data.address && data.owner_name),
-            profile_percent: profileCompletion(data).percent,
-          };
+          // Profile fields come from the live document; the order totals are kept from the last stats run.
+          return { ...account, ...buildAccountBase(account.uid, data) } as OutletAccount;
         }));
 
-        setOnlineCount(outletDocs.filter((docSnap) =>
-          getOnlineStatusDetails(docSnap.id, docSnap.data().last_active_at).isOnline
-        ).length);
         setLastSyncTime(new Date().toLocaleTimeString());
       },
       (err) => {
@@ -846,9 +856,15 @@ export default function Admin2006Page() {
     }
   };
 
+  // Paid invoices, live: a payment shows here the moment the server writes its ledger row.
   useEffect(() => {
-    if (isUnlocked && activeTab === 'subscriptions') loadInvoices();
-  }, [isUnlocked, activeTab]);
+    if (!isUnlocked) return;
+    return onSnapshot(
+      query(collection(db, 'billing_ledger'), where('type', '==', 'invoice.paid'), limit(200)),
+      (snap) => setInvoiceRows(snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a: any, b: any) => String(b.event_at || '').localeCompare(String(a.event_at || '')))),
+      (e) => console.warn('Invoice listener:', e),
+    );
+  }, [isUnlocked]);
 
   const loadAuditLog = async () => {
     try {
@@ -859,9 +875,15 @@ export default function Admin2006Page() {
     }
   };
 
+  // The audit log, live: every admin action appears as it is written.
   useEffect(() => {
-    if (isUnlocked && activeTab === 'audit') loadAuditLog();
-  }, [isUnlocked, activeTab]);
+    if (!isUnlocked) return;
+    return onSnapshot(
+      query(collection(db, 'admin_audit'), orderBy('at', 'desc'), limit(100)),
+      (snap) => setAuditLog(snap.docs.map((d) => ({ id: d.id, ...d.data() }))),
+      (e) => console.warn('Audit listener:', e),
+    );
+  }, [isUnlocked]);
 
   // -------------------------------------------------------------
   // AUTH GATE SCREEN — real Firebase Auth + is_super_admin flag, no client PIN.
@@ -963,7 +985,7 @@ export default function Admin2006Page() {
               </span>
             </div>
             <p className="text-[11px] text-white/55 font-semibold truncate">
-              Monitor only. Admins never enter an outlet&apos;s workspace.{lastSyncTime && <span className="font-mono"> · Synced {lastSyncTime}</span>}
+              Monitor only. Admins never enter an outlet&apos;s workspace.{lastSyncTime && <span className="font-mono"> · Profiles live {lastSyncTime}</span>}{statsAt && <span className="font-mono"> · Totals {statsAt}</span>}
             </p>
           </div>
           <button type="button" onClick={fetchAdminAccountsData} disabled={isLoading} className="h-10 px-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold flex items-center gap-2 cursor-pointer transition-colors">

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { db, collection, getDocs, query, where } from '@/lib/firebase';
+import { db, collection, onSnapshot, query, where } from '@/lib/firebase';
 
 // Admin calendar: pick a date to see how many outlets were active that day, and which ones.
 // Counts come from one record per outlet per day, written at each owner sign-in. Days before that
@@ -29,11 +29,12 @@ export function ActivityCalendar({ names }: { names: Record<string, string> }) {
   useEffect(() => {
     const first = keyOf(year, month, 1);
     const last = keyOf(year, month, new Date(year, month + 1, 0).getDate());
-    let cancelled = false;
-    getDocs(query(collection(db, 'activity_days'), where('date', '>=', first), where('date', '<=', last)))
-      .then((snap) => { if (!cancelled) setRecords(snap.docs.map((d) => d.data() as DayRecord)); })
-      .catch(() => { if (!cancelled) setError('The activity calendar could not be loaded.'); });
-    return () => { cancelled = true; };
+    setError('');
+    return onSnapshot(
+      query(collection(db, 'activity_days'), where('date', '>=', first), where('date', '<=', last)),
+      (snap) => setRecords(snap.docs.map((d) => d.data() as DayRecord)),
+      () => setError('The activity calendar could not be loaded.'),
+    );
   }, [year, month]);
 
   // Distinct active outlets per day.
