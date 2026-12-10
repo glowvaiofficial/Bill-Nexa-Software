@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
-import { PageShell, PageHero, Band, ClosingCTA, JsonLd } from '@/components/site/PageShell';
+import Link from 'next/link';
+import { PageShell, Breadcrumbs, FAQList, ClosingCTA, JsonLd } from '@/components/site/PageShell';
+import { Eyebrow } from '@/components/site/Site';
 
 export const metadata: Metadata = {
   title: 'FAQ | Bill Nexa',
@@ -70,44 +72,62 @@ const GROUPS: { title: string; items: { q: string; a: string }[] }[] = [
   },
 ];
 
+const slugify = (t: string) => t.toLowerCase().replace(/[^a-z]+/g, '-');
+const TOTAL = GROUPS.reduce((n, g) => n + g.items.length, 0);
+
 export default function FaqPage() {
   return (
     <PageShell>
-      <PageHero
-        eyebrow="Help"
-        title={<>Questions, <em className="text-[#C8102E]">answered</em>.</>}
-        intro="Setup, menus, printers, staff and your data. If your question is not here, message us and we will answer it."
-        artSlug="whatsapp-bills"
-        artLabel="Help"
-        primary="Start free"
-        secondary={{ href: '/help', label: 'Step-by-step guides' }}
-        crumbs={[{ label: 'Home', href: '/' }, { label: 'FAQ' }]}
-      />
+      <section className="nx-gridbg relative border-b-[1.5px] border-nx-ink pb-16 pt-[136px]">
+        <div className="mx-auto max-w-[1280px] px-5 lg:px-10">
+          <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'FAQ' }]} />
+          <div className="grid items-end gap-8 lg:grid-cols-[1.4fr_1fr]">
+            <div className="nx-rise">
+              <Eyebrow>Help</Eyebrow>
+              <h1 className="mt-6 text-[clamp(46px,7vw,104px)] font-extrabold leading-[0.93]">Questions, <span className="nx-mark">answered</span>.</h1>
+            </div>
+            <div className="nx-rise" style={{ animationDelay: '120ms' }}>
+              <p className="text-[18px] leading-[1.6] text-nx-ink/75">Setup, menus, printers, staff and your data. If your question is not here, message us and we will answer it.</p>
+              <p className="mt-6 flex flex-wrap items-center gap-6">
+                <Link href="/register" className="nx-btn nx-btn-primary">Start free</Link>
+                <Link href="/help" className="text-[15px] font-bold underline decoration-nx-gold decoration-[3px] underline-offset-[6px] hover:text-nx-blue">Step-by-step guides</Link>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
       <JsonLd data={{
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
         mainEntity: GROUPS.flatMap((g) => g.items).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
       }} />
-      <Band>
-        <div className="grid gap-14">
-          {GROUPS.map((g) => (
-            <div key={g.title} className="grid gap-6 lg:grid-cols-[280px_1fr]">
-              <h2 className="font-display text-[32px] leading-tight">{g.title}</h2>
-              <div className="divide-y divide-[#17130F]/10 rounded-3xl border border-[#17130F]/10 bg-[#FBF8F2]">
-                {g.items.map((it) => (
-                  <details key={it.q} className="group px-6 py-5">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[17px] font-medium">
-                      {it.q}
-                      <span className="text-[#C8102E] transition-transform group-open:rotate-45">+</span>
-                    </summary>
-                    <p className="mt-3 max-w-[760px] text-[16px] leading-[1.65] text-[#17130F]/75">{it.a}</p>
-                  </details>
-                ))}
-              </div>
-            </div>
+
+      <div className="mx-auto mt-14 grid max-w-[1280px] gap-10 px-5 lg:grid-cols-[280px_1fr] lg:px-10">
+        <aside className="lg:sticky lg:top-32 lg:self-start">
+          <nav aria-label="FAQ topics" className="nx-card p-3">
+            <p className="px-3 pb-2 pt-1 font-head text-[15px] font-bold text-nx-ink/70">{TOTAL} answers</p>
+            <ul className="flex gap-2 overflow-x-auto pb-1 lg:block lg:space-y-1 lg:overflow-visible lg:pb-0">
+              {GROUPS.map((g, i) => (
+                <li key={g.title} className="shrink-0">
+                  <a href={`#${slugify(g.title)}`} className="flex items-center gap-2.5 whitespace-nowrap rounded-lg px-3 py-2 text-[14.5px] font-semibold hover:bg-nx-blue-tint">
+                    <span className="grid h-6 w-6 place-items-center rounded-md bg-nx-ink text-[12px] font-bold text-nx-gold">{i + 1}</span>{g.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </aside>
+        <div className="min-w-0 space-y-14">
+          {GROUPS.map((g, i) => (
+            <section key={g.title} id={slugify(g.title)} className="scroll-mt-32">
+              <h2 className="mb-5 flex items-center gap-3 text-[clamp(26px,3vw,36px)] font-extrabold leading-tight">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border-[1.5px] border-nx-ink bg-nx-gold font-head text-[18px]">{i + 1}</span>{g.title}
+              </h2>
+              <FAQList items={g.items} schema={false} />
+            </section>
           ))}
         </div>
-      </Band>
+      </div>
       <ClosingCTA title="Still have a question? Ask us." />
     </PageShell>
   );

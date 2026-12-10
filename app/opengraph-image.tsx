@@ -8,20 +8,25 @@ export const contentType = 'image/png';
 export default function Image() {
   return new ImageResponse(
     (
-      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: '#F3EEE4', padding: '64px 72px', color: '#17130F' }}>
+      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: '#0B1026', padding: '60px 72px', color: '#FFFFFF' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-          <div style={{ width: 64, height: 64, borderRadius: 32, background: '#C8102E', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 28, fontWeight: 700 }}>BN</div>
-          <div style={{ fontSize: 34, fontWeight: 700 }}>Bill Nexa</div>
+          <svg width="68" height="68" viewBox="0 0 48 48">
+            <rect x="2" y="2" width="44" height="44" rx="12" fill="#3347FF" stroke="#FFFFFF" strokeWidth="2" />
+            <path d="M15 33V15l18 18V15" fill="none" stroke="#FFFFFF" strokeWidth="4.6" strokeLinecap="round" strokeLinejoin="round" />
+            <circle cx="33" cy="15" r="4.2" fill="#FFB81C" stroke="#0B1026" strokeWidth="2.2" />
+          </svg>
+          <div style={{ fontSize: 38, fontWeight: 800, letterSpacing: -1 }}>Bill Nexa</div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ fontSize: 78, lineHeight: 1.02, fontWeight: 700, letterSpacing: -2 }}>The counter, the kitchen</div>
-          <div style={{ fontSize: 78, lineHeight: 1.02, fontWeight: 700, letterSpacing: -2, color: '#C8102E' }}>and the ledger.</div>
-          <div style={{ marginTop: 28, fontSize: 30, color: '#17130F', opacity: 0.7 }}>Billing · KOT · Table QR · Stock · Khata · Theft Control</div>
+          <div style={{ fontSize: 120, lineHeight: 0.95, fontWeight: 800, letterSpacing: -5 }}>Bill it. Cook it.</div>
+          <div style={{ fontSize: 120, lineHeight: 0.95, fontWeight: 800, letterSpacing: -5, color: '#FFB81C' }}>Count it.</div>
+          <div style={{ marginTop: 28, fontSize: 30, color: '#C9CFEA' }}>Billing · KOT · Table QR · Stock · Khata · Theft Control</div>
         </div>
         <div style={{ display: 'flex', gap: 16 }}>
-          {['7 days free', '₹499 a month', 'No installation', 'bill-nexa-software.vercel.app'].map((t) => (
-            <div key={t} style={{ display: 'flex', padding: '12px 24px', borderRadius: 40, background: t === 'bill-nexa-software.vercel.app' ? '#C8102E' : 'white', color: t === 'bill-nexa-software.vercel.app' ? 'white' : '#17130F', fontSize: 24 }}>{t}</div>
+          {['7 days free', '₹499 a month', 'No installation'].map((t) => (
+            <div key={t} style={{ display: 'flex', padding: '12px 24px', borderRadius: 12, background: '#FFFFFF', color: '#0B1026', fontSize: 24, fontWeight: 700 }}>{t}</div>
           ))}
+          <div style={{ display: 'flex', padding: '12px 24px', borderRadius: 12, background: '#3347FF', color: '#FFFFFF', fontSize: 24, fontWeight: 700 }}>bill-nexa-software.vercel.app</div>
         </div>
       </div>
     ),

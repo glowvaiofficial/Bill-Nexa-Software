@@ -1,6 +1,8 @@
 import React from 'react';
-import { SiteHeader, SiteFooter, Eyebrow, BrandMark, FloatingWhatsApp } from '@/components/site/Site';
-import { SITE, siteStyles } from '@/components/site/siteConfig';
+import { PageShell } from '@/components/site/PageShell';
+import { Eyebrow, BrandMark } from '@/components/site/Site';
+import { SITE } from '@/components/site/siteConfig';
+import { MessageCircle, Phone } from 'lucide-react';
 
 export const metadata = {
   title: 'About — Bill Nexa',
@@ -8,82 +10,74 @@ export const metadata = {
 };
 
 const VALUES = [
-  { t: 'Practical over fancy', d: 'Every screen is built for someone standing at a counter with a queue in front of them.' },
-  { t: 'No IT team needed', d: 'An owner should be able to set up, print and run the business without calling a developer.' },
-  { t: 'Honest pricing', d: 'Start free. Pay for the outlet you run, not for features you never use.' },
-  { t: 'Close to the customer', d: 'Support on WhatsApp and phone, from a team that knows food businesses.' },
+  { t: 'Practical over fancy', d: 'Every screen is built for someone standing at a counter with a queue in front of them.', bg: 'bg-nx-blue-tint' },
+  { t: 'No IT team needed', d: 'An owner should be able to set up, print and run the business without calling a developer.', bg: 'bg-nx-gold-tint' },
+  { t: 'Honest pricing', d: 'Start free. Pay for the outlet you run, not for features you never use.', bg: 'bg-nx-mint-tint' },
+  { t: 'Close to the customer', d: 'Support on WhatsApp and phone, from a team that knows food businesses.', bg: 'bg-nx-coral-tint' },
 ];
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-[#F3EEE4] text-[#17130F] font-sans antialiased selection:bg-[#C8102E] selection:text-white">
-      <style dangerouslySetInnerHTML={{ __html: siteStyles }} />
-      <SiteHeader tone="dark" />
-
-      <section className="relative bg-[#C8102E] text-white pt-40 pb-28 overflow-hidden">
-        <div className="relative mx-auto max-w-[1320px] px-6 lg:px-12 grid lg:grid-cols-[1.1fr_0.9fr] gap-16 items-center">
-          <div className="space-y-7">
-            <p className="font-mono text-[11.5px] uppercase tracking-[0.2em] text-white/70">About {SITE.name}</p>
-            <h1 className="font-display text-[clamp(44px,7vw,100px)] leading-[0.95] tracking-tight">
-              Growth for food businesses, <em>built in.</em>
+    <PageShell>
+      <section className="nx-gridbg relative overflow-hidden border-b-[1.5px] border-nx-ink pb-20 pt-[140px] lg:pb-28">
+        <div className="mx-auto grid max-w-[1280px] items-center gap-14 px-5 lg:grid-cols-[1.2fr_0.8fr] lg:px-10">
+          <div className="nx-rise min-w-0">
+            <Eyebrow>About {SITE.name}</Eyebrow>
+            <h1 className="mt-6 text-[clamp(42px,6.4vw,92px)] font-extrabold leading-[0.95]">
+              Growth for food businesses, <span className="nx-mark">built in.</span>
             </h1>
-            <p className="text-lg text-white/80 leading-[1.6] max-w-xl">
+            <p className="mt-7 max-w-[560px] text-[18px] leading-[1.6] text-nx-ink/75">
               {SITE.company} helps food outlets run better. {SITE.name} is the software side of that work: the counter, the kitchen and the money, in one system.
             </p>
           </div>
-          <div className="relative w-full max-w-[420px] mx-auto hfc-rise flex items-center justify-center" style={{ animationDelay: '180ms' }}>
-            <div className="bg-white p-8 shadow-[0_40px_80px_-25px_rgba(0,0,0,0.35)] aspect-square w-full flex items-center justify-center">
-              <BrandMark size={160} />
+          <div className="nx-pop relative mx-auto w-full max-w-[360px]" style={{ animationDelay: '180ms' }}>
+            <div className="absolute inset-0 translate-x-4 translate-y-4 rotate-3 rounded-[28px] border-[1.5px] border-nx-ink bg-nx-gold" aria-hidden="true" />
+            <div className="nx-card relative grid aspect-square place-items-center !rounded-[28px] nx-dots bg-white">
+              <BrandMark size={170} />
             </div>
           </div>
         </div>
       </section>
 
-      <section className="py-32 bg-[#F3EEE4]">
-        <div className="max-w-4xl mx-auto px-6 lg:px-12 text-center space-y-8">
+      <section className="nx-blue-bg nx-gridbg-dark border-b-[1.5px] border-nx-ink py-20 lg:py-28">
+        <div className="mx-auto max-w-[1100px] px-5 lg:px-10">
           <Eyebrow>Our promise</Eyebrow>
-          <h2 className="font-display text-[clamp(36px,6vw,80px)] leading-[0.98] tracking-tight">
-            <span className="text-[#C8102E]">Your growth,</span> our responsibility.
+          <h2 className="mt-6 text-[clamp(40px,7vw,104px)] font-extrabold leading-[0.93]">
+            <span className="text-nx-gold">Your growth,</span> our responsibility.
           </h2>
-          <p className="text-xl text-[#17130F]/65 leading-relaxed">{SITE.budgetLine} We keep the tools simple and the prices fair, so a small outlet and a growing chain can both afford to run properly.</p>
+          <p className="mt-8 max-w-[760px] text-[clamp(18px,2vw,24px)] leading-[1.5] text-white/90">{SITE.budgetLine} We keep the tools simple and the prices fair, so a small outlet and a growing chain can both afford to run properly.</p>
         </div>
       </section>
 
-      <section className="py-28 bg-[#FBF8F2] border-t border-[#17130F]/15">
-        <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
-          <div className="max-w-2xl space-y-5">
+      <section className="mx-auto max-w-[1280px] px-5 py-20 lg:px-10 lg:py-28">
+        <div className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr]">
+          <div className="lg:sticky lg:top-32 lg:self-start">
             <Eyebrow>What we believe</Eyebrow>
-            <h2 className="font-display text-[clamp(36px,5vw,64px)] leading-[0.98] tracking-tight">How we build {SITE.name}.</h2>
+            <h2 className="mt-4 text-[clamp(32px,4.4vw,60px)] font-extrabold leading-[1]">How we build <span className="nx-mark">{SITE.name}.</span></h2>
           </div>
-          <ul className="mt-14 border-t border-[#17130F]/15">
+          <ul className="grid gap-5 sm:grid-cols-2">
             {VALUES.map((v, i) => (
-              <li key={v.t} className="flex gap-8 border-b border-[#17130F]/15 py-9">
-                <span className="font-mono text-[13px] text-[#C8102E] shrink-0 pt-1">0{i + 1}</span>
-                <div>
-                  <h3 className="font-display text-[26px] leading-tight">{v.t}</h3>
-                  <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-[#17130F]/65">{v.d}</p>
-                </div>
+              <li key={v.t} className={`nx-card relative min-w-0 overflow-hidden p-7 ${v.bg} ${i % 2 ? 'sm:translate-y-8' : ''}`}>
+                <span className="font-head text-[72px] font-extrabold leading-none tracking-[-0.06em] text-nx-ink/15" aria-hidden="true">0{i + 1}</span>
+                <h3 className="mt-2 text-[24px] font-extrabold leading-tight">{v.t}</h3>
+                <p className="mt-2 text-[15.5px] leading-relaxed text-nx-ink/75">{v.d}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section className="py-32 bg-[#C8102E] text-white text-center">
-        <div className="max-w-3xl mx-auto px-6 space-y-8">
-          <h2 className="font-display text-[clamp(40px,6vw,72px)] leading-[0.95] tracking-tight">Talk to a real person.</h2>
-          <p className="text-lg text-white/85">Call {SITE.phoneDisplay} or message us on WhatsApp.</p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-3 rounded-full bg-white pl-7 pr-2 py-2 text-[15px] font-medium text-[#C8102E] hover:bg-white/90 transition-colors">
-              Message us on WhatsApp
-              <span className="grid place-items-center w-9 h-9 rounded-full bg-[#C8102E] text-white group-hover:rotate-45 transition-transform">→</span>
-            </a>
+      <section className="px-5 pb-8 pt-10 lg:px-10">
+        <div className="nx-dark mx-auto max-w-[1280px] rounded-[26px] border-[1.5px] border-nx-ink p-8 shadow-[8px_8px_0_#3347FF] md:p-14">
+          <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+            <div>
+              <h2 className="text-[clamp(36px,5vw,68px)] font-extrabold leading-[0.97]">Talk to <span className="text-nx-gold">a real person.</span></h2>
+              <p className="mt-4 flex items-center gap-2 text-[17px] text-white/85"><Phone className="h-5 w-5 text-nx-gold" />Call {SITE.phoneDisplay} or message us on WhatsApp.</p>
+            </div>
+            <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="nx-btn nx-btn-gold"><MessageCircle className="h-5 w-5" />Message us on WhatsApp</a>
           </div>
         </div>
       </section>
-
-      <SiteFooter />
-      <FloatingWhatsApp />
-    </main>
+    </PageShell>
   );
 }

@@ -359,3 +359,103 @@ p, .body-text {
     visibility: hidden !important;
   }
 }
+
+
+/* ------------------------------------------------------------------
+   Bill Nexa public site design layer (everything below is namespaced
+   nx-* and only affects pages wrapped in .nx-site).
+   ------------------------------------------------------------------ */
+.nx-site {
+  --nx-ink: #0B1026;
+  --nx-bd: #0B1026;
+  --nx-sh: #0B1026;
+  font-family: var(--font-body), system-ui, sans-serif;
+  color: #0B1026;
+  background: #F4F6FC;
+}
+.nx-site h1, .nx-site h2, .nx-site h3, .nx-site h4 {
+  font-family: var(--font-head), system-ui, sans-serif !important;
+  letter-spacing: -0.035em;
+}
+:where(.nx-site) h1, :where(.nx-site) h2, :where(.nx-site) h3, :where(.nx-site) h4 { font-weight: 700; }
+:where(.nx-site) p { font-family: inherit; color: inherit; font-weight: inherit; line-height: 1.6; }
+.nx-site em { font-style: normal; }
+.nx-site ::selection { background: #FFB81C; color: #0B1026; }
+
+.nx-dark { background: #0B1026; color: #fff; --nx-sh: #FFB81C; }
+.nx-blue-bg { background: #3347FF; color: #fff; --nx-sh: #0B1026; }
+
+@layer components {
+  .nx-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+    font-weight: 700; font-size: 15px; line-height: 1; white-space: nowrap;
+    padding: .95rem 1.4rem; border-radius: 12px;
+    border: 1.5px solid var(--nx-bd);
+    box-shadow: 4px 4px 0 var(--nx-sh);
+    transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+  }
+  .nx-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--nx-sh); }
+  .nx-btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--nx-sh); }
+  .nx-btn-primary { background: #3347FF; color: #fff; }
+  .nx-btn-primary:hover { background: #2231D9; }
+  .nx-btn-gold { background: #FFB81C; color: #0B1026; }
+  .nx-btn-light { background: #fff; color: #0B1026; }
+  .nx-btn-sm { padding: .7rem 1.05rem; font-size: 14px; border-radius: 10px; box-shadow: 3px 3px 0 var(--nx-sh); }
+
+  .nx-card { background: #fff; border: 1.5px solid #0B1026; border-radius: 18px; box-shadow: 5px 5px 0 #0B1026; }
+  .nx-card-hover { transition: transform .18s ease, box-shadow .18s ease; }
+  .nx-card-hover:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 #0B1026; }
+  .nx-flat { background: #fff; border: 1px solid #D9DDF0; border-radius: 18px; }
+
+  .nx-chip {
+    display: inline-flex; align-items: center; gap: .5rem;
+    border: 1.5px solid #0B1026; background: #fff; color: #0B1026;
+    border-radius: 999px; padding: .4rem .85rem; font-size: 13.5px; font-weight: 600; line-height: 1.1;
+  }
+
+  .nx-kicker {
+    display: inline-flex; align-items: center; gap: .6rem;
+    font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  }
+  .nx-kicker::before {
+    content: ''; width: 9px; height: 9px; background: #3347FF; transform: rotate(45deg);
+    box-shadow: 3px 3px 0 #FFB81C;
+  }
+  .nx-dark .nx-kicker::before { background: #FFB81C; box-shadow: 3px 3px 0 #3347FF; }
+
+  .nx-gridbg {
+    background-image:
+      linear-gradient(rgba(11,16,38,.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(11,16,38,.055) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .nx-dark.nx-gridbg, .nx-gridbg-dark {
+    background-image:
+      linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .nx-dots {
+    background-image: radial-gradient(rgba(11,16,38,.22) 1.2px, transparent 1.2px);
+    background-size: 16px 16px;
+  }
+  .nx-mark {
+    background-image: linear-gradient(transparent 58%, #FFB81C 58%, #FFB81C 90%, transparent 90%);
+    -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 .08em;
+  }
+  .nx-stroke-text { color: rgba(255,255,255,.07); }
+}
+
+@keyframes nx-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes nx-rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes nx-pop { 0% { opacity: 0; transform: scale(.85) translateY(10px); } 100% { opacity: 1; transform: none; } }
+@keyframes nx-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+.nx-marquee-track { display: flex; width: max-content; animation: nx-marquee 38s linear infinite; }
+.nx-marquee:hover .nx-marquee-track { animation-play-state: paused; }
+.nx-rise { animation: nx-rise .8s cubic-bezier(.2,.7,.2,1) both; }
+.nx-pop { animation: nx-pop .6s cubic-bezier(.2,.8,.3,1.2) both; }
+.nx-bob { animation: nx-bob 5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .nx-marquee-track, .nx-rise, .nx-pop, .nx-bob { animation: none !important; }
+  .nx-btn, .nx-card-hover { transition: none; }
+}

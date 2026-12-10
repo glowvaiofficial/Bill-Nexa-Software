@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { BrandMark } from '@/components/site/Site';
+import { AuthShell } from '@/components/site/AuthShell';
 import { Mail, ArrowRight, CheckCircle2, ArrowLeft } from 'lucide-react';
 import { auth } from '@/lib/firebase';
 import { sendPasswordResetEmail } from 'firebase/auth';
@@ -43,92 +43,58 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50/60 font-sans text-[#111827] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 select-none">
-      
-      <div className="sm:mx-auto sm:w-full sm:max-w-md text-center space-y-3">
-        {/* Header Logo */}
-        <Link href="/" className="inline-flex items-center space-x-2 group">
-          <div className="group-hover:scale-105 transition-transform">
-            <BrandMark size={48} />
+    <>
+      <AuthShell
+        title="Reset your password"
+        subtitle="Enter your registered outlet email address and we will send a password reset link."
+      >
+        {isSent ? (
+          <div className="space-y-4 py-2 text-center">
+            <div className="mx-auto grid h-12 w-12 place-items-center rounded-xl border-[1.5px] border-nx-ink bg-nx-mint-tint">
+              <CheckCircle2 className="h-6 w-6" />
+            </div>
+            <div>
+              <h2 className="text-[20px] font-bold">Reset email sent</h2>
+              <p className="mt-2 text-[14.5px] text-nx-ink/70">
+                We have sent a password reset link to <strong>{email}</strong>. Check your inbox and follow the instructions.
+              </p>
+            </div>
+            <Link href="/login" className="nx-btn nx-btn-primary w-full">Return to sign in</Link>
           </div>
-          <span className="font-black text-2xl text-[#111827]">Bill Nexa</span>
-        </Link>
-
-        <h2 className="text-2xl font-black text-[#111827]">Reset Your Password</h2>
-        <p className="text-xs text-gray-500 font-semibold">
-          Enter your registered outlet email address and we&apos;ll send a password reset link.
-        </p>
-      </div>
-
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-white py-8 px-6 sm:px-8 shadow-xl rounded-3xl border border-gray-200 space-y-6">
-          
-          {isSent ? (
-            <div className="text-center space-y-4 font-sans py-4">
-              <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center mx-auto">
-                <CheckCircle2 className="w-6 h-6" />
+        ) : (
+          <form onSubmit={handleResetPassword} className="space-y-5">
+            <div>
+              <label htmlFor="reset-email" className="block text-[14px] font-bold">Email address</label>
+              <div className="relative mt-2">
+                <Mail className="absolute left-3.5 top-3.5 h-4 w-4 text-nx-ink/50" />
+                <input
+                  id="reset-email"
+                  type="email"
+                  required
+                  placeholder="owner@yourrestaurant.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full rounded-xl border-[1.5px] border-nx-ink bg-white py-3 pl-10 pr-3 text-[15px] outline-none transition-shadow focus:shadow-[3px_3px_0_#3347FF]"
+                />
               </div>
-              <div>
-                <h3 className="font-bold text-base text-[#111827]">Reset Email Sent!</h3>
-                <p className="text-xs text-gray-500 mt-1">
-                  We&apos;ve sent a password reset link to <strong>{email}</strong>. Please check your inbox and follow the instructions.
-                </p>
-              </div>
-              <Link
-                href="/login"
-                className="w-full py-3 bg-[#DC2626] hover:bg-[#B91C1C] text-white rounded-xl text-xs font-extrabold text-center block transition-colors shadow-xs"
-              >
-                Return to Sign In
+            </div>
+
+            <button type="submit" disabled={isLoading} className="nx-btn nx-btn-primary w-full disabled:opacity-60">
+              <span>{isLoading ? 'Sending email…' : 'Send reset link'}</span>
+              <ArrowRight className="h-4 w-4" />
+            </button>
+
+            <div className="text-center">
+              <Link href="/login" className="inline-flex items-center gap-1.5 text-[14px] font-bold text-nx-blue hover:underline">
+                <ArrowLeft className="h-4 w-4" />
+                Back to sign in
               </Link>
             </div>
-          ) : (
-            <form onSubmit={handleResetPassword} className="space-y-4 text-xs font-sans">
-              
-              {/* Email */}
-              <div>
-                <label className="block font-bold text-gray-700 mb-1">Email Address</label>
-                <div className="relative">
-                  <Mail className="w-4 h-4 text-gray-400 absolute left-3 top-3" />
-                  <input
-                    type="email"
-                    required
-                    placeholder="owner@tindiklubb.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="w-full pl-9 pr-3 py-2.5 border border-gray-300 rounded-xl text-xs font-bold text-[#111827] focus:outline-none focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626]"
-                  />
-                </div>
-              </div>
+          </form>
+        )}
+      </AuthShell>
 
-              {/* Submit Button */}
-              <button
-                type="submit"
-                disabled={isLoading}
-                className="w-full py-3 bg-[#DC2626] hover:bg-[#B91C1C] text-white rounded-xl text-xs font-extrabold shadow-md transition-colors flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-50"
-              >
-                <span>{isLoading ? 'Sending Email...' : 'Send Reset Link'}</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-
-              <div className="pt-2 text-center">
-                <Link
-                  href="/login"
-                  className="inline-flex items-center space-x-1 text-xs font-bold text-gray-600 hover:text-[#DC2626]"
-                >
-                  <ArrowLeft className="w-3.5 h-3.5" />
-                  <span>Back to Sign In</span>
-                </Link>
-              </div>
-
-            </form>
-          )}
-
-        </div>
-      </div>
-
-      {toastMessage && (
-        <Toast message={toastMessage} onClose={() => setToastMessage('')} />
-      )}
-    </div>
+      {toastMessage && <Toast message={toastMessage} onClose={() => setToastMessage('')} />}
+    </>
   );
 }

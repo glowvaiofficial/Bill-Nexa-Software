@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { PageShell, PageHero, Band, SectionTitle, CheckList, ClosingCTA } from '@/components/site/PageShell';
+import { KeyRound, Database, Banknote, ScrollText } from 'lucide-react';
+import { PageShell, PageHero, CheckList, ClosingCTA } from '@/components/site/PageShell';
 
 export const metadata: Metadata = {
   title: 'Security | Bill Nexa',
@@ -45,30 +46,46 @@ const BLOCKS: { kicker: string; title: string; points: string[] }[] = [
   },
 ];
 
+const LOOK = [
+  { Icon: KeyRound, wrap: 'nx-blue-bg lg:col-span-7', tile: 'bg-nx-gold', list: 'light' as const },
+  { Icon: Database, wrap: 'bg-white text-nx-ink lg:col-span-5', tile: 'bg-nx-mint', list: 'dark' as const },
+  { Icon: Banknote, wrap: 'bg-nx-gold-tint text-nx-ink lg:col-span-5', tile: 'bg-nx-gold', list: 'dark' as const },
+  { Icon: ScrollText, wrap: 'nx-dark lg:col-span-7', tile: 'bg-nx-mint', list: 'light' as const },
+];
+
 export default function SecurityPage() {
   return (
     <PageShell>
       <PageHero
         eyebrow="Security"
-        title={<>Your outlet’s money and data, <em className="text-[#C8102E]">protected</em>.</>}
+        title={<>Your outlet’s money and data, <span className="nx-mark">protected</span>.</>}
         intro="Plain answers about how sign-in, staff access, approvals and records work, so you know what protects your business."
         artSlug="staff-and-security"
         artLabel="Staff and security"
         secondary={{ href: '/features/staff-and-security', label: 'Staff and security feature' }}
       />
-      <Band>
-        <div className="grid gap-16">
-          {BLOCKS.map((b) => (
-            <div key={b.kicker} className="grid gap-8 lg:grid-cols-[1fr_1.1fr]">
-              <SectionTitle kicker={b.kicker} title={b.title} />
-              <div className="rounded-3xl border border-[#17130F]/10 bg-[#FBF8F2] p-8"><CheckList items={b.points} /></div>
-            </div>
-          ))}
+      <section className="mx-auto mt-20 max-w-[1280px] px-5 lg:px-10">
+        <div className="grid gap-6 lg:grid-cols-12">
+          {BLOCKS.map((b, i) => {
+            const l = LOOK[i % LOOK.length];
+            const dark = l.list === 'light';
+            return (
+              <div key={b.kicker} className={`relative overflow-hidden rounded-[22px] border-[1.5px] border-nx-ink p-7 shadow-[6px_6px_0_#0B1026] lg:p-9 ${l.wrap}`}>
+                <div className="flex items-center gap-4">
+                  <span className={`grid h-14 w-14 place-items-center rounded-xl border-[1.5px] border-nx-ink text-nx-ink ${l.tile}`}><l.Icon className="h-6 w-6" /></span>
+                  <p className="nx-kicker">{b.kicker}</p>
+                </div>
+                <h2 className="mt-6 text-[clamp(28px,3.2vw,42px)] font-extrabold leading-[1.02]">{b.title}</h2>
+                <div className="mt-6"><CheckList items={b.points} tone={l.list} /></div>
+                <span className={`absolute right-5 top-3 font-head text-[72px] font-extrabold leading-none ${dark ? 'text-white/10' : 'text-nx-ink/10'}`} aria-hidden="true">0{i + 1}</span>
+              </div>
+            );
+          })}
         </div>
-        <p className="mt-14 max-w-[760px] text-[14px] leading-relaxed text-[#17130F]/60">
+        <p className="mt-12 max-w-[760px] border-l-[4px] border-nx-gold pl-5 text-[15px] leading-relaxed text-nx-ink/75">
           No system is perfectly secure. If you find something that looks wrong, tell us on the contact page and we will look at it straight away.
         </p>
-      </Band>
+      </section>
       <ClosingCTA title="Run your outlet with a record of everything." />
     </PageShell>
   );

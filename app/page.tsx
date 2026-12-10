@@ -1,12 +1,13 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, Globe, QrCode, Bike, MessageCircle, Smartphone, Store, ShieldCheck, Camera, Printer, LogIn, BadgeIndianRupee, Wifi } from 'lucide-react';
-import { SiteHeader, SiteFooter, PrimaryCTA, GhostCTA, Eyebrow, SectionNumber, FloatingWhatsApp } from '@/components/site/Site';
-import { SITE, siteStyles } from '@/components/site/siteConfig';
-import { TopicCard, CheckList, FAQList, JsonLd } from '@/components/site/PageShell';
+import { ArrowRight, ArrowUpRight, Globe, QrCode, Bike, MessageCircle, Smartphone, Store, ShieldCheck, Camera, Printer, LogIn, BadgeIndianRupee, Wifi, Check, X as XIcon, BellRing, PackageSearch, Send } from 'lucide-react';
+import { SiteHeader, SiteFooter, PrimaryCTA, GhostCTA, Eyebrow, FloatingWhatsApp } from '@/components/site/Site';
+import { SITE } from '@/components/site/siteConfig';
+import { TopicCard, FAQList, JsonLd } from '@/components/site/PageShell';
 import { Shot } from '@/components/site/Shot';
+import { ShowcaseTabs, type ShowcaseItem } from '@/components/site/ShowcaseTabs';
+import { iconFor, toneFor } from '@/components/site/Art';
 import { INDUSTRIES, INDUSTRY_GROUPS, FEATURES, FEATURE_GROUPS, SETUP_STEPS, PLAN } from '@/lib/marketing/catalog';
-import type { ShotName } from '@/lib/marketing/shots';
 import { TESTIMONIALS } from '@/lib/marketing/posts';
 import { SITE_URL } from '@/lib/constants';
 
@@ -19,34 +20,34 @@ const FACTS = [
 
 const WORKS_WITH = ['Google sign-in', 'Razorpay', 'UPI QR', 'WhatsApp', 'Google Gemini', 'Zomato*', 'Swiggy*', 'USB printers', 'Bluetooth printers', 'Barcode scanners', 'CSV & GSTR-1'];
 
-const SHOWCASE: { kicker: string; title: string; text: string; points: string[]; shot: ShotName; href: string; link: string; phone?: ShotName }[] = [
+const SHOWCASE: ShowcaseItem[] = [
   {
-    kicker: 'Billing', title: 'A counter your staff learn in a day.', href: '/features/counter-billing', link: 'Counter billing',
+    tab: 'Billing', title: 'A counter your staff learn in a day.', href: '/features/counter-billing', link: 'Counter billing',
     text: 'Dishes by category with half and full prices, search and barcode scan. Cash, UPI, card, split or khata, with coupons, points and tips at checkout.',
     points: ['GST split into CGST and SGST', 'Invoice numbers that never repeat across counters', 'Bill and kitchen ticket in one tap'], shot: 'pos', phone: 'receipt',
   },
   {
-    kicker: 'Kitchen', title: 'The kitchen sees every order, oldest first.', href: '/features/kitchen-display', link: 'Kitchen display',
+    tab: 'Kitchen', title: 'The kitchen sees every order, oldest first.', href: '/features/kitchen-display', link: 'Kitchen display',
     text: 'Orders from the counter, the tables, your online page and the delivery platforms arrive as tickets, with a chime and the minutes since each order.',
     points: ['Kitchen and bar stations', 'Late tickets turn red after 15 minutes', 'Printed tickets too, if you prefer paper'], shot: 'kitchen',
   },
   {
-    kicker: 'Tables', title: 'Guests order from the table. You see it on the floor.', href: '/features/table-ordering', link: 'Table QR ordering',
+    tab: 'Tables', title: 'Guests order from the table. You see it on the floor.', href: '/features/table-ordering', link: 'Table QR ordering',
     text: 'One QR code per table. Guests order in rounds and ask for the bill from their phone, and the floor plan shows which tables need you.',
     points: ['No app for guests', 'Free, ordering and bill requested, live', 'Running total for every table'], shot: 'floor', phone: 'guest-table',
   },
   {
-    kicker: 'Stock', title: 'Know what is running low before the rush.', href: '/features/inventory', link: 'Stock & ingredients',
+    tab: 'Stock', title: 'Know what is running low before the rush.', href: '/features/inventory', link: 'Stock & ingredients',
     text: 'Ingredients with minimum levels, dish stock that sells down, packaged goods with barcodes and batches with expiry dates.',
     points: ['Low-stock and expiry alerts', 'Supplier bills that create dated batches', 'Evening count checked against sales'], shot: 'raw-materials',
   },
   {
-    kicker: 'Control', title: 'Know who voided what, and why.', href: '/features/theft-control', link: 'Theft Control',
+    tab: 'Control', title: 'Know who voided what, and why.', href: '/features/theft-control', link: 'Theft Control',
     text: 'Voids, big discounts and cash out can need a manager’s PIN. Every sensitive action is recorded where nobody can edit it, and unusual patterns are flagged for the owner.',
     points: ['Audit log that cannot be edited', 'Daily exceptions per cashier', 'Alerts shared to WhatsApp in one tap'], shot: 'theft',
   },
   {
-    kicker: 'Reports', title: 'Close the day in a minute.', href: '/features/day-end-report', link: 'Day-end Z-report',
+    tab: 'Reports', title: 'Close the day in a minute.', href: '/features/day-end-report', link: 'Day-end Z-report',
     text: 'Sales, the payment split, expected cash, voids, exceptions and top items on one page, for today or any day, with a WhatsApp summary.',
     points: ['Today, this week, this month', 'CSV and GSTR-1 style exports', 'A dashboard that refreshes itself'], shot: 'z-report',
   },
@@ -80,12 +81,33 @@ const FAQS = [
   { q: 'Is my business data safe?', a: 'You sign in with Google, staff use PINs, and each outlet’s records are kept apart from every other outlet’s by checks on our servers. The security page explains how.' },
 ];
 
+const STEP_ICONS = [LogIn, Camera, Printer, Send, BellRing, PackageSearch];
+
+function Section({ children, className = '', id }: { children: React.ReactNode; className?: string; id?: string }) {
+  return (
+    <section id={id} className={className}>
+      <div className="mx-auto max-w-[1280px] px-5 lg:px-10">{children}</div>
+    </section>
+  );
+}
+
+function H2({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+  return <h2 className={`text-[clamp(34px,4.6vw,62px)] font-extrabold leading-[0.98] ${className}`}>{children}</h2>;
+}
+
+function FloatChip({ className, tone, icon: Icon, children, delay = '0s' }: { className: string; tone: string; icon: React.ComponentType<{ className?: string }>; children: React.ReactNode; delay?: string }) {
+  return (
+    <div className={`nx-bob absolute z-10 hidden items-center gap-2.5 rounded-xl border-[1.5px] border-nx-ink px-3.5 py-2.5 text-[13px] font-bold shadow-[4px_4px_0_#0B1026] md:flex ${tone} ${className}`} style={{ animationDelay: delay }}>
+      <Icon className="h-4 w-4" />{children}
+    </div>
+  );
+}
+
 export default function HomePage() {
   return (
-    <main className="min-h-screen overflow-x-clip bg-[#F3EEE4] text-[#17130F] font-sans antialiased selection:bg-[#C8102E] selection:text-white">
-      <style dangerouslySetInnerHTML={{ __html: siteStyles }} />
+    <main className="nx-site min-h-screen overflow-x-clip antialiased">
       <JsonLd data={[
-        { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.company, brand: SITE.name, url: SITE_URL, logo: `${SITE_URL}/hfc_red_logo.png`, telephone: '+91-99127-99855', areaServed: 'IN' },
+        { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.company, brand: SITE.name, url: SITE_URL, logo: `${SITE_URL}/logo.svg`, telephone: '+91-99127-99855', areaServed: 'IN' },
         {
           '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: SITE.name, applicationCategory: 'BusinessApplication', operatingSystem: 'Web browser',
           description: 'Billing, kitchen tickets, table QR ordering, stock, cash, khata, reports and theft control for restaurants and food outlets in India.',
@@ -98,105 +120,246 @@ export default function HomePage() {
       <SiteHeader />
 
       {/* HERO */}
-      <section className="relative pt-[124px]">
-        <div className="mx-auto grid max-w-[1320px] items-center gap-14 px-6 lg:grid-cols-[1fr_1.15fr] lg:px-12">
-          <div className="hfc-rise min-w-0">
-            <Eyebrow>Restaurant & shop billing · Made in India</Eyebrow>
-            <h1 className="mt-8 font-display text-[clamp(48px,6.6vw,104px)] leading-[0.92] tracking-[-0.025em]">
-              The counter, the <em className="text-[#C8102E]">kitchen</em> and the ledger.
+      <section className="nx-gridbg relative overflow-hidden border-b-[1.5px] border-nx-ink pb-20 pt-[132px] lg:pb-28 lg:pt-[148px]">
+        <div className="pointer-events-none absolute -left-32 top-24 h-[420px] w-[420px] rounded-full bg-nx-blue/15 blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute -right-24 bottom-0 h-[360px] w-[360px] rounded-full bg-nx-gold/30 blur-3xl" aria-hidden="true" />
+        <div className="relative mx-auto grid max-w-[1280px] items-center gap-14 px-5 lg:grid-cols-[1fr_1.1fr] lg:px-10">
+          <div className="nx-rise min-w-0">
+            <Eyebrow>Billing software for food outlets · Made in India</Eyebrow>
+            <h1 className="mt-7 text-[clamp(50px,7.4vw,112px)] font-extrabold leading-[0.9] tracking-[-0.05em]">
+              Bill it.<br />Cook it.<br /><span className="nx-mark">Count it.</span>
             </h1>
-            <p className="mt-8 max-w-[520px] text-[18px] leading-[1.6] text-[#17130F]/75">
-              One system for billing, kitchen tickets, table and online orders, stock, cash, khata, reports and staff control. Built for food outlets that run on a counter and a notebook today.
+            <p className="mt-8 max-w-[520px] text-[18px] leading-[1.6] text-nx-ink/75">
+              One system for billing, kitchen tickets, table and online orders, stock, cash, khata, reports and staff control. Built for outlets that run on a counter and a notebook today.
             </p>
-            <div className="mt-10 flex flex-wrap items-center gap-7">
+            <div className="mt-9 flex flex-wrap items-center gap-6">
               <PrimaryCTA>Start free</PrimaryCTA>
-              <GhostCTA href="/demo">Book a demo</GhostCTA>
+              <Link href="/demo" className="nx-btn nx-btn-light">Book a demo</Link>
             </div>
-            <p className="mt-6 font-mono text-[11.5px] uppercase tracking-[0.18em] text-[#17130F]/55">
-              {PLAN.trialDays} days free · No card · ₹{PLAN.monthly}/month after · <Link href="/pricing" className="text-[#C8102E] underline underline-offset-4">Pricing</Link>
-            </p>
+            <div className="mt-8 flex flex-wrap gap-2">
+              <span className="nx-chip"><Check className="h-4 w-4 text-nx-mint" strokeWidth={3} />{PLAN.trialDays} days free</span>
+              <span className="nx-chip"><Check className="h-4 w-4 text-nx-mint" strokeWidth={3} />No card</span>
+              <span className="nx-chip"><Check className="h-4 w-4 text-nx-mint" strokeWidth={3} />₹{PLAN.monthly}/month after</span>
+            </div>
           </div>
-          <div className="hfc-rise relative min-w-0 pb-10" style={{ animationDelay: '180ms' }}>
-            <Shot name="pos" preload sizes="(min-width: 1024px) 56vw, 100vw" />
-            <div className="absolute -bottom-2 -left-4 hidden w-[34%] max-w-[210px] sm:block lg:-left-10">
-              <Shot name="receipt" sizes="210px" />
+
+          <div className="nx-rise relative min-w-0 pb-12 pt-4" style={{ animationDelay: '160ms' }}>
+            <div className="absolute inset-x-6 bottom-6 top-8 -rotate-2 rounded-[22px] bg-nx-blue" aria-hidden="true" />
+            <div className="relative">
+              <Shot name="pos" preload sizes="(min-width: 1024px) 56vw, 100vw" />
+            </div>
+            <div className="absolute -bottom-2 -right-2 hidden w-[28%] max-w-[190px] sm:block lg:-right-6">
+              <Shot name="receipt" sizes="190px" />
+            </div>
+            <FloatChip className="-left-4 top-0 lg:-left-8" tone="bg-nx-mint text-nx-ink" icon={BellRing}>Table 4 · sent to kitchen</FloatChip>
+            <FloatChip className="-right-2 top-14 lg:-right-8" tone="bg-nx-gold text-nx-ink" icon={MessageCircle} delay="1.2s">Bill shared on WhatsApp</FloatChip>
+            <FloatChip className="-bottom-1 left-6 lg:left-2" tone="bg-white text-nx-ink" icon={PackageSearch} delay="2.4s">Low stock alert</FloatChip>
+          </div>
+        </div>
+      </section>
+
+      {/* WORKS WITH marquee */}
+      <section className="nx-marquee overflow-hidden border-b-[1.5px] border-nx-ink bg-nx-gold py-4" aria-label="Works with">
+        <div className="nx-marquee-track">
+          {[0, 1].map((n) => (
+            <ul key={n} className="flex shrink-0 items-center gap-10 pr-10 font-head text-[18px] font-bold tracking-[-0.02em]" aria-hidden={n === 1}>
+              {WORKS_WITH.map((w) => (
+                <li key={w} className="flex items-center gap-10 whitespace-nowrap">{w}<span className="h-2 w-2 rotate-45 bg-nx-ink" /></li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </section>
+      <p className="mx-auto max-w-[1280px] px-5 pt-3 text-[12.5px] text-nx-ink/60 lg:px-10">* Zomato and Swiggy orders are entered at the counter, not received automatically. <Link href="/integrations" className="font-bold text-nx-blue underline underline-offset-4">All integrations</Link></p>
+
+      {/* FACTS */}
+      <Section className="pt-14">
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          {FACTS.map((f, i) => (
+            <div key={f.label} className={`nx-card p-6 ${['', 'bg-nx-blue-tint', 'bg-nx-gold-tint', 'bg-nx-mint-tint'][i % 4]}`}>
+              <p className="font-head text-[clamp(38px,4.4vw,62px)] font-extrabold leading-none tracking-[-0.05em]">{f.value}</p>
+              <p className="mt-3 text-[15px] font-medium leading-snug text-nx-ink/75">{f.label}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* SHOWCASE */}
+      <Section className="pt-28" id="product">
+        <Eyebrow>The product</Eyebrow>
+        <H2 className="mt-5 max-w-[860px]">One system. <span className="nx-mark">Six jobs</span> at once.</H2>
+        <p className="mt-5 max-w-[620px] text-[17px] text-nx-ink/70">Pick a job to see the real screen. Every picture here is the app itself, not a mock-up.</p>
+        <div className="mt-12"><ShowcaseTabs items={SHOWCASE} /></div>
+      </Section>
+
+      {/* CHANNELS bento */}
+      <Section className="pt-28">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <Eyebrow>Every channel</Eyebrow>
+            <H2 className="mt-5 max-w-[760px]">However a customer reaches you, it lands <span className="nx-mark">here</span>.</H2>
+          </div>
+          <GhostCTA href="/features">See every feature</GhostCTA>
+        </div>
+        <div className="mt-12 grid gap-4 md:grid-cols-4">
+          {CHANNELS.map((c, i) => {
+            const look = [
+              'md:col-span-2 bg-nx-blue text-white',
+              'bg-white',
+              'bg-nx-gold',
+              'bg-white',
+              'bg-nx-mint-tint',
+              'md:col-span-2 bg-nx-ink text-white',
+            ][i];
+            const dark = i === 0 || i === 5;
+            return (
+              <Link key={c.title} href={c.href} className={`nx-card nx-card-hover group flex min-h-[210px] flex-col justify-between p-6 ${look}`}>
+                <span className={`grid h-12 w-12 place-items-center rounded-xl border-[1.5px] ${dark ? 'border-white/80 bg-white/10' : 'border-nx-ink bg-white'}`}><c.icon className={`h-6 w-6 ${dark ? 'text-white' : 'text-nx-ink'}`} /></span>
+                <div>
+                  <p className="font-head text-[26px] font-extrabold leading-tight tracking-[-0.03em]">{c.title}</p>
+                  <p className={`mt-2 text-[15px] leading-snug ${dark ? 'text-white/80' : 'text-nx-ink/70'}`}>{c.text}</p>
+                </div>
+                <ArrowUpRight className="absolute right-5 top-5 h-5 w-5 opacity-60 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </Link>
+            );
+          })}
+        </div>
+      </Section>
+
+      {/* WHY */}
+      <section className="mt-28 border-y-[1.5px] border-nx-ink bg-white py-24">
+        <div className="mx-auto max-w-[1280px] px-5 lg:px-10">
+          <div className="grid gap-12 lg:grid-cols-[1fr_2fr]">
+            <div className="lg:sticky lg:top-32 lg:self-start">
+              <Eyebrow>Why Bill Nexa</Eyebrow>
+              <H2 className="mt-5">Built for how a counter <span className="nx-mark">really</span> runs.</H2>
+              <p className="mt-5 max-w-[420px] text-[16.5px] text-nx-ink/70">No heavy hardware, no add-ons to unlock, no training week. Open it and bill.</p>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {WHY.map((w, i) => {
+                const tones = ['bg-nx-blue-tint', 'bg-nx-gold-tint', 'bg-nx-mint-tint', 'bg-nx-coral-tint', 'bg-nx-blue-tint', 'bg-nx-gold-tint'];
+                return (
+                  <div key={w.title} className="nx-flat p-6 transition-colors hover:border-nx-ink">
+                    <span className={`grid h-11 w-11 place-items-center rounded-xl border-[1.5px] border-nx-ink ${tones[i]}`}><w.icon className="h-5 w-5" /></span>
+                    <p className="mt-5 font-head text-[22px] font-bold leading-tight tracking-[-0.03em]">{w.title}</p>
+                    <p className="mt-2 text-[15px] leading-relaxed text-nx-ink/70">{w.text}</p>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
+      </section>
 
-        {/* Facts */}
-        <div className="mx-auto mt-20 max-w-[1320px] px-6 lg:px-12">
-          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-[#17130F]/10 bg-[#17130F]/10 lg:grid-cols-4">
-            {FACTS.map((f) => (
-              <div key={f.label} className="bg-[#FBF8F2] px-6 py-8">
-                <p className="font-display text-[clamp(34px,4vw,56px)] leading-none text-[#C8102E]">{f.value}</p>
-                <p className="mt-3 text-[15px] leading-snug text-[#17130F]/70">{f.label}</p>
+      {/* BEFORE / AFTER */}
+      <Section className="pt-28">
+        <Eyebrow>Before and after</Eyebrow>
+        <H2 className="mt-5 max-w-[820px]">From the notebook to <span className="nx-mark">one screen</span>.</H2>
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <div className="rounded-[18px] border-[1.5px] border-dashed border-nx-ink bg-white/60 p-7">
+            <p className="font-head text-[22px] font-bold">Today, with a notebook</p>
+            <ul className="mt-5 space-y-3.5">
+              {['Bills written by hand, then added up at night', 'Orders shouted to the kitchen, and sometimes lost', 'Credit kept in a notebook', 'Stock counted only when it runs out', 'No record of who voided or discounted a bill', 'Platform commission worked out on a calculator, or never'].map((t) => (
+                <li key={t} className="flex gap-3 text-[16.5px] leading-snug text-nx-ink/70"><span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md bg-nx-coral-tint"><XIcon className="h-3 w-3 text-nx-coral" strokeWidth={3.5} /></span>{t}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="nx-blue-bg nx-card p-7 shadow-[6px_6px_0_#FFB81C]">
+            <p className="font-head text-[22px] font-bold">With Bill Nexa</p>
+            <ul className="mt-5 space-y-3.5">
+              {['Bills in a few taps, printed and cut, or sent on WhatsApp', 'Kitchen tickets and a kitchen screen the moment an order is placed', 'Khata with dues and limits by customer', 'Stock with minimum levels and alerts', 'Every void, discount and cash movement on record', 'Gross, commission and net for each platform, every day'].map((t) => (
+                <li key={t} className="flex gap-3 text-[16.5px] leading-snug"><span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md border border-nx-ink bg-nx-gold"><Check className="h-3 w-3 text-nx-ink" strokeWidth={3.5} /></span>{t}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </Section>
+
+      {/* PRINTING */}
+      <section className="nx-dark nx-gridbg-dark relative mt-28 overflow-hidden py-24">
+        <div className="relative mx-auto grid max-w-[1280px] items-center gap-14 px-5 lg:grid-cols-2 lg:px-10">
+          <div>
+            <Eyebrow>Printing</Eyebrow>
+            <H2 className="mt-5">The bill on the table is the bill on the <span className="text-nx-gold">screen</span>.</H2>
+            <p className="mt-6 max-w-[540px] text-[17.5px] leading-[1.65] text-white/80">
+              Your name, address, FSSAI number, GST and totals print exactly as they appear on screen. Connect a Bluetooth or USB thermal printer from Chrome or Edge with no driver to install. The bill is cut, the printer waits four seconds, and the kitchen ticket follows.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link href="/printing" className="nx-btn nx-btn-gold">Printer setup, step by step <ArrowRight className="h-4 w-4" /></Link>
+              <Link href="/hardware" className="nx-btn nx-btn-light">Hardware that works</Link>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            {[
+              ['58 · 72 · 80', 'mm paper widths'],
+              ['USB', 'and Bluetooth printers'],
+              ['×4', 'copies per bill'],
+              ['4 s', 'tear pause before the KOT'],
+            ].map(([a, b], i) => (
+              <div key={a} className={`rounded-2xl border-[1.5px] border-white/80 p-6 ${i === 0 ? 'bg-nx-blue' : i === 3 ? 'bg-nx-gold text-nx-ink' : 'bg-white/5'}`}>
+                <p className="font-head text-[clamp(30px,3.4vw,46px)] font-extrabold leading-none tracking-[-0.05em]">{a}</p>
+                <p className={`mt-3 text-[14.5px] ${i === 3 ? 'text-nx-ink/80' : 'text-white/75'}`}>{b}</p>
               </div>
             ))}
-          </div>
-        </div>
-
-        {/* Works with */}
-        <div className="mt-20 border-y border-[#17130F]/15 bg-[#C8102E] py-6 text-white">
-          <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/70">Works with what you already use</p>
-            <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-3 font-mono text-[13px] uppercase tracking-[0.16em]">
-              {WORKS_WITH.map((w) => <li key={w}>{w}</li>)}
-            </ul>
-            <p className="mt-4 text-[12px] text-white/65">* Entered at the counter, not received automatically. <Link href="/integrations" className="underline underline-offset-4">All integrations</Link></p>
           </div>
         </div>
       </section>
 
       {/* INDUSTRIES */}
-      <section className="mx-auto max-w-[1320px] px-6 py-28 lg:px-12">
+      <Section className="pt-28">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div className="space-y-6">
-            <Eyebrow>Industries we serve</Eyebrow>
-            <h2 className="font-display text-[clamp(40px,5vw,72px)] leading-[0.95] tracking-tight">Built for every kind of <em className="text-[#C8102E]">food outlet</em>.</h2>
+          <div>
+            <Eyebrow>Industries</Eyebrow>
+            <H2 className="mt-5 max-w-[780px]">Built for every kind of <span className="nx-mark">food outlet</span>.</H2>
           </div>
-          <Link href="/industries" className="text-[15px] text-[#C8102E] underline underline-offset-4">See all {INDUSTRIES.length} industries</Link>
+          <GhostCTA href="/industries">See all {INDUSTRIES.length} industries</GhostCTA>
         </div>
-        <div className="mt-14 grid items-start gap-10 lg:grid-cols-3">
-          {INDUSTRY_GROUPS.map((g) => (
-            <div key={g.id} className="rounded-3xl border border-[#17130F]/10 bg-[#FBF8F2] p-7">
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C8102E]">{g.name}</p>
-              <ul className="mt-5 divide-y divide-[#17130F]/10">
-                {INDUSTRIES.filter((i) => i.group === g.id).map((i) => (
-                  <li key={i.slug}>
-                    <Link href={`/industries/${i.slug}`} className="group flex items-start justify-between gap-4 py-3.5">
-                      <span>
-                        <span className="block font-display text-[22px] leading-tight group-hover:text-[#C8102E]">{i.name}</span>
-                        <span className="mt-1 block text-[14px] leading-snug text-[#17130F]/60">{i.short}</span>
-                      </span>
-                      <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-[#17130F]/40 group-hover:text-[#C8102E]" />
-                    </Link>
-                  </li>
-                ))}
+        <div className="mt-12 grid items-start gap-5 lg:grid-cols-3">
+          {INDUSTRY_GROUPS.map((g, gi) => (
+            <div key={g.id} className="nx-card overflow-hidden">
+              <div className={`border-b-[1.5px] border-nx-ink px-6 py-4 font-head text-[19px] font-bold tracking-[-0.02em] ${['bg-nx-blue text-white', 'bg-nx-gold', 'bg-nx-mint'][gi]}`}>{g.name}</div>
+              <ul className="p-3">
+                {INDUSTRIES.filter((i) => i.group === g.id).map((i) => {
+                  const Icon = iconFor(i.slug);
+                  const tone = toneFor(i.slug);
+                  return (
+                    <li key={i.slug}>
+                      <Link href={`/industries/${i.slug}`} className="group flex items-center gap-3.5 rounded-xl px-3 py-2.5 transition-colors hover:bg-nx-canvas">
+                        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border-[1.5px] border-nx-ink" style={{ background: tone.bg, color: tone.fg }}><Icon className="h-5 w-5" /></span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block font-head text-[18px] font-bold leading-tight tracking-[-0.02em] group-hover:text-nx-blue">{i.name}</span>
+                          <span className="block truncate text-[13.5px] text-nx-ink/60">{i.short}</span>
+                        </span>
+                        <ArrowUpRight className="h-4 w-4 shrink-0 text-nx-ink/30 group-hover:text-nx-blue" />
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}
         </div>
-      </section>
+      </Section>
 
       {/* ALL FEATURES */}
-      <section className="border-y border-[#17130F]/15 bg-[#FBF8F2] py-28">
-        <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
+      <section className="mt-28 border-y-[1.5px] border-nx-ink bg-nx-blue-tint py-24">
+        <div className="mx-auto max-w-[1280px] px-5 lg:px-10">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <h2 className="max-w-[760px] font-display text-[clamp(40px,5vw,72px)] leading-[0.95] tracking-tight">Everything you need to run the place, in <em className="text-[#C8102E]">one</em> plan.</h2>
-            <Link href="/features" className="text-[15px] text-[#C8102E] underline underline-offset-4">See every feature</Link>
+            <H2 className="max-w-[780px]">Everything you need, in <span className="nx-mark">one</span> plan.</H2>
+            <GhostCTA href="/features">See every feature</GhostCTA>
           </div>
-          <div className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURE_GROUPS.map((g, gi) => (
-              <div key={g.id}>
-                <SectionNumber n={`0${gi + 1}`} label={g.name} />
-                <p className="mt-3 text-[15px] text-[#17130F]/60">{g.blurb}</p>
-                <ul className="mt-4 space-y-1.5">
+              <div key={g.id} className="nx-card p-6">
+                <div className="flex items-center gap-3">
+                  <span className="grid h-8 min-w-8 place-items-center rounded-lg bg-nx-ink px-1.5 font-head text-[13px] font-bold text-nx-gold">{`0${gi + 1}`}</span>
+                  <p className="font-head text-[20px] font-bold tracking-[-0.03em]">{g.name}</p>
+                </div>
+                <p className="mt-2 text-[14.5px] text-nx-ink/60">{g.blurb}</p>
+                <ul className="mt-4 flex flex-wrap gap-2">
                   {FEATURES.filter((f) => f.group === g.id).map((f) => (
                     <li key={f.slug}>
-                      <Link href={`/features/${f.slug}`} className="group inline-flex items-center gap-2 text-[17px] hover:text-[#C8102E]">
-                        {f.name}<ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition-opacity group-hover:opacity-100" />
-                      </Link>
+                      <Link href={`/features/${f.slug}`} className="inline-flex rounded-full border-[1.5px] border-nx-ink bg-white px-3 py-1.5 text-[13.5px] font-semibold transition-colors hover:bg-nx-gold">{f.name}</Link>
                     </li>
                   ))}
                 </ul>
@@ -206,230 +369,131 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SHOWCASE */}
-      <section className="mx-auto max-w-[1320px] space-y-32 px-6 py-32 lg:px-12">
-        {SHOWCASE.map((s, i) => (
-          <div key={s.kicker} className="grid items-center gap-12 lg:grid-cols-[1fr_1.2fr]">
-            <div className={`min-w-0 ${i % 2 ? 'lg:order-2' : ''}`}>
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C8102E]">{String(i + 1).padStart(2, '0')} · {s.kicker}</p>
-              <h2 className="mt-4 font-display text-[clamp(34px,4vw,60px)] leading-[0.98] tracking-tight">{s.title}</h2>
-              <p className="mt-6 max-w-[520px] text-[17px] leading-[1.6] text-[#17130F]/75">{s.text}</p>
-              <div className="mt-7"><CheckList items={s.points} /></div>
-              <Link href={s.href} className="mt-8 inline-flex items-center gap-2 border-b border-[#C8102E] pb-1 text-[15px] text-[#C8102E]">{s.link} <ArrowUpRight className="h-4 w-4" /></Link>
-            </div>
-            <div className={`relative min-w-0 ${i % 2 ? 'lg:order-1' : ''} ${s.phone ? 'pb-8' : ''}`}>
-              <Shot name={s.shot} sizes="(min-width: 1024px) 55vw, 100vw" />
-              {s.phone && (
-                <div className={`absolute -bottom-4 hidden w-[30%] max-w-[190px] sm:block ${i % 2 ? '-left-4' : '-right-4'}`}>
-                  <Shot name={s.phone} sizes="190px" />
-                </div>
-              )}
-            </div>
-          </div>
-        ))}
-      </section>
-
-      {/* CHANNELS */}
-      <section className="bg-[#17130F] py-28 text-white">
-        <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
-          <h2 className="max-w-[880px] font-display text-[clamp(36px,4.6vw,68px)] leading-[0.98] tracking-tight">Every way a customer reaches you, on <em className="text-[#E8553F]">one</em> system.</h2>
-          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {CHANNELS.map((c) => (
-              <Link key={c.title} href={c.href} className="group rounded-3xl border border-white/12 p-7 transition-colors hover:bg-white/5">
-                <c.icon className="h-6 w-6 text-[#E8553F]" />
-                <p className="mt-5 font-display text-[26px] leading-tight text-white">{c.title}</p>
-                <p className="mt-2 text-[15px] leading-relaxed text-white/65">{c.text}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* PRINTING */}
-      <section className="bg-[#C8102E] py-28 text-white">
-        <div className="mx-auto grid max-w-[1320px] gap-16 px-6 lg:grid-cols-2 lg:px-12">
-          <div className="space-y-10">
-            <p className="font-mono text-[11.5px] uppercase tracking-[0.22em] text-white/70">Printing</p>
-            <h2 className="font-display text-[clamp(44px,6vw,92px)] leading-[0.92] tracking-tight">The bill on the table is the bill on the screen.</h2>
-          </div>
-          <div className="flex flex-col justify-end gap-8">
-            <p className="text-[18px] leading-[1.7] text-white/85">
-              Your name, address, FSSAI number, GST and totals print exactly as they appear on screen. Connect a Bluetooth or USB thermal printer from Chrome or Edge with no driver to install. The bill is cut, the printer waits four seconds, and the kitchen ticket follows.
-            </p>
-            <div className="flex flex-wrap gap-x-8 gap-y-3 font-mono text-[12.5px] uppercase tracking-[0.16em] text-white/80">
-              <span>58 · 72 · 80 mm</span><span>Bluetooth</span><span>USB</span><span>Copies ×4</span><span>4 s tear pause</span>
-            </div>
-            <div className="flex flex-wrap gap-6">
-              <Link href="/printing" className="border-b border-white pb-1 text-[15px] text-white hover:text-white/70">Printer setup, step by step</Link>
-              <Link href="/hardware" className="border-b border-white pb-1 text-[15px] text-white hover:text-white/70">Hardware that works</Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* WHY */}
-      <section className="mx-auto max-w-[1320px] px-6 py-28 lg:px-12">
-        <Eyebrow>Why Bill Nexa</Eyebrow>
-        <h2 className="mt-6 max-w-[860px] font-display text-[clamp(40px,5vw,72px)] leading-[0.95] tracking-tight">Built for how a counter <em className="text-[#C8102E]">really</em> runs.</h2>
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {WHY.map((w) => (
-            <div key={w.title} className="rounded-3xl border border-[#17130F]/10 bg-[#FBF8F2] p-7">
-              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#C8102E]/10 text-[#C8102E]"><w.icon className="h-5 w-5" /></span>
-              <p className="mt-5 font-display text-[26px] leading-tight">{w.title}</p>
-              <p className="mt-2 text-[15px] leading-relaxed text-[#17130F]/65">{w.text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* BEFORE / AFTER */}
-      <section className="bg-[#17130F] py-28 text-white">
-        <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
-          <h2 className="max-w-[820px] font-display text-[clamp(36px,4.6vw,68px)] leading-[0.98] tracking-tight">From the notebook to <em className="text-[#E8553F]">one screen</em>.</h2>
-          <div className="mt-14 grid gap-6 md:grid-cols-2">
-            <div className="rounded-3xl border border-white/15 p-8">
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/50">Today</p>
-              <ul className="mt-5 space-y-3 text-[17px] leading-snug text-white/75">
-                <li>Bills written by hand, then added up at night</li>
-                <li>Orders shouted to the kitchen, and sometimes lost</li>
-                <li>Credit kept in a notebook</li>
-                <li>Stock counted only when it runs out</li>
-                <li>No record of who voided or discounted a bill</li>
-                <li>Platform commission worked out on a calculator, or never</li>
-              </ul>
-            </div>
-            <div className="rounded-3xl bg-[#C8102E] p-8">
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/70">With Bill Nexa</p>
-              <ul className="mt-5 space-y-3 text-[17px] leading-snug text-white">
-                <li>Bills in a few taps, printed and cut, or sent on WhatsApp</li>
-                <li>Kitchen tickets and a kitchen screen the moment an order is placed</li>
-                <li>Khata with dues and limits by customer</li>
-                <li>Stock with minimum levels and alerts</li>
-                <li>Every void, discount and cash movement on record</li>
-                <li>Gross, commission and net for each platform, every day</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* HOW */}
-      <section className="border-b border-[#17130F]/15 bg-[#FBF8F2] py-28">
-        <div className="mx-auto max-w-[1320px] px-6 lg:px-12">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <h2 className="font-display text-[clamp(44px,5.4vw,84px)] leading-[0.95] tracking-tight">Running in an afternoon.</h2>
-            <Link href="/how-it-works" className="text-[15px] text-[#C8102E] underline underline-offset-4">How it works</Link>
+      <Section className="pt-28">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <Eyebrow>Getting started</Eyebrow>
+            <H2 className="mt-5">Running in an <span className="nx-mark">afternoon</span>.</H2>
           </div>
-          <div className="mt-16 grid gap-px bg-[#17130F]/15 sm:grid-cols-2 lg:grid-cols-3">
-            {SETUP_STEPS.map((s, i) => (
-              <div key={s.title} className="bg-[#FBF8F2] p-8 pt-10">
-                <SectionNumber n={`0${i + 1}`} label="Step" />
-                <h3 className="mt-10 font-display text-[28px] leading-tight">{s.title}</h3>
-                <p className="mt-3 text-[15px] leading-relaxed text-[#17130F]/65">{s.text}</p>
-              </div>
-            ))}
-          </div>
+          <GhostCTA href="/how-it-works">How it works</GhostCTA>
         </div>
-      </section>
+        <ol className="relative mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {SETUP_STEPS.map((s, i) => {
+            const Icon = STEP_ICONS[i % STEP_ICONS.length];
+            return (
+              <li key={s.title} className="nx-card relative p-6 pt-10">
+                <span className="absolute -top-5 left-6 grid h-11 w-11 place-items-center rounded-xl border-[1.5px] border-nx-ink bg-nx-gold font-head text-[20px] font-extrabold shadow-[3px_3px_0_#0B1026]">{i + 1}</span>
+                <Icon className="absolute right-5 top-5 h-6 w-6 text-nx-blue" />
+                <h3 className="text-[23px] font-bold leading-tight">{s.title}</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-nx-ink/70">{s.text}</p>
+              </li>
+            );
+          })}
+        </ol>
+      </Section>
 
       {/* PRICING TEASER */}
-      <section className="mx-auto max-w-[1320px] px-6 py-28 lg:px-12">
-        <div className="grid items-center gap-12 rounded-[36px] border border-[#17130F]/10 bg-white p-8 md:p-14 lg:grid-cols-[1.2fr_1fr]">
+      <Section className="pt-28">
+        <div className="nx-card grid items-center gap-12 p-7 md:p-12 lg:grid-cols-[1.15fr_1fr]">
           <div>
             <Eyebrow>Pricing</Eyebrow>
-            <h2 className="mt-6 font-display text-[clamp(38px,4.6vw,68px)] leading-[0.95] tracking-tight">One plan. <em className="text-[#C8102E]">Every</em> feature.</h2>
-            <p className="mt-6 max-w-[520px] text-[17px] leading-[1.6] text-[#17130F]/70">Start with {PLAN.trialDays} free days. Then pay for 1, 3, 6 or 12 months at a time through Razorpay. Nothing renews by itself, and there is no commission on your orders.</p>
-            <div className="mt-8 flex flex-wrap gap-6">
+            <H2 className="mt-5">One plan. <span className="nx-mark">Every</span> feature.</H2>
+            <p className="mt-5 max-w-[520px] text-[17px] leading-[1.6] text-nx-ink/70">Start with {PLAN.trialDays} free days. Then pay for 1, 3, 6 or 12 months at a time through Razorpay. Nothing renews by itself, and there is no commission on your orders.</p>
+            <div className="mt-8 flex flex-wrap items-center gap-6">
               <PrimaryCTA>Start free</PrimaryCTA>
               <GhostCTA href="/pricing">See pricing</GhostCTA>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-4">
-            {PLAN.options.map((o) => (
-              <div key={o.months} className={`rounded-3xl p-6 ${o.months === 12 ? 'bg-[#C8102E] text-white' : 'bg-[#FBF8F2]'}`}>
-                <p className={`font-mono text-[11px] uppercase tracking-[0.18em] ${o.months === 12 ? 'text-white/75' : 'text-[#17130F]/55'}`}>{o.label}</p>
-                <p className={`mt-3 font-display text-[36px] leading-none ${o.months === 12 ? 'text-white' : ''}`}>₹{o.price.toLocaleString('en-IN')}</p>
-                {o.months === 12 && <p className="mt-2 text-[13px] text-white/80">Save ₹{(PLAN.monthly * 12 - PLAN.yearly).toLocaleString('en-IN')}</p>}
-              </div>
-            ))}
+            {PLAN.options.map((o) => {
+              const best = o.months === 12;
+              return (
+                <div key={o.months} className={`relative rounded-2xl border-[1.5px] border-nx-ink p-5 ${best ? 'bg-nx-blue text-white shadow-[5px_5px_0_#FFB81C]' : 'bg-nx-canvas'}`}>
+                  {best && <span className="absolute -top-3 right-3 rounded-md border-[1.5px] border-nx-ink bg-nx-gold px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-nx-ink">Best value</span>}
+                  <p className={`text-[13px] font-bold ${best ? 'text-white/80' : 'text-nx-ink/60'}`}>{o.label}</p>
+                  <p className="mt-2 font-head text-[34px] font-extrabold leading-none tracking-[-0.05em]">₹{o.price.toLocaleString('en-IN')}</p>
+                  {best && <p className="mt-2 text-[13px] text-white/85">Save ₹{(PLAN.monthly * 12 - PLAN.yearly).toLocaleString('en-IN')}</p>}
+                </div>
+              );
+            })}
           </div>
         </div>
-      </section>
+      </Section>
 
       {/* Testimonials: shown only when real quotes have been added to lib/marketing/posts.ts */}
       {TESTIMONIALS.length > 0 && (
-        <section className="mx-auto max-w-[1320px] px-6 pb-28 lg:px-12">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] opacity-60">What owners say</p>
+        <Section className="pt-28">
+          <Eyebrow>What owners say</Eyebrow>
           <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {TESTIMONIALS.map((t) => (
-              <figure key={t.name + t.outlet} className="rounded-3xl border border-[#17130F]/10 bg-[#FBF8F2] p-8">
-                <blockquote className="font-display text-[22px] leading-snug">&ldquo;{t.quote}&rdquo;</blockquote>
+              <figure key={t.name + t.outlet} className="nx-card p-7">
+                <blockquote className="font-head text-[22px] font-bold leading-snug tracking-[-0.02em]">&ldquo;{t.quote}&rdquo;</blockquote>
                 <figcaption className="mt-6 flex items-center gap-3 text-[14px]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  {t.photo && <img src={t.photo} alt={t.name} className="h-11 w-11 rounded-full object-cover" />}
-                  <span><span className="font-medium">{t.name}</span><br /><span className="text-[#17130F]/60">{t.outlet}{t.place ? `, ${t.place}` : ''}</span></span>
+                  {t.photo && <img src={t.photo} alt={t.name} className="h-11 w-11 rounded-full border-[1.5px] border-nx-ink object-cover" />}
+                  <span><span className="font-bold">{t.name}</span><br /><span className="text-nx-ink/60">{t.outlet}{t.place ? `, ${t.place}` : ''}</span></span>
                 </figcaption>
               </figure>
             ))}
           </div>
-        </section>
+        </Section>
       )}
 
-      {/* DEMO */}
-      <section className="mx-auto max-w-[1320px] px-6 pb-28 lg:px-12">
-        <div className="grid gap-10 rounded-[36px] bg-[#17130F] p-8 text-white md:p-14 lg:grid-cols-[1.3fr_1fr] lg:items-center">
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/60">Free demo</p>
-            <h2 className="mt-5 font-display text-[clamp(36px,4.4vw,64px)] leading-[0.98] tracking-tight">See it running for your outlet.</h2>
-            <p className="mt-5 max-w-[520px] text-[17px] leading-[1.6] text-white/70">Tell us what you sell and how you work. We will show you the parts that matter to you, on a call or on WhatsApp, and help you set up.</p>
-          </div>
-          <div className="flex flex-col gap-4">
-            <Link href="/demo" className="rounded-full bg-[#C8102E] px-7 py-4 text-center text-[15px] font-medium hover:bg-[#A50D24]">Book a free demo</Link>
-            <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/30 px-7 py-4 text-center text-[15px] hover:bg-white/10">Chat on WhatsApp</a>
-            <a href={SITE.phoneTel} className="text-center text-[14px] text-white/70 underline underline-offset-4">Call {SITE.phoneDisplay}</a>
-          </div>
-        </div>
-      </section>
-
       {/* MORE TO EXPLORE */}
-      <section className="mx-auto max-w-[1320px] px-6 pb-28 lg:px-12">
-        <h2 className="font-display text-[clamp(32px,3.6vw,52px)] leading-tight">See the screens.</h2>
-        <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+      <Section className="pt-28">
+        <H2 className="max-w-[640px]">See more of the <span className="nx-mark">screens</span>.</H2>
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {(['aggregator-orders', 'cash-and-khata', 'purchases-and-expiry', 'loyalty'] as const).map((slug) => {
             const f = FEATURES.find((x) => x.slug === slug)!;
             return <TopicCard key={slug} href={`/features/${slug}`} slug={slug} title={f.name} blurb={f.short} shot={f.shot} />;
           })}
         </div>
-      </section>
+      </Section>
 
       {/* FAQ */}
-      <section className="mx-auto max-w-[1320px] px-6 pb-24 lg:px-12">
+      <Section className="pt-28">
         <div className="grid gap-12 lg:grid-cols-[1fr_2fr]">
-          <div className="space-y-8">
+          <div className="space-y-6 lg:sticky lg:top-32 lg:self-start">
             <Eyebrow>Questions</Eyebrow>
-            <h2 className="font-display text-[clamp(40px,5vw,72px)] leading-[0.95] tracking-tight">Before you <em className="text-[#C8102E]">start.</em></h2>
-            <Link href="/faq" className="inline-block text-[15px] text-[#C8102E] underline underline-offset-4">More questions and answers</Link>
+            <H2>Before you <span className="nx-mark">start</span>.</H2>
+            <p className="text-[16px] text-nx-ink/70">Short answers, no sales talk.</p>
+            <GhostCTA href="/faq">More questions and answers</GhostCTA>
           </div>
           <FAQList items={FAQS} />
         </div>
-      </section>
+      </Section>
+
+      {/* DEMO */}
+      <Section className="pt-28">
+        <div className="nx-dark nx-gridbg-dark grid gap-10 overflow-hidden rounded-[26px] border-[1.5px] border-nx-ink p-8 shadow-[8px_8px_0_#3347FF] md:p-14 lg:grid-cols-[1.3fr_1fr] lg:items-center">
+          <div>
+            <p className="nx-kicker">Free demo</p>
+            <h2 className="mt-5 text-[clamp(32px,4vw,56px)] font-extrabold leading-[1]">See it running for <span className="text-nx-gold">your</span> outlet.</h2>
+            <p className="mt-5 max-w-[520px] text-[17px] leading-[1.6] text-white/75">Tell us what you sell and how you work. We will show you the parts that matter to you, on a call or on WhatsApp, and help you set up.</p>
+          </div>
+          <div className="flex flex-col gap-4">
+            <Link href="/demo" className="nx-btn nx-btn-gold">Book a free demo <ArrowRight className="h-4 w-4" /></Link>
+            <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="nx-btn nx-btn-light">Chat on WhatsApp</a>
+            <a href={SITE.phoneTel} className="text-center text-[14px] font-semibold text-white/75 underline underline-offset-4 hover:text-white">Call {SITE.phoneDisplay}</a>
+          </div>
+        </div>
+      </Section>
 
       {/* CLOSING */}
-      <section className="mx-auto max-w-[1320px] px-6 py-32 text-center lg:px-12">
-        <p className="font-display text-[clamp(52px,8vw,128px)] leading-[0.9] tracking-tight">
-          Your growth, <em className="text-[#C8102E]">our</em> responsibility.
+      <Section className="py-28 text-center">
+        <p className="mx-auto max-w-[1000px] font-head text-[clamp(48px,8vw,124px)] font-extrabold leading-[0.9] tracking-[-0.05em]">
+          Open your first bill <span className="nx-mark">today</span>.
         </p>
-        <p className="mx-auto mt-8 max-w-md text-[17px] text-[#17130F]/65">{SITE.budgetLine}</p>
-        <div className="mt-14 flex flex-wrap justify-center gap-8">
-          <PrimaryCTA>Open your first bill today</PrimaryCTA>
-          <GhostCTA href="/demo">Book a demo</GhostCTA>
+        <p className="mx-auto mt-8 max-w-md text-[17px] text-nx-ink/70">{SITE.tagline}. {SITE.budgetLine}</p>
+        <div className="mt-10 flex flex-wrap justify-center gap-5">
+          <PrimaryCTA>Start free</PrimaryCTA>
+          <Link href="/demo" className="nx-btn nx-btn-light">Book a demo</Link>
         </div>
-        <p className="mt-10 font-mono text-[12px] uppercase tracking-[0.16em] text-[#17130F]/50">
-          No card needed · Setup in an afternoon · Nothing renews by itself
-        </p>
-      </section>
+        <p className="mt-8 text-[13px] font-semibold text-nx-ink/55">No card needed · Setup in an afternoon · Nothing renews by itself</p>
+      </Section>
 
-      <SiteFooter />
+      <SiteFooter cta={false} />
       <FloatingWhatsApp />
     </main>
   );

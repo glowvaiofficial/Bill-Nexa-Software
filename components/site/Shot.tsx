@@ -21,16 +21,16 @@ export function Shot({
   const s = shot(name);
   if (s.kind === 'phone') {
     return (
-      <figure className={`mx-auto w-full max-w-[300px] ${className}`}>
-        <div className="rounded-[44px] bg-[#17130F] p-[10px] shadow-[0_40px_70px_-30px_rgba(23,19,15,0.55)]">
-          <div className="relative overflow-hidden rounded-[34px] bg-white">
-            <div className="absolute left-1/2 top-2 z-10 h-5 w-24 -translate-x-1/2 rounded-full bg-[#17130F]" aria-hidden="true" />
+      <figure className={`mx-auto w-full max-w-[290px] ${className}`}>
+        <div className="rounded-[38px] border-[1.5px] border-nx-ink bg-nx-ink p-[9px] shadow-[6px_6px_0_#3347FF]">
+          <div className="relative overflow-hidden rounded-[29px] bg-white">
+            <div className="absolute left-1/2 top-2 z-10 h-[18px] w-20 -translate-x-1/2 rounded-full bg-nx-ink" aria-hidden="true" />
             <Image
               src={s.src}
               width={s.width}
               height={s.height}
               alt={s.alt}
-              sizes={sizes ?? '300px'}
+              sizes={sizes ?? '290px'}
               preload={preload}
               className={`block w-full ${crop ? 'aspect-[9/14] object-cover object-top' : 'h-auto'}`}
             />
@@ -40,12 +40,12 @@ export function Shot({
     );
   }
   return (
-    <figure className={`overflow-hidden rounded-[20px] border border-[#17130F]/12 bg-white shadow-[0_40px_80px_-40px_rgba(23,19,15,0.45)] ${className}`}>
-      <div className="flex items-center gap-2 border-b border-[#17130F]/10 bg-[#F6F2EA] px-4 py-2.5" aria-hidden="true">
-        <span className="h-2.5 w-2.5 rounded-full bg-[#E8553F]/70" />
-        <span className="h-2.5 w-2.5 rounded-full bg-[#E8B23F]/70" />
-        <span className="h-2.5 w-2.5 rounded-full bg-[#5FAE6B]/70" />
-        <span className="ml-3 hidden min-w-0 flex-1 truncate rounded-full bg-white px-3 py-1 font-mono text-[11px] text-[#17130F]/50 sm:block">
+    <figure className={`overflow-hidden rounded-[16px] border-[1.5px] border-nx-ink bg-white shadow-[7px_7px_0_#0B1026] ${className}`}>
+      <div className="flex items-center gap-2 border-b-[1.5px] border-nx-ink bg-nx-gold px-3.5 py-2" aria-hidden="true">
+        <span className="h-2.5 w-2.5 rounded-full border border-nx-ink bg-white" />
+        <span className="h-2.5 w-2.5 rounded-full border border-nx-ink bg-white" />
+        <span className="h-2.5 w-2.5 rounded-full border border-nx-ink bg-white" />
+        <span className="ml-3 hidden min-w-0 flex-1 truncate rounded-md border border-nx-ink bg-white px-3 py-0.5 text-[11.5px] font-semibold text-nx-ink/70 sm:block">
           {new URL(SITE_URL).host}{s.path}
         </span>
       </div>

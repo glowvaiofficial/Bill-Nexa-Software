@@ -48,28 +48,28 @@ export default function StaffLoginPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#F3EEE4] flex items-center justify-center p-6 font-sans text-[#17130F]">
-      <div className="w-full max-w-sm rounded-3xl border border-black/10 bg-white p-8 space-y-7">
+    <main className="nx-site nx-gridbg min-h-screen flex items-center justify-center p-6 text-nx-ink">
+      <div className="nx-card w-full max-w-sm p-8 space-y-7">
         <div className="flex flex-col items-center gap-3 text-center">
           <BrandMark size={56} />
-          <p className="font-display text-2xl">Staff sign-in</p>
-          <p className="text-sm text-gray-500">Enter your 4-digit PIN to start working.</p>
+          <p className="font-head text-2xl font-extrabold">Staff sign-in</p>
+          <p className="text-sm text-nx-ink/65">Enter your 4-digit PIN to start working.</p>
         </div>
 
         <div className="flex justify-center gap-3">
           {Array.from({ length: 4 }).map((_, i) => (
-            <span key={i} className={`h-3.5 w-3.5 rounded-full ${i < pin.length ? 'bg-[#2563EB]' : 'bg-gray-200'}`} />
+            <span key={i} className={`h-3.5 w-3.5 rounded-full border-[1.5px] border-nx-ink ${i < pin.length ? 'bg-nx-blue' : 'bg-white'}`} />
           ))}
         </div>
-        {error && <p className="text-center text-sm text-red-600">{error}</p>}
+        {error && <p className="text-center text-sm text-red-700">{error}</p>}
 
         <div className="grid grid-cols-3 gap-3">
           {['1','2','3','4','5','6','7','8','9'].map((d) => (
-            <button key={d} type="button" onClick={() => press(d)} disabled={busy} className="h-14 rounded-2xl bg-gray-100 text-xl font-bold hover:bg-gray-200 disabled:opacity-50">{d}</button>
+            <button key={d} type="button" onClick={() => press(d)} disabled={busy} className="h-14 rounded-xl border-[1.5px] border-nx-ink bg-white text-xl font-bold shadow-[3px_3px_0_#0B1026] transition-transform hover:bg-nx-blue-tint active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:opacity-50">{d}</button>
           ))}
           <span />
-          <button type="button" onClick={() => press('0')} disabled={busy} className="h-14 rounded-2xl bg-gray-100 text-xl font-bold hover:bg-gray-200 disabled:opacity-50">0</button>
-          <button type="button" onClick={() => { setPin(pin.slice(0, -1)); setError(''); }} className="h-14 rounded-2xl flex items-center justify-center text-gray-500"><Delete className="h-5 w-5" /></button>
+          <button type="button" onClick={() => press('0')} disabled={busy} className="h-14 rounded-xl border-[1.5px] border-nx-ink bg-white text-xl font-bold shadow-[3px_3px_0_#0B1026] transition-transform hover:bg-nx-blue-tint active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:opacity-50">0</button>
+          <button type="button" onClick={() => { setPin(pin.slice(0, -1)); setError(''); }} className="h-14 rounded-xl flex items-center justify-center text-nx-ink/70 hover:bg-nx-blue-tint"><Delete className="h-5 w-5" aria-label="Delete" /></button>
         </div>
       </div>
     </main>

@@ -44,7 +44,7 @@ export default function HardwarePage() {
     <PageShell>
       <PageHero
         eyebrow="Hardware"
-        title={<>Use the devices <em className="text-[#C8102E]">you already have</em>.</>}
+        title={<>Use the devices <span className="nx-mark">you already have</span>.</>}
         intro="Bill Nexa runs in the browser, so there is nothing to install. Here is what works for billing, printing, scanning and the kitchen, and what does not yet."
         artSlug="printing"
         artLabel="Thermal printer"
@@ -55,50 +55,62 @@ export default function HardwarePage() {
 
       <Band>
         <SectionTitle kicker="Devices" title="Phones, tablets, computers and screens." />
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {DEVICES.map((d) => (
-            <div key={d.title} className="rounded-3xl border border-[#17130F]/10 bg-[#FBF8F2] p-7">
-              <d.icon className="h-7 w-7 text-[#C8102E]" />
-              <p className="mt-5 font-display text-[24px] leading-tight">{d.title}</p>
-              <p className="mt-2 text-[15px] leading-relaxed text-[#17130F]/65">{d.text}</p>
-            </div>
-          ))}
+        <div className="mt-12 grid gap-5 md:grid-cols-6">
+          {DEVICES.map((d, i) => {
+            const look = [
+              { c: 'md:col-span-4 bg-nx-blue text-white', t: 'bg-nx-gold text-nx-ink', p: 'text-white/85' },
+              { c: 'md:col-span-2 bg-nx-gold-tint', t: 'bg-nx-gold text-nx-ink', p: 'text-nx-ink/75' },
+              { c: 'md:col-span-2 bg-nx-mint-tint', t: 'bg-white text-nx-ink', p: 'text-nx-ink/75' },
+              { c: 'md:col-span-4 bg-white', t: 'bg-nx-blue-tint text-nx-blue', p: 'text-nx-ink/70' },
+            ][i % 4];
+            return (
+              <div key={d.title} className={`nx-card flex min-w-0 flex-col gap-5 p-7 sm:flex-row sm:items-start md:flex-col lg:flex-row ${look.c}`}>
+                <span className={`grid h-14 w-14 shrink-0 place-items-center rounded-xl border-[1.5px] border-nx-ink ${look.t}`}><d.icon className="h-7 w-7" /></span>
+                <div>
+                  <h3 className="text-[26px] font-extrabold leading-tight">{d.title}</h3>
+                  <p className={`mt-2 max-w-[460px] text-[15.5px] leading-relaxed ${look.p}`}>{d.text}</p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </Band>
 
       <Band tone="paper">
-        <div className="grid gap-12 lg:grid-cols-2">
-          <div>
-            <Printer className="h-8 w-8 text-[#C8102E]" />
-            <SectionTitle kicker="Printers" title="Thermal printers that work." />
-            <ul className="mt-8 space-y-3">
+        <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr]">
+          <div className="nx-card p-8 md:p-10">
+            <span className="grid h-12 w-12 place-items-center rounded-xl border-[1.5px] border-nx-ink bg-nx-blue text-white"><Printer className="h-6 w-6" /></span>
+            <div className="mt-5"><SectionTitle kicker="Printers" title="Thermal printers that work." /></div>
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
               {PRINTERS.map((p) => (
-                <li key={p} className="flex gap-3 text-[16px] leading-snug"><Check className="mt-1 h-4 w-4 shrink-0 text-[#C8102E]" />{p}</li>
+                <li key={p} className="flex gap-3 rounded-xl border border-nx-line bg-nx-canvas p-4 text-[15px] leading-snug"><span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md border-[1.5px] border-nx-ink bg-nx-mint"><Check className="h-3 w-3" strokeWidth={3} /></span>{p}</li>
               ))}
             </ul>
-            <Link href="/printing" className="mt-8 inline-block text-[15px] text-[#C8102E] underline underline-offset-4">Step-by-step printer setup</Link>
+            <Link href="/printing" className="mt-8 inline-block text-[15px] font-bold text-nx-blue underline decoration-nx-gold decoration-[3px] underline-offset-[6px]">Step-by-step printer setup</Link>
           </div>
-          <div>
-            <ScanBarcode className="h-8 w-8 text-[#C8102E]" />
-            <SectionTitle kicker="Scanners" title="Barcode scanners that type." />
-            <p className="mt-6 text-[17px] leading-[1.6] text-[#17130F]/75">USB and Bluetooth scanners in keyboard mode work with the scan box on the billing screen. Scan a product and it is added to the bill.</p>
-            <p className="mt-4 text-[15px] text-[#17130F]/60">Products are set up under Retail Products, each with its barcode.</p>
+          <div className="nx-card nx-dark relative overflow-hidden p-8 md:p-10">
+            <span className="grid h-12 w-12 place-items-center rounded-xl border-[1.5px] border-nx-ink bg-nx-gold text-nx-ink"><ScanBarcode className="h-6 w-6" /></span>
+            <div className="mt-5"><SectionTitle kicker="Scanners" title="Barcode scanners that type." /></div>
+            <p className="mt-6 text-[17px] leading-[1.6] text-white/85">USB and Bluetooth scanners in keyboard mode work with the scan box on the billing screen. Scan a product and it is added to the bill.</p>
+            <p className="mt-4 text-[15px] text-white/70">Products are set up under Retail Products, each with its barcode.</p>
           </div>
         </div>
       </Band>
 
       <Band>
-        <SectionTitle kicker="Not supported yet" title="So you do not buy the wrong thing." />
-        <div className="mt-10 grid gap-4 md:grid-cols-2">
-          {NOT_YET.map((n) => (
-            <div key={n.t} className="flex gap-4 rounded-3xl border border-[#17130F]/10 bg-white p-6">
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#17130F]/8 text-[#17130F]/60"><X className="h-4 w-4" /></span>
-              <div>
-                <p className="font-display text-[22px] leading-tight">{n.t}</p>
-                <p className="mt-1.5 text-[15px] leading-relaxed text-[#17130F]/65">{n.d}</p>
+        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+          <div className="lg:sticky lg:top-32 lg:self-start"><SectionTitle kicker="Not supported yet" title="So you do not buy the wrong thing." /></div>
+          <div className="grid gap-4">
+            {NOT_YET.map((n) => (
+              <div key={n.t} className="nx-card flex gap-4 p-6">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border-[1.5px] border-nx-ink bg-nx-coral-tint text-nx-ink"><X className="h-5 w-5" strokeWidth={3} /></span>
+                <div>
+                  <h3 className="text-[22px] font-bold leading-tight">{n.t}</h3>
+                  <p className="mt-1.5 text-[15px] leading-relaxed text-nx-ink/70">{n.d}</p>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </Band>
 

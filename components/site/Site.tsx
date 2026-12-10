@@ -3,42 +3,39 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X, ArrowUpRight, Phone } from 'lucide-react';
+import { Menu, X, ArrowRight, Phone, MessageCircle } from 'lucide-react';
 import { SITE } from './siteConfig';
 import { DesktopNav, MobileNav } from './MegaNav';
-import { INDUSTRIES, FEATURES } from '@/lib/marketing/catalog';
+import { INDUSTRIES, FEATURES, PLAN } from '@/lib/marketing/catalog';
 
-// Text wordmark badge, used everywhere the old hfc_red_logo.png image was — that image had "HFC"
-// baked into the picture itself, not editable text, so it couldn't be renamed. This renders the
-// same circular badge treatment with "BN" in the site's own display face instead of an image file.
+// The Bill Nexa mark: a rounded square holding an "N" drawn as one connected line, with a gold node at its top corner.
 export function BrandMark({ size = 40 }: { size?: number }) {
   return (
-    <span
-      className="relative flex shrink-0 items-center justify-center rounded-full bg-[#C8102E] text-white ring-1 ring-black/5"
-      style={{ width: size, height: size }}
-    >
-      <span className="font-display tracking-tight" style={{ fontSize: size * 0.42 }}>BN</span>
+    <svg width={size} height={size} viewBox="0 0 48 48" role="img" aria-label="Bill Nexa" className="shrink-0">
+      <rect x="2" y="2" width="44" height="44" rx="12" fill="#3347FF" stroke="#0B1026" strokeWidth="3" />
+      <path d="M15 33V15l18 18V15" fill="none" stroke="#fff" strokeWidth="4.6" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="33" cy="15" r="4.2" fill="#FFB81C" stroke="#0B1026" strokeWidth="2.2" />
+    </svg>
+  );
+}
+
+export function Wordmark({ className = '' }: { className?: string }) {
+  return (
+    <span className={`font-head text-[22px] font-extrabold leading-none tracking-[-0.04em] ${className}`}>
+      Bill <span className="text-nx-blue">Nexa</span>
     </span>
   );
 }
 
-const NAV = [
-  { href: '/features', label: 'Features' },
-  { href: '/printing', label: 'Printing' },
-  { href: '/pricing', label: 'Pricing' },
-  { href: '/about', label: 'About' },
-];
-
-// `tone` is accepted for backward compatibility with existing call sites but no longer changes
-// anything — every section of the site is a bright/light background now, so the header never
-// needs a dark variant to sit on top of a dark hero.
+// `tone` is accepted so existing call sites keep working; the header is the same on every page.
 export function SiteHeader({ tone }: { tone?: "light" | "dark" }) {
+  void tone;
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -47,52 +44,40 @@ export function SiteHeader({ tone }: { tone?: "light" | "dark" }) {
   useEffect(() => setOpen(false), [pathname]);
 
   return (
-    <header className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${scrolled ? "bg-[#F3EEE4]/95 backdrop-blur-md border-b border-[#17130F]/10" : "bg-[#F3EEE4]/80 backdrop-blur-sm"}`}>
-      <div className="mx-auto max-w-[1320px] px-6 lg:px-12 h-[76px] flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-3">
-          <BrandMark size={40} />
-          <span className="text-[#17130F] leading-none">
-            <span className="block font-display text-[21px] tracking-tight">{SITE.name}</span>
-            <span className="mt-1 block font-mono text-[9.5px] uppercase tracking-[0.22em] text-[#17130F]/55">Restaurant POS</span>
-          </span>
-        </Link>
-
-        <DesktopNav />
-
-        <div className="hidden lg:flex items-center gap-7">
-          <Link href={SITE.appUrl} className="text-[14px] text-[#17130F] opacity-80 hover:opacity-100">Sign in</Link>
-          <Link href={SITE.registerUrl} className="group inline-flex items-center gap-2 rounded-full bg-[#C8102E] pl-5 pr-2 py-2 text-[14px] text-white hover:bg-[#A50D24] transition-colors">
-            Start free
-            <span className="grid place-items-center w-7 h-7 rounded-full bg-white text-[#C8102E] group-hover:rotate-45 transition-transform"><ArrowUpRight className="w-4 h-4" /></span>
-          </Link>
-        </div>
-
-        <button type="button" onClick={() => setOpen(!open)} className="lg:hidden text-[#17130F] p-2" aria-label="Toggle menu">
-          {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
+    <div className="fixed inset-x-0 top-0 z-50">
+      <div className="nx-dark flex h-9 items-center justify-center gap-3 px-4 text-[12.5px] font-semibold">
+        <span className="hidden h-1.5 w-1.5 rounded-full bg-nx-gold sm:inline-block" />
+        <span className="truncate"><span className="text-nx-gold">{PLAN.trialDays} days free</span> for every feature · no card · ₹{PLAN.monthly}/month after</span>
+        <Link href={SITE.registerUrl} className="hidden items-center gap-1 text-white underline underline-offset-4 hover:text-nx-gold sm:inline-flex">Start now <ArrowRight className="h-3.5 w-3.5" /></Link>
       </div>
+      <header className={`border-b-[1.5px] border-nx-ink bg-white/95 backdrop-blur-md transition-shadow ${scrolled ? 'shadow-[0_6px_0_-2px_rgba(11,16,38,0.08)]' : ''}`}>
+        <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between gap-6 px-5 lg:px-10">
+          <Link href="/" className="flex items-center gap-2.5" aria-label="Bill Nexa home">
+            <BrandMark size={38} />
+            <Wordmark />
+          </Link>
 
-      {open && (
-        <div className="lg:hidden max-h-[calc(100vh-76px)] overflow-y-auto bg-[#F3EEE4] border-t border-[#17130F]/10 px-6 py-6">
-          <MobileNav onNavigate={() => setOpen(false)} />
+          <DesktopNav />
+
+          <div className="hidden items-center gap-3 lg:flex">
+            <Link href={SITE.appUrl} className="rounded-lg px-3 py-2 text-[14.5px] font-semibold text-nx-ink hover:bg-nx-blue-tint">Sign in</Link>
+            <Link href={SITE.registerUrl} className="nx-btn nx-btn-primary nx-btn-sm">Start free <ArrowRight className="h-4 w-4" /></Link>
+          </div>
+
+          <button type="button" onClick={() => setOpen(!open)} className="grid h-10 w-10 place-items-center rounded-lg border-[1.5px] border-nx-ink bg-white lg:hidden" aria-label="Toggle menu" aria-expanded={open}>
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
-      )}
-    </header>
+
+        {open && (
+          <div className="max-h-[calc(100vh-104px)] overflow-y-auto border-t-[1.5px] border-nx-ink bg-white px-5 py-5 lg:hidden">
+            <MobileNav onNavigate={() => setOpen(false)} />
+          </div>
+        )}
+      </header>
+    </div>
   );
 }
-
-// Real section anchors on /features — kept in one place so this list can never link to an id
-// that doesn't actually exist on that page.
-const SERVICES = [
-  { id: 'billing', label: 'Counter billing' },
-  { id: 'kitchen', label: 'Kitchen & KOT' },
-  { id: 'qr', label: 'Table QR ordering' },
-  { id: 'menu', label: 'Menu & AI photo import' },
-  { id: 'stock', label: 'Stock & raw materials' },
-  { id: 'money', label: 'Cash, khata & expenses' },
-  { id: 'reports', label: 'Sales reports & exports' },
-  { id: 'safety', label: 'Your data, safely' },
-];
 
 const PAGES = [
   { href: '/features', label: 'Features' },
@@ -113,69 +98,69 @@ const PAGES = [
   { href: SITE.appUrl, label: 'Sign in' },
 ];
 
-export function SiteFooter() {
+export function SiteFooter({ cta = true }: { cta?: boolean }) {
+  const col = 'font-head text-[15px] font-bold text-nx-gold';
+  const link = 'text-[14.5px] text-white/75 transition-colors hover:text-white hover:underline underline-offset-4';
   return (
-    <footer className="w-full bg-gradient-to-br from-[#C8102E] via-[#E8553F] to-[#C8102E] text-white">
-      <div className="mx-auto max-w-[1320px] px-6 lg:px-12 pt-24 pb-10">
-        <p className="font-display text-[clamp(40px,7vw,104px)] leading-[0.95] tracking-tight">
-          Your growth, <em className="text-[#17130F]">our</em> responsibility.
-        </p>
+    <footer className="nx-dark relative mt-8 overflow-hidden">
+      <div className="mx-auto max-w-[1280px] px-5 pt-20 lg:px-10">
+        {/* call to action */}
+        {cta && <div className="nx-blue-bg nx-gridbg-dark relative -mb-2 flex flex-col items-start justify-between gap-8 rounded-[24px] border-[1.5px] border-white/80 p-8 shadow-[8px_8px_0_#FFB81C] md:flex-row md:items-center md:p-12">
+          <div>
+            <p className="font-head text-[clamp(30px,4vw,52px)] font-extrabold leading-[1] tracking-[-0.04em]">Your first bill is <span className="text-nx-gold">seven days free</span>.</p>
+            <p className="mt-3 max-w-[520px] text-[16px] text-white/80">No card. No installation. Sign in with Google and load your menu from a photo.</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link href={SITE.registerUrl} className="nx-btn nx-btn-gold">Start free <ArrowRight className="h-4 w-4" /></Link>
+            <Link href="/demo" className="nx-btn nx-btn-light">Book a demo</Link>
+          </div>
+        </div>}
 
-        <div className="mt-16 grid gap-10 border-t border-white/25 pt-12 sm:grid-cols-2 lg:grid-cols-12">
-          <div className="lg:col-span-4 space-y-4">
+        <div className={`${cta ? 'mt-16' : 'mt-0'} grid gap-12 sm:grid-cols-2 lg:grid-cols-12`}>
+          <div className="space-y-5 lg:col-span-4">
             <div className="flex items-center gap-3">
               <BrandMark size={44} />
-              <span className="font-display text-xl tracking-tight">{SITE.name}<sup className="ml-0.5 text-[11px] align-super">™</sup></span>
+              <span className="font-head text-[24px] font-extrabold tracking-[-0.04em]">Bill <span className="text-nx-gold">Nexa</span><sup className="ml-0.5 align-super text-[10px] font-semibold text-white/60">™</sup></span>
             </div>
-            <p className="max-w-sm text-[15px] leading-relaxed text-white/80">
+            <p className="max-w-sm text-[15px] leading-relaxed text-white/70">
               Billing, kitchen tickets, table ordering, stock and money tracking for food outlets across India. {SITE.budgetLine}
             </p>
-          </div>
-
-          <div className="lg:col-span-2 space-y-4">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/60">Pages</p>
-            <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-[15px] lg:grid-cols-1">
-              {PAGES.map((p) => (
-                <li key={p.label}><Link href={p.href} className="text-white/85 hover:text-[#17130F] transition-colors">{p.label}</Link></li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="lg:col-span-3 space-y-4">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/60">Industries</p>
-            <ul className="space-y-2.5 text-[15px]">
-              {INDUSTRIES.slice(0, 7).map((i) => (
-                <li key={i.slug}><Link href={`/industries/${i.slug}`} className="text-white/85 hover:text-[#17130F] transition-colors">{i.name}</Link></li>
-              ))}
-              <li><Link href="/industries" className="text-white/85 underline underline-offset-4 hover:text-[#17130F]">All industries</Link></li>
-            </ul>
-            <p className="pt-4 font-mono text-[11px] uppercase tracking-[0.2em] text-white/60">Features</p>
-            <ul className="space-y-2.5 text-[15px]">
-              {FEATURES.slice(0, 7).map((f) => (
-                <li key={f.slug}><Link href={`/features/${f.slug}`} className="text-white/85 hover:text-[#17130F] transition-colors">{f.name}</Link></li>
-              ))}
-              <li><Link href="/features" className="text-white/85 underline underline-offset-4 hover:text-[#17130F]">All features</Link></li>
-            </ul>
-          </div>
-
-          <div className="lg:col-span-3 space-y-6">
-            <div className="space-y-3">
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/60">Talk to us</p>
-              <a href={SITE.phoneTel} className="flex items-center gap-2 text-[15px] text-white/85 hover:text-[#17130F] transition-colors"><Phone className="w-4 h-4" />{SITE.phoneDisplay}</a>
-              <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="block text-[15px] text-white/85 hover:text-[#17130F] transition-colors">WhatsApp support →</a>
+            <div className="flex flex-wrap gap-3 pt-1">
+              <a href={SITE.phoneTel} className="nx-chip"><Phone className="h-4 w-4" />{SITE.phoneDisplay}</a>
+              <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="nx-chip"><MessageCircle className="h-4 w-4 text-nx-mint" />WhatsApp</a>
             </div>
-            {SITE.fssai && (
-              <div className="space-y-1.5 text-[13px] text-white/60">
-                <p className="font-mono text-[11px] uppercase tracking-[0.2em]">FSSAI</p>
-                <p>{SITE.fssai}</p>
-              </div>
-            )}
+            {SITE.fssai && <p className="text-[13px] text-white/55">FSSAI {SITE.fssai}</p>}
+          </div>
+
+          <div className="space-y-4 lg:col-span-3">
+            <p className={col}>Explore</p>
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5">
+              {PAGES.map((p) => <li key={p.label}><Link href={p.href} className={link}>{p.label}</Link></li>)}
+            </ul>
+          </div>
+
+          <div className="space-y-4 lg:col-span-2">
+            <p className={col}>Industries</p>
+            <ul className="space-y-2.5">
+              {INDUSTRIES.slice(0, 7).map((i) => <li key={i.slug}><Link href={`/industries/${i.slug}`} className={link}>{i.name}</Link></li>)}
+              <li><Link href="/industries" className="text-[14.5px] font-semibold text-nx-gold hover:underline">All industries →</Link></li>
+            </ul>
+          </div>
+
+          <div className="space-y-4 lg:col-span-3">
+            <p className={col}>Features</p>
+            <ul className="space-y-2.5">
+              {FEATURES.slice(0, 7).map((f) => <li key={f.slug}><Link href={`/features/${f.slug}`} className={link}>{f.name}</Link></li>)}
+              <li><Link href="/features" className="text-[14.5px] font-semibold text-nx-gold hover:underline">All features →</Link></li>
+            </ul>
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-2 border-t border-white/25 pt-6 text-[12px] text-white/65 md:flex-row md:justify-between">
+        <p aria-hidden="true" className="nx-stroke-text mt-16 select-none text-center font-head text-[clamp(64px,17vw,250px)] font-extrabold leading-[0.8] tracking-[-0.06em]">BILL NEXA</p>
+
+        <div className="flex flex-col gap-3 border-t border-white/15 py-6 text-[12.5px] text-white/60 md:flex-row md:justify-between">
           <p>{SITE.name}™ is a trademark of {SITE.company}. © {new Date().getFullYear()} {SITE.company}. All rights reserved.</p>
-          <p className="flex gap-5"><Link href="/privacy" className="hover:text-white">Privacy</Link><Link href="/terms" className="hover:text-white">Terms</Link><Link href="/refund-policy" className="hover:text-white">Refunds</Link><span>Made in India</span></p>
+          <p className="flex flex-wrap gap-5"><Link href="/privacy" className="hover:text-white">Privacy</Link><Link href="/terms" className="hover:text-white">Terms</Link><Link href="/refund-policy" className="hover:text-white">Refunds</Link><span>Made in India</span></p>
         </div>
       </div>
     </footer>
@@ -184,35 +169,30 @@ export function SiteFooter() {
 
 export function PrimaryCTA({ children = 'Start free', href = SITE.registerUrl }: { children?: React.ReactNode; href?: string }) {
   return (
-    <Link href={href} className="group inline-flex items-center gap-3 rounded-full bg-[#C8102E] pl-7 pr-2 py-2 text-[15px] font-medium text-white hover:bg-[#A50D24] transition-colors">
+    <Link href={href} className="nx-btn nx-btn-primary">
       {children}
-      <span className="grid place-items-center w-9 h-9 rounded-full bg-white text-[#C8102E] group-hover:rotate-45 transition-transform"><ArrowUpRight className="w-4 h-4" /></span>
+      <ArrowRight className="h-4 w-4" />
     </Link>
   );
 }
 
 export function GhostCTA({ children, href }: { children: React.ReactNode; href: string }) {
   return (
-    <Link href={href} className="group inline-flex items-center gap-2 border-b border-[#17130F] pb-1 text-[15px] text-[#17130F] hover:text-[#C8102E] hover:border-[#C8102E] transition-colors">
-      {children} <ArrowUpRight className="w-4 h-4" />
+    <Link href={href} className="group inline-flex items-center gap-2 text-[15px] font-bold text-nx-ink underline decoration-nx-gold decoration-[3px] underline-offset-[6px] transition-colors hover:text-nx-blue">
+      {children} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
     </Link>
   );
 }
 
 export function Eyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="flex items-center gap-3 font-mono text-[11.5px] uppercase tracking-[0.2em] text-[#17130F]/60">
-      <span className="h-px w-10 bg-[#C8102E]" />
-      {children}
-    </p>
-  );
+  return <p className="nx-kicker">{children}</p>;
 }
 
 export function SectionNumber({ n, label }: { n: string; label: string }) {
   return (
-    <div className="flex items-baseline gap-4 border-t border-[#17130F]/20 pt-4 font-mono text-[11.5px] uppercase tracking-[0.2em] text-[#17130F]/60">
-      <span className="text-[#C8102E]">{n}</span>
-      <span>{label}</span>
+    <div className="flex items-center gap-3 border-b-[1.5px] border-nx-ink pb-3">
+      <span className="grid h-8 min-w-8 place-items-center rounded-lg bg-nx-ink px-1.5 font-head text-[13px] font-bold text-nx-gold">{n}</span>
+      <span className="font-head text-[17px] font-bold tracking-[-0.02em]">{label}</span>
     </div>
   );
 }
@@ -224,10 +204,10 @@ export function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Chat with ${SITE.name} on WhatsApp`}
-      className="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2 rounded-full bg-[#16A34A] pl-4 pr-5 py-3 text-[13px] font-semibold text-white shadow-[0_18px_40px_-12px_rgba(22,163,74,0.7)] hover:bg-[#15803D] transition-colors"
+      className="nx-btn fixed bottom-5 right-5 z-50 !gap-2 !bg-nx-mint !px-4 !py-3 !text-[14px] text-nx-ink sm:bottom-6 sm:right-6"
     >
-      <span className="h-2 w-2 rounded-full bg-white animate-pulse" />
-      WhatsApp us
+      <MessageCircle className="h-5 w-5" />
+      <span className="hidden sm:inline">WhatsApp us</span>
     </a>
   );
 }

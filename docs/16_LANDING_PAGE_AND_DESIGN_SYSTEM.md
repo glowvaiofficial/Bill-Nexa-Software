@@ -6,7 +6,7 @@ This document covers the public marketing website: its pages, sections, design s
 
 ## 1. Purpose
 
-The marketing site introduces HFC Billing to restaurant, café and food-outlet owners, explains what the product does, shows how printing works, lists plans, and sends visitors to sign up or contact HFC. It is public: nothing on it requires sign-in.
+The marketing site introduces Bill Nexa to restaurant, café and food-outlet owners, explains what the product does, shows how printing works, lists plans, and sends visitors to sign up or contact Glowvai. It is public: nothing on it requires sign-in.
 
 ## 2. Pages
 
@@ -16,7 +16,7 @@ The marketing site introduces HFC Billing to restaurant, café and food-outlet o
 | `/features` | [app/features/page.tsx](../app/features/page.tsx) | Modules in detail |
 | `/printing` | [app/printing/page.tsx](../app/printing/page.tsx) | Thermal printer setup and what to check before buying a printer |
 | `/pricing` | [app/pricing/page.tsx](../app/pricing/page.tsx) | Plans with a monthly and yearly toggle (placeholder prices, see section 6) |
-| `/about` | [app/about/page.tsx](../app/about/page.tsx) | HFC Consultancy Services and the values |
+| `/about` | [app/about/page.tsx](../app/about/page.tsx) | Glowvai and the values |
 | `/contact` | [app/contact/page.tsx](../app/contact/page.tsx) | Contact form that opens WhatsApp with the details filled in |
 
 Every public page must be listed in `PUBLIC_ROUTES` in [components/layout/AppShell.tsx](../components/layout/AppShell.tsx). A page missing from that list sends signed-out visitors to `/login`.
@@ -25,36 +25,41 @@ Other public routes that belong to the product, not the marketing site: `/login`
 
 ## 3. Shared Components
 
-[components/site/Site.tsx](../components/site/Site.tsx) provides:
-- `SiteHeader`: fixed header, transparent over the hero and solid after scrolling, with a mobile menu.
-- `SiteFooter`: company block, phone and WhatsApp buttons, link columns, the FSSAI number when one is set, and the copyright line.
-- `PrimaryCTA`, `GhostCTA`: pill buttons.
-- `Eyebrow`: the small red label above section headings.
-- Floating WhatsApp button on public pages.
+All in [components/site/](../components/site/):
+- `Site.tsx`: `SiteHeader` (announcement bar + header with a mega-menu, mobile drawer), `SiteFooter` (call-to-action card, link columns, outlined wordmark; `cta={false}` hides the card), `BrandMark` / `Wordmark` (the logo is an SVG, not an image), `PrimaryCTA`, `GhostCTA`, `Eyebrow`, `SectionNumber`, floating WhatsApp button.
+- `MegaNav.tsx`: desktop panels and mobile accordion, fed by `MEGA_MENU` in `lib/marketing/catalog.ts`.
+- `PageShell.tsx`: `PageShell`, `PageHero`, `Band`, `SectionTitle`, `TopicCard`, `CheckList`, `FactRow`, `SplitSection`, `FAQList`, `ClosingCTA`, `Breadcrumbs`, `JsonLd`.
+- `Shot.tsx` (real screenshots in a browser or phone frame), `Art.tsx` (drawn fallback pictures, `iconFor`, `toneFor`), `ShowcaseTabs.tsx` (home page product tabs), `AuthShell.tsx` (sign-in, register and reset-password frame), `DemoForm.tsx`, `LegalPage.tsx`.
+- `siteConfig.ts`: company name, phone, WhatsApp link and sign-in/register URLs.
 
-[components/site/siteConfig.ts](../components/site/siteConfig.ts) holds the plain values shared by the pages: company name, tagline, phone, WhatsApp link, FSSAI (currently empty, so the footer omits it), and the CSS keyframes. The keyframes stop under reduced-motion preferences.
-
-Plain values are kept out of `Site.tsx` because it is a client module, and server-rendered pages cannot import plain values from one.
+Every public page is wrapped in `.nx-site` (set by `PageShell`), which switches headings and body text to the site's own typefaces. The app's dashboard is not affected.
 
 ## 4. Design System
 
-**Brand source:** the HFC logo at [public/hfc_red_logo.png](../public/hfc_red_logo.png) and the tagline "Your Growth, Our Responsibility. All Within Your Budget."
+**Idea:** a bright "ledger and signal" look: midnight ink, ultramarine, marigold, drawn on faint grid paper, with solid offset shadows and thick ink outlines. The mark is an "N" drawn as one connected line with a gold node.
 
-| Token | Value | Use |
+| Token (Tailwind) | Value | Use |
 |---|---|---|
-| Brand red | `#DC2626` (hover `#B91C1C`) | Primary buttons, eyebrows, highlights |
-| Charcoal | `#0B0B0F` | Hero, dark sections, footer |
-| Light red | `#F87171`, `#FCA5A5` | Accent text on dark backgrounds |
-| Ink | `#111827`, `#1F2937` | Body and headings on white |
-| Muted | `#4B5563`, `#6B7280` | Supporting text |
-| Surface | `#FAFAFA` | Alternating section backgrounds |
-| Success | `#16A34A`, `#34D399` | Checkmarks, WhatsApp button |
+| `nx-ink` | `#0B1026` | Text, borders, dark sections, hard shadows |
+| `nx-canvas` | `#F4F6FC` | Page background |
+| `nx-blue` / `nx-blue-dark` / `nx-blue-tint` | `#3347FF` / `#2231D9` / `#E6E9FF` | Primary buttons, links, highlights |
+| `nx-gold` / `nx-gold-tint` | `#FFB81C` / `#FFF0C7` | Accent, marker highlight, shadows on dark |
+| `nx-mint` / `nx-mint-tint` | `#0FB68A` / `#D5F5EA` | Success and checkmarks |
+| `nx-coral` / `nx-coral-tint` | `#FF5C5C` / `#FFE1E1` | Errors and "before" lists |
+| `nx-line` | `#D9DDF0` | Hairline borders |
 
-**Type:** Plus Jakarta Sans for all text. Headings are `font-black` with tight tracking.
+Contrast rules: white text only on `nx-blue` or `nx-ink`; ink text on gold, mint and the tints.
 
-**Layout:** content sits in `max-w-7xl` containers, with `px-5` on mobile and `px-8` on desktop. Sections use `py-24` to `py-28`.
+**Type:** Bricolage Grotesque (`font-head`, headings, extra-bold, tight tracking) and Instrument Sans (`font-body`, reading text). Both load in `app/layout.tsx`. The app keeps its own fonts.
 
-**Motion:** a soft floating animation on hero mockups, a fade-and-rise on load, and a glow. All of it stops under `prefers-reduced-motion`.
+**Shapes and motifs** (classes in the `nx-*` block at the end of [app/globals.css](../app/globals.css)):
+- `nx-card`, `nx-card-hover`, `nx-flat`: 1.5 px ink outline and a solid offset shadow (cards), or a plain hairline card.
+- `nx-btn` with `nx-btn-primary`, `nx-btn-gold`, `nx-btn-light`, `nx-btn-sm`: rectangular buttons that press into their shadow.
+- `nx-kicker`: the small label with a diamond. `nx-mark`: the gold marker highlight on a word in a heading. `nx-chip`: the only pill-shaped element.
+- `nx-gridbg`, `nx-gridbg-dark`, `nx-dots`: grid paper backgrounds. `nx-dark`, `nx-blue-bg`: full-colour sections.
+- `nx-marquee`, `nx-rise`, `nx-pop`, `nx-bob`: motion. All of it stops under `prefers-reduced-motion`.
+
+**Layout:** content in `max-w-[1280px]`, `px-5` on mobile and `px-10` on desktop. The header is 104 px tall (36 px announcement bar plus 68 px bar), so page heroes start at about 132 px.
 
 ## 5. Content Rules
 
@@ -95,20 +100,16 @@ Feature lists name only features that exist. Enterprise sends visitors to WhatsA
 
 - Phone and WhatsApp: set in `components/site/siteConfig.ts`. Confirm that this is the sales line you want (see [43](43_OPEN_ITEMS.md)).
 - FSSAI: not set. The footer shows it only when a value is configured.
-- Company: HFC Consultancy Services.
+- Company: Glowvai.
 
-## 8. Legacy Files
-
-The earlier landing page used the components in `components/landing/`. The current pages do not import them. Those files are unused and should be deleted, along with `components/providers/` if nothing else uses it.
-
-## 9. Adding a Page
+## 8. Adding a Page
 
 1. Create `app/<route>/page.tsx` as a server component. Add `export const metadata` for the title and description.
-2. Import `SiteHeader`, `SiteFooter`, `SITE` and `siteStyles` from `components/site/`, and place `<style dangerouslySetInnerHTML={{ __html: siteStyles }} />` at the top.
+2. Wrap the content in `PageShell` from `components/site/PageShell.tsx` (it adds the header, footer, WhatsApp button and the `.nx-site` styling).
 3. Add the route to `PUBLIC_ROUTES` in `AppShell.tsx`.
-4. Add a link in `NAV` (in `Site.tsx`) for the header, and in the footer if it belongs there.
+4. Add a link in `MEGA_MENU` (`lib/marketing/catalog.ts`) for the header, and in the footer (`Site.tsx`) if it belongs there.
 5. Add a row to the page table in this document.
 
-## 10. Verification
+## 9. Verification
 
 Each marketing route returns HTTP 200 on the production server and renders without sign-in. Checked with `next build` and `next start`. A visual review on a phone and a desktop is still required, because the build cannot check layout or colour.

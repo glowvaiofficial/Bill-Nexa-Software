@@ -35,11 +35,11 @@ export function DemoForm({ businesses, interests, whatsappNumber }: { businesses
     window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
   };
 
-  const field = 'mt-2 w-full rounded-2xl border border-[#17130F]/15 bg-white px-4 py-3 text-[16px] text-[#17130F] outline-none focus:border-[#C8102E]';
-  const label = 'block text-[14px] font-medium text-[#17130F]/80';
+  const field = 'mt-2 w-full rounded-xl border-[1.5px] border-nx-ink bg-white px-4 py-3 text-[16px] text-nx-ink outline-none transition-shadow focus:shadow-[3px_3px_0_#3347FF]';
+  const label = 'block text-[14px] font-bold text-nx-ink';
 
   return (
-    <form onSubmit={submit} className="space-y-5 rounded-[28px] border border-[#17130F]/10 bg-[#FBF8F2] p-6 sm:p-8" noValidate>
+    <form onSubmit={submit} className="nx-card space-y-5 p-6 sm:p-8" noValidate>
       <div className="grid gap-5 sm:grid-cols-2">
         <label className={label}>Your name<input value={name} onChange={(e) => setName(e.target.value)} className={field} autoComplete="name" required /></label>
         <label className={label}>Mobile number<input value={phone} onChange={(e) => setPhone(e.target.value)} className={field} inputMode="numeric" autoComplete="tel" placeholder="10 digits" required /></label>
@@ -66,18 +66,18 @@ export function DemoForm({ businesses, interests, whatsappNumber }: { businesses
               type="button"
               aria-pressed={picked.includes(i)}
               onClick={() => toggle(i)}
-              className={`rounded-full border px-4 py-2 text-[14px] transition-colors ${picked.includes(i) ? 'border-[#C8102E] bg-[#C8102E] text-white' : 'border-[#17130F]/20 bg-white hover:border-[#C8102E]'}`}
+              className={`rounded-full border-[1.5px] border-nx-ink px-4 py-2 text-[14px] font-semibold transition-colors ${picked.includes(i) ? 'bg-nx-blue text-white' : 'bg-white hover:bg-nx-gold-tint'}`}
             >
               {i}
             </button>
           ))}
         </div>
       </fieldset>
-      {error && <p role="alert" className="rounded-2xl border border-red-300 bg-red-50 px-4 py-3 text-[14px] text-red-800">{error}</p>}
-      <button type="submit" className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#C8102E] px-7 py-4 text-[15px] font-medium text-white hover:bg-[#A50D24]">
+      {error && <p role="alert" className="rounded-xl border-[1.5px] border-nx-ink bg-nx-coral-tint px-4 py-3 text-[14px] font-semibold text-nx-ink">{error}</p>}
+      <button type="submit" className="nx-btn nx-btn-primary w-full">
         <MessageCircle className="h-5 w-5" /> Send on WhatsApp
       </button>
-      <p className="text-[13px] leading-relaxed text-[#17130F]/55">This opens WhatsApp with your details written in a message to our team. Nothing is sent until you press send, and nothing is stored on this website.</p>
+      <p className="text-[13px] leading-relaxed text-nx-ink/60">This opens WhatsApp with your details written in a message to our team. Nothing is sent until you press send, and nothing is stored on this website.</p>
     </form>
   );
 }

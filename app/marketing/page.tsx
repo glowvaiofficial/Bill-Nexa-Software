@@ -46,12 +46,12 @@ export default function MarketingPage() {
   const toggle = (c: any) => updateDoc(doc(db, 'coupons', c.id), { active: !c.active });
   const remove = (c: any) => { if (confirm(`Delete ${c.code}?`)) deleteDoc(doc(db, 'coupons', c.id)); };
 
-  const field = 'w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-[#C8102E] focus:outline-none';
+  const field = 'w-full rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-nx-blue focus:outline-none';
 
   return (
     <div className="space-y-6 font-sans text-[#111827]">
-      <div className="rounded-2xl border border-[#C8102E]/30 bg-[#C8102E]/5 p-5 space-y-2">
-        <p className="text-[11px] font-bold uppercase tracking-wide text-[#C8102E]">Your online ordering link</p>
+      <div className="rounded-2xl border border-nx-blue/30 bg-nx-blue/5 p-5 space-y-2">
+        <p className="text-[11px] font-bold uppercase tracking-wide text-nx-blue">Your online ordering link</p>
         <p className="text-sm text-gray-700">Share this with customers. They can browse your menu and order for pick up or delivery.</p>
         <div className="flex flex-wrap items-center gap-3">
           <code className="rounded-lg bg-white px-3 py-2 text-xs break-all">{typeof window !== 'undefined' && dataOwnerId ? `${window.location.origin}/order/${dataOwnerId}` : 'Loading…'}</code>
@@ -97,7 +97,7 @@ export default function MarketingPage() {
               {coupons.map((c) => (
                 <li key={c.id} className="flex items-center justify-between gap-4 py-3">
                   <div>
-                    <p className="flex items-center gap-2 font-mono font-bold"><Tag className="h-4 w-4 text-[#C8102E]" />{c.code}</p>
+                    <p className="flex items-center gap-2 font-body font-bold font-bold"><Tag className="h-4 w-4 text-nx-blue" />{c.code}</p>
                     <p className="text-xs text-gray-500">
                       {c.type === 'percent' ? `${c.value}% off` : `₹${c.value} off`}
                       {c.min_order ? ` · min ₹${c.min_order}` : ''}
