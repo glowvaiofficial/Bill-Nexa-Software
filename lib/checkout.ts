@@ -12,13 +12,13 @@ async function authToken(): Promise<string | null> {
 }
 
 // Creates a payment for the chosen months and sends the browser to Cashfree's payment page.
-export async function goToPayment(months: number): Promise<void> {
+export async function goToPayment(months: number, test = false): Promise<void> {
   const token = await authToken();
   if (!token) throw new Error('Sign in to continue.');
   const res = await fetch('/api/billing/pay', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-    body: JSON.stringify({ months }),
+    body: JSON.stringify({ months, ...(test ? { test: true } : {}) }),
   });
   const data = await res.json().catch(() => ({}));
   if (!res.ok || !data.short_url) throw new Error(data.error || 'Could not start the payment.');

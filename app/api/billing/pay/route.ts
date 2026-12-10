@@ -5,6 +5,7 @@ import { limitRequest } from '@/lib/rateLimit';
 import { billingRateLimits } from '@/lib/rateLimits';
 import { missingOutletDetails } from '@/lib/outletProfile';
 import { createPaymentLink, MONTH_OPTIONS } from '@/lib/billingPrepaid';
+import { isAdminEmail } from '@/lib/adminAccess';
 
 export const runtime = 'nodejs';
 
@@ -33,7 +34,12 @@ export async function POST(req: NextRequest) {
   }
 
   const body = await req.json().catch(() => ({}));
-  const months = Number(body.months);
+  // A ₹1 payment to try the checkout end to end. Only the platform's own admin accounts may start one.
+  const isTest = body.test === true;
+  if (isTest && !isAdminEmail(email)) {
+    return NextResponse.json({ error: 'Not allowed.' }, { status: 403 });
+  }
+  const months = isTest ? 1 : Number(body.months);
   if (!(MONTH_OPTIONS as readonly number[]).includes(months)) {
     return NextResponse.json({ error: 'Choose 1, 3, 6 or 12 months.' }, { status: 400 });
   }
@@ -48,6 +54,7 @@ export async function POST(req: NextRequest) {
     const link = await createPaymentLink({
       ownerUid: uid,
       months,
+      testAmountPaise: isTest ? 100 : undefined,
       name: String(user.restaurant_name || ''),
       phone: String(user.phone || ''),
       email: email || String(user.email || ''),

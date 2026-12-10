@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { auth, db, collection, onSnapshot, query, where } from '@/lib/firebase';
 import { useAppState } from '@/lib/store';
 import { accessFor, fmt, paymentStatusFor, PAYMENT_LABEL, PaymentStatus } from '@/lib/billingAccess';
+import { isAdminEmail } from '@/lib/adminAccess';
 import { goToPayment, checkPaymentStatus, confirmReturnedPayment } from '@/lib/checkout';
 import { missingOutletDetails } from '@/lib/outletProfile';
 import { BillingHistory } from '@/components/settings/BillingHistory';
@@ -176,13 +177,13 @@ export default function BillingPage() {
     }
   };
 
-  const pay = async (months: number) => {
+  const pay = async (months: number, test = false) => {
     setError('');
     setNotice('');
-    setBusy(String(months));
+    setBusy(test ? 'test' : String(months));
     try {
       sessionStorage.setItem(PAY_FLAG, '1');
-      await goToPayment(months);
+      await goToPayment(months, test);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not start the payment.');
       setBusy(null);
@@ -346,7 +347,16 @@ export default function BillingPage() {
             </button>
           ))}
         </div>
-
+        {isAdminEmail(auth.currentUser?.email) && (
+          <button
+            type="button"
+            disabled={!!busy || missing.length > 0}
+            onClick={() => pay(1, true)}
+            className="cursor-pointer rounded-xl border-2 border-dashed border-amber-500 bg-amber-50 px-4 py-3 text-left text-sm font-bold text-amber-900 hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {busy === 'test' ? 'Opening Cashfree…' : 'Test payment: ₹1 (admin only, adds 1 month)'}
+          </button>
+        )}
       </section>
 
       <BillingHistory />

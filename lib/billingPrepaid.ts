@@ -46,8 +46,8 @@ export function paidPlanLabel(months: number): string {
 
 // Creates a Cashfree payment link for the period and records it as created. Cashfree sends the owner
 // back to our billing page when they finish.
-export async function createPaymentLink(args: { ownerUid: string; months: number; name: string; phone: string; email: string }) {
-  const amount = priceFor(args.months); // paise
+export async function createPaymentLink(args: { ownerUid: string; months: number; name: string; phone: string; email: string; testAmountPaise?: number }) {
+  const amount = args.testAmountPaise ?? priceFor(args.months); // paise
   const ref = `bn${Date.now().toString(36)}${args.ownerUid.slice(0, 8)}`.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
   const phone = /^[6-9]\d{9}$/.test(args.phone) ? args.phone : '';
   if (!phone) throw new Error('A valid 10-digit mobile number is needed to pay.');
@@ -55,7 +55,7 @@ export async function createPaymentLink(args: { ownerUid: string; months: number
     link_id: ref,
     link_amount: amount / 100,
     link_currency: 'INR',
-    link_purpose: `Bill Nexa: ${paidPlanLabel(args.months)}`,
+    link_purpose: args.testAmountPaise ? 'Bill Nexa: test payment' : `Bill Nexa: ${paidPlanLabel(args.months)}`,
     customer_details: { customer_name: args.name.slice(0, 80) || 'Outlet owner', customer_phone: phone, ...(args.email ? { customer_email: args.email } : {}) },
     link_partial_payments: false,
     link_notify: { send_sms: false, send_email: false },
@@ -75,6 +75,7 @@ export async function createPaymentLink(args: { ownerUid: string; months: number
     payment_link_id: link.link_id || ref,
     short_url: link.link_url,
     provider: 'cashfree',
+    ...(args.testAmountPaise ? { test: true } : {}),
     created_at: new Date().toISOString(),
   });
   await db.collection('users').doc(args.ownerUid).set({ payment_pending_ref: ref }, { merge: true });
