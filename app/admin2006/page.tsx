@@ -36,6 +36,7 @@ import { logAdminAction } from '@/lib/platform';
 import { ActivityCalendar } from '@/components/admin/ActivityCalendar';
 import { csvLine } from '@/lib/salesReport';
 import { firebaseIdentityKind } from '@/lib/firebaseIdentity';
+import { isAdminEmail } from '@/lib/adminAccess';
 
 // Subscription values for one outlet at one moment. Used by the memo below.
 function computeSub(acc: OutletAccount, now: Date) {
@@ -119,6 +120,7 @@ export default function Admin2006Page() {
   const [isSuperAdmin, setIsSuperAdmin] = useState(false);
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [signInError, setSignInError] = useState('');
+  const [denied, setDenied] = useState(false);
   const isUnlocked = isSuperAdmin;
 
   // Active Admin Sidebar Tab State
@@ -168,7 +170,8 @@ export default function Admin2006Page() {
           });
           if (identity !== 'google_owner') {
             setIsSuperAdmin(false);
-            setSignInError('Use a verified Google account to access the admin panel.');
+            setDenied(true);
+            signOut(auth).catch(() => {});
             setCheckingAuth(false);
             return;
           }
@@ -176,10 +179,7 @@ export default function Admin2006Page() {
           const userDocRef = doc(db, 'users', user.uid);
           const snap = await getDoc(userDocRef);
           
-          const isOwnerEmail = user.email && [
-            'sathveek12345@gmail.com', 
-            'signalglowtrader@gmail.com'
-          ].includes(user.email.toLowerCase());
+          const isOwnerEmail = isAdminEmail(user.email);
 
           if (isOwnerEmail && (!snap.exists() || !snap.data()?.is_super_admin)) {
             await setDoc(userDocRef, { 
@@ -192,7 +192,9 @@ export default function Admin2006Page() {
             }, { merge: true });
             setIsSuperAdmin(true);
           } else {
-            setIsSuperAdmin(snap.exists() && snap.data()?.is_super_admin === true);
+            const allowed = snap.exists() && snap.data()?.is_super_admin === true;
+            setIsSuperAdmin(allowed);
+            if (!allowed) { setDenied(true); signOut(auth).catch(() => {}); }
           }
         } catch (e) {
           console.error('Super admin check error:', e);
@@ -872,17 +874,27 @@ export default function Admin2006Page() {
     );
   }
 
+  // A signed-in account that is not an admin is signed out at once and sees an ordinary "not found" page,
+  // so nobody learns what lives at this address.
+  if (!isUnlocked && (authUser || denied)) {
+    return (
+      <div className="min-h-screen bg-white text-[#0B1026] flex flex-col items-center justify-center p-6 text-center font-sans">
+        <h1 className="text-6xl font-bold tracking-tight">404</h1>
+        <p className="mt-3 text-sm text-gray-600">This page could not be found.</p>
+        <a href="/" className="mt-6 text-sm font-semibold text-[#3347FF] hover:underline">Go to the home page</a>
+      </div>
+    );
+  }
+
   if (!isUnlocked) {
     return (
       <div className="nx-app nx-admin nx-gridbg-dark min-h-screen font-sans flex flex-col justify-center items-center p-4 select-none">
         <div className="max-w-md w-full bg-white text-nx-ink border-2 border-[#2A3470] rounded-[28px] p-8 shadow-[0_8px_0_#05081A,0_24px_60px_rgba(0,0,0,0.5)] space-y-6 text-center">
           <div className="mx-auto w-fit"><BrandMark size={60} /></div>
           <div className="space-y-1.5">
-            <span className="inline-block text-[10px] font-extrabold tracking-[0.18em] uppercase bg-nx-ink text-nx-gold rounded-full px-3 py-1">Control room</span>
-            <h1 className="font-head text-3xl font-extrabold text-nx-ink tracking-tight">Bill Nexa Super Admin</h1>
-            <p className="text-xs text-gray-600 font-semibold">
-              Restricted to accounts flagged <code>is_super_admin</code> in Firestore.
-            </p>
+            <span className="inline-block text-[10px] font-extrabold tracking-[0.18em] uppercase bg-nx-ink text-nx-gold rounded-full px-3 py-1">Restricted</span>
+            <h1 className="font-head text-3xl font-extrabold text-nx-ink tracking-tight">Sign in</h1>
+            <p className="text-xs text-gray-600 font-semibold">Authorized accounts only.</p>
           </div>
 
           {!authUser ? (
