@@ -555,3 +555,9 @@ p, .body-text {
 .nx-pop-d { animation: nx-pop-down .2s cubic-bezier(.22,1,.36,1) both; transform-origin: 50% 0; }
 .nx-page { animation: nx-page-in .18s ease-out backwards; }
 @media (prefers-reduced-motion: reduce) { .nx-pop, .nx-pop-d, .nx-page { animation: none; } }
+
+/* Super admin control room */
+.nx-gridbg-dark { background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 36px 36px; }
+.nx-app.nx-admin { background-color: #0B1026; color: #fff; }
+.nx-app.nx-admin > header h1 { color: #fff; }
+.nx-app.nx-admin .admin-sheet { color: #0B1026; }

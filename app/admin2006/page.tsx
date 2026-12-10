@@ -866,25 +866,21 @@ export default function Admin2006Page() {
   // -------------------------------------------------------------
   if (checkingAuth) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-red-600" />
+      <div className="nx-app nx-admin min-h-screen flex items-center justify-center">
+        <div className="animate-spin rounded-full h-8 w-8 border-[3px] border-white/15 border-t-nx-gold" />
       </div>
     );
   }
 
   if (!isUnlocked) {
     return (
-      <div className="min-h-screen bg-gray-50/80 text-nx-ink font-sans flex flex-col justify-center items-center p-4 select-none">
-
-        <div className="max-w-md w-full bg-white border border-gray-200 rounded-3xl p-8 shadow-2xl space-y-6 text-center">
-
-          <div className="mx-auto">
-            <BrandMark size={64} />
-          </div>
-
-          <div className="space-y-1">
-            <h1 className="text-2xl font-black text-nx-ink">Bill Nexa Super Admin Engine</h1>
-            <p className="text-xs text-gray-700 font-semibold">
+      <div className="nx-app nx-admin nx-gridbg-dark min-h-screen font-sans flex flex-col justify-center items-center p-4 select-none">
+        <div className="max-w-md w-full bg-white text-nx-ink border-2 border-[#2A3470] rounded-[28px] p-8 shadow-[0_8px_0_#05081A,0_24px_60px_rgba(0,0,0,0.5)] space-y-6 text-center">
+          <div className="mx-auto w-fit"><BrandMark size={60} /></div>
+          <div className="space-y-1.5">
+            <span className="inline-block text-[10px] font-extrabold tracking-[0.18em] uppercase bg-nx-ink text-nx-gold rounded-full px-3 py-1">Control room</span>
+            <h1 className="font-head text-3xl font-extrabold text-nx-ink tracking-tight">Bill Nexa Super Admin</h1>
+            <p className="text-xs text-gray-600 font-semibold">
               Restricted to accounts flagged <code>is_super_admin</code> in Firestore.
             </p>
           </div>
@@ -893,310 +889,107 @@ export default function Admin2006Page() {
             <button
               type="button"
               onClick={handleAdminGoogleSignIn}
-              className="w-full py-3.5 bg-red-600 hover:bg-red-700 text-white font-extrabold rounded-2xl text-xs uppercase tracking-wider transition-colors shadow-lg cursor-pointer flex items-center justify-center space-x-2"
+              className="w-full h-12 bg-nx-gold text-nx-ink border-2 border-nx-ink font-extrabold rounded-xl text-sm shadow-[0_4px_0_#B77F00] active:translate-y-[3px] active:shadow-none transition cursor-pointer flex items-center justify-center gap-2"
             >
               <Key className="w-4 h-4" />
-              <span>Sign In with Google</span>
+              <span>Sign in with Google</span>
             </button>
           ) : (
             <div className="space-y-3">
               <p className="text-xs font-bold text-red-600 flex items-center justify-center space-x-1">
                 <AlertCircle className="w-3.5 h-3.5 inline" />
-                <span>Access Denied — {authUser.email} is not a super admin.</span>
+                <span>Access denied. {authUser.email} is not a super admin.</span>
               </p>
               <button
                 type="button"
                 onClick={handleLockAdmin}
-                className="w-full py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-2xl text-xs transition-colors cursor-pointer"
+                className="w-full h-11 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-xl text-sm transition-colors cursor-pointer"
               >
-                Sign Out
+                Sign out
               </button>
             </div>
           )}
 
-          {signInError && (
-            <p className="text-xs font-bold text-red-600">{signInError}</p>
-          )}
+          {signInError && <p className="text-xs font-bold text-red-600">{signInError}</p>}
 
-          <div className="pt-2 text-xs text-gray-700 font-semibold border-t border-gray-200 flex items-center justify-center space-x-1">
-            <ShieldAlert className="w-3.5 h-3.5 text-amber-500" />
-            <span>Authorized Administrator Access Only</span>
+          <div className="pt-2 text-xs text-gray-600 font-semibold border-t border-gray-200 flex items-center justify-center gap-1.5">
+            <ShieldAlert className="w-3.5 h-3.5 text-nx-gold" />
+            <span>Authorized administrators only</span>
           </div>
-
         </div>
-
-        {toastMessage && (
-          <Toast message={toastMessage} onClose={() => setToastMessage('')} />
-        )}
+        {toastMessage && <Toast message={toastMessage} onClose={() => setToastMessage('')} />}
       </div>
     );
   }
 
   // -------------------------------------------------------------
-  // SUPER ADMIN DASHBOARD WITH DEDICATED ADMIN SIDEBAR
+  // SUPER ADMIN CONSOLE: a dark control room with a chunky tab strip and one light sheet for the work.
   // -------------------------------------------------------------
+  const adminTabs: { key: typeof activeTab; label: string; icon: React.ElementType; color: string; edge: string }[] = [
+    { key: 'outlets', label: 'Outlets', icon: Building, color: '#3347FF', edge: '#1B2AB3' },
+    { key: 'analytics', label: 'Analytics', icon: TrendingUp, color: '#0EA5E9', edge: '#0A6C9C' },
+    { key: 'subscriptions', label: 'Subscriptions', icon: Award, color: '#10B981', edge: '#0A7A55' },
+    { key: 'payments', label: 'Payments', icon: Award, color: '#F59E0B', edge: '#A86A00' },
+    { key: 'terminals', label: 'Terminals', icon: Printer, color: '#8B5CF6', edge: '#5B33B8' },
+    { key: 'broadcast', label: 'Broadcast', icon: Megaphone, color: '#FF6B4A', edge: '#B8391F' },
+    { key: 'security', label: 'Security', icon: ShieldAlert, color: '#EF4444', edge: '#9E1F1F' },
+    { key: 'audit', label: 'Audit log', icon: Clock, color: '#5560A8', edge: '#343C78' },
+    { key: 'export', label: 'CSV export', icon: FileSpreadsheet, color: '#14B8A6', edge: '#0B7A6E' },
+  ];
   return (
-    <div className="min-h-screen bg-gray-50 font-sans text-nx-ink flex flex-col lg:flex-row select-none">
-      
-      {/* 1. DEDICATED ADMIN SIDEBAR (DESKTOP) */}
-      <aside className="hidden lg:flex w-64 bg-white border-r border-gray-200 flex-col justify-between shrink-0 p-4 min-h-screen">
-        
-        <div className="space-y-6">
-          
-          {/* Admin Sidebar Header */}
-          <div className="flex items-center space-x-3 px-2 pt-2">
-            <BrandMark size={40} />
-            <div>
-              <h2 className="font-black text-base text-nx-ink leading-tight">Bill Nexa Admin Engine</h2>
-              <span className="text-xs font-extrabold text-red-600 bg-red-50 px-2 py-0.5 rounded-full uppercase border border-red-100">
-                Super Admin
+    <div className="nx-app nx-admin min-h-screen font-sans flex flex-col select-none">
+      {/* Control room header */}
+      <header className="px-4 md:px-8 pt-5 pb-4 flex flex-col gap-4">
+        <div className="flex flex-wrap items-center gap-3">
+          <BrandMark size={38} />
+          <div className="mr-auto min-w-0">
+            <div className="flex items-center gap-2.5">
+              <h1 className="font-head text-xl md:text-2xl font-extrabold tracking-tight">Control room</h1>
+              <span className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider bg-white/10 rounded-full pl-2 pr-2.5 py-1">
+                <span className="relative flex w-2 h-2"><span className="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-70" /><span className="relative w-2 h-2 rounded-full bg-emerald-400" /></span>
+                Live
               </span>
             </div>
-          </div>
-
-          {/* Admin Navigation Tabs */}
-          <nav className="space-y-1 text-xs font-bold">
-            
-            <button
-              type="button"
-              onClick={() => setActiveTab('outlets')}
-              className={`w-full flex items-center space-x-3 px-3.5 py-3 rounded-2xl transition-colors cursor-pointer ${
-                activeTab === 'outlets'
-                  ? 'bg-red-50 text-red-600 font-extrabold shadow-2xs border border-red-100'
-                  : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
-              }`}
-            >
-              <Building className="w-4 h-4" />
-              <span>Outlets Directory</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveTab('analytics')}
-              className={`w-full flex items-center space-x-3 px-3.5 py-3 rounded-2xl transition-colors cursor-pointer ${
-                activeTab === 'analytics'
-                  ? 'bg-red-50 text-red-600 font-extrabold shadow-2xs border border-red-100'
-                  : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
-              }`}
-            >
-              <TrendingUp className="w-4 h-4" />
-              <span>Platform Analytics</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveTab('terminals')}
-              className={`w-full flex items-center space-x-3 px-3.5 py-3 rounded-2xl transition-colors cursor-pointer ${
-                activeTab === 'terminals'
-                  ? 'bg-red-50 text-red-600 font-extrabold shadow-2xs border border-red-100'
-                  : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
-              }`}
-            >
-              <Printer className="w-4 h-4" />
-              <span>Terminal ESC/POS Controls</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveTab('broadcast')}
-              className={`w-full flex items-center space-x-3 px-3.5 py-3 rounded-2xl transition-colors cursor-pointer ${
-                activeTab === 'broadcast'
-                  ? 'bg-red-50 text-red-600 font-extrabold shadow-2xs border border-red-100'
-                  : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
-              }`}
-            >
-              <Megaphone className="w-4 h-4" />
-              <span>Global Broadcast</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveTab('payments')}
-              className={`w-full flex items-center space-x-3 px-3.5 py-3 rounded-2xl transition-colors cursor-pointer ${activeTab === 'payments' ? 'bg-red-50 text-red-600 font-extrabold shadow-2xs border border-red-100' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'}`}
-            >
-              <Award className="w-4 h-4" />
-              <span>Payments</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveTab('security')}
-              className={`w-full flex items-center space-x-3 px-3.5 py-3 rounded-2xl transition-colors cursor-pointer ${activeTab === 'security' ? 'bg-red-50 text-red-600 font-extrabold shadow-2xs border border-red-100' : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'}`}
-            >
-              <Award className="w-4 h-4" />
-              <span>Security</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveTab('subscriptions')}
-              className={`w-full flex items-center space-x-3 px-3.5 py-3 rounded-2xl transition-colors cursor-pointer ${
-                activeTab === 'subscriptions'
-                  ? 'bg-red-50 text-red-600 font-extrabold shadow-2xs border border-red-100'
-                  : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
-              }`}
-            >
-              <Award className="w-4 h-4" />
-              <span>Subscriptions</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveTab('audit')}
-              className={`w-full flex items-center space-x-3 px-3.5 py-3 rounded-2xl transition-colors cursor-pointer ${
-                activeTab === 'audit'
-                  ? 'bg-red-50 text-red-600 font-extrabold shadow-2xs border border-red-100'
-                  : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
-              }`}
-            >
-              <Clock className="w-4 h-4" />
-              <span>Audit Log</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveTab('export')}
-              className={`w-full flex items-center space-x-3 px-3.5 py-3 rounded-2xl transition-colors cursor-pointer ${
-                activeTab === 'export'
-                  ? 'bg-red-50 text-red-600 font-extrabold shadow-2xs border border-red-100'
-                  : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
-              }`}
-            >
-              <FileSpreadsheet className="w-4 h-4" />
-              <span>CSV Data Export</span>
-            </button>
-
-          </nav>
-
-        </div>
-
-        {/* Sidebar Footer Lock Button */}
-        <div className="pt-4 border-t border-gray-200 space-y-2">
-          <button
-            type="button"
-            onClick={fetchAdminAccountsData}
-            disabled={isLoading}
-            className="w-full py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-xl text-xs font-bold transition-colors flex items-center justify-center space-x-2 cursor-pointer"
-          >
-            <RefreshCw className={`w-3.5 h-3.5 text-blue-600 ${isLoading ? 'animate-spin' : ''}`} />
-            <span>Sync Cloud Data</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={handleLockAdmin}
-            className="w-full py-2.5 bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 rounded-xl text-xs font-extrabold transition-colors flex items-center justify-center space-x-2 cursor-pointer"
-          >
-            <LogOut className="w-3.5 h-3.5" />
-            <span>Lock Admin Panel</span>
-          </button>
-        </div>
-
-      </aside>
-
-      {/* MOBILE ADMIN SIDEBAR TOGGLE & HEADER */}
-      <div className="lg:hidden bg-white border-b border-gray-200 p-4 flex items-center justify-between">
-        <div className="flex items-center space-x-2">
-          <BrandMark size={32} />
-          <h1 className="font-black text-base text-nx-ink">Bill Nexa Admin Panel</h1>
-        </div>
-
-        <button
-          onClick={() => setMobileAdminSidebarOpen(!mobileAdminSidebarOpen)}
-          className="p-2 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-xl cursor-pointer"
-        >
-          <Menu className="w-5 h-5" />
-        </button>
-      </div>
-
-      {/* MOBILE NAV DRAWER */}
-      {mobileAdminSidebarOpen && (
-        <div className="lg:hidden bg-white border-b border-gray-200 p-4 space-y-2 text-xs font-bold">
-          <button
-            onClick={() => { setActiveTab('outlets'); setMobileAdminSidebarOpen(false); }}
-            className="w-full text-left py-2 px-3 rounded-lg bg-gray-50 text-gray-900"
-          >
-            🏢 Outlets Directory
-          </button>
-          <button
-            onClick={() => { setActiveTab('analytics'); setMobileAdminSidebarOpen(false); }}
-            className="w-full text-left py-2 px-3 rounded-lg bg-gray-50 text-gray-900"
-          >
-            📊 Platform Analytics
-          </button>
-          <button
-            onClick={() => { setActiveTab('terminals'); setMobileAdminSidebarOpen(false); }}
-            className="w-full text-left py-2 px-3 rounded-lg bg-gray-50 text-gray-900"
-          >
-            🖨️ Terminal ESC/POS Controls
-          </button>
-          <button
-            onClick={() => { setActiveTab('broadcast'); setMobileAdminSidebarOpen(false); }}
-            className="w-full text-left py-2 px-3 rounded-lg bg-gray-50 text-gray-900"
-          >
-            📢 Global Broadcast
-          </button>
-          <button
-            onClick={() => { setActiveTab('export'); setMobileAdminSidebarOpen(false); }}
-            className="w-full text-left py-2 px-3 rounded-lg bg-gray-50 text-gray-900"
-          >
-            📥 CSV Data Export
-          </button>
-          {([
-            ['subscriptions', 'Subscriptions'],
-            ['payments', 'Payments'],
-            ['security', 'Security'],
-            ['audit', 'Audit Log'],
-          ] as const).map(([tab, text]) => (
-            <button
-              key={tab}
-              onClick={() => { setActiveTab(tab); setMobileAdminSidebarOpen(false); }}
-              className="w-full text-left py-2 px-3 rounded-lg bg-gray-50 text-gray-900"
-            >
-              {text}
-            </button>
-          ))}
-          <button
-            onClick={handleLockAdmin}
-            className="w-full text-left py-2 px-3 rounded-lg bg-red-50 text-red-700 font-extrabold"
-          >
-            🔒 Lock Admin Panel
-          </button>
-        </div>
-      )}
-
-      {/* 2. MAIN ADMIN CONTENT CONTAINER */}
-      <main className="flex-1 min-w-0 w-full p-4 md:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto">
-        
-        {/* TOP HEADER CARD */}
-        <div className="bg-white border border-gray-200 rounded-3xl p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-2xl font-black text-nx-ink">Super Admin Control Directory</h1>
-              <span className="px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold rounded-full uppercase flex items-center space-x-1">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-                <span>LIVE PRESENCE SYNC</span>
-              </span>
-            </div>
-            <p className="text-xs text-gray-700 font-semibold pt-1 flex items-center space-x-2">
-<span>Monitor-only platform directory: live cashier heartbeats, outlet data and sign-in activity. Admins never enter an outlet&apos;s workspace.</span>
-              {lastSyncTime && (
-                <span className="text-xs text-gray-600 font-mono">Last synced: {lastSyncTime}</span>
-              )}
+            <p className="text-[11px] text-white/55 font-semibold truncate">
+              Monitor only. Admins never enter an outlet&apos;s workspace.{lastSyncTime && <span className="font-mono"> · Synced {lastSyncTime}</span>}
             </p>
           </div>
-
-          <div className="flex items-center space-x-2">
-            <button
-              type="button"
-              onClick={handleExportCSV}
-              className="px-4 py-2.5 bg-nx-blue hover:bg-blue-700 text-white font-extrabold text-xs rounded-xl transition-colors flex items-center space-x-1.5 cursor-pointer shadow-xs"
-            >
-              <Download className="w-4 h-4" />
-              <span>Export CSV</span>
-            </button>
-          </div>
+          <button type="button" onClick={fetchAdminAccountsData} disabled={isLoading} className="h-10 px-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold flex items-center gap-2 cursor-pointer transition-colors">
+            <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} /> Sync
+          </button>
+          <button type="button" onClick={handleExportCSV} className="h-10 px-3.5 rounded-xl bg-nx-gold text-nx-ink border-2 border-nx-ink text-xs font-extrabold flex items-center gap-2 cursor-pointer shadow-[0_3px_0_#B77F00] active:translate-y-[2px] active:shadow-none transition">
+            <Download className="w-4 h-4" /> Export CSV
+          </button>
+          <button type="button" onClick={handleLockAdmin} className="h-10 px-3.5 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-200 text-xs font-extrabold flex items-center gap-2 cursor-pointer transition-colors">
+            <LogOut className="w-4 h-4" /> Lock
+          </button>
         </div>
+
+        {/* Tab strip */}
+        <nav className="flex gap-2.5 overflow-x-auto pb-2 -mb-1" aria-label="Admin sections">
+          {adminTabs.map((t) => {
+            const Icon = t.icon;
+            const on = activeTab === t.key;
+            return (
+              <button
+                key={t.key}
+                type="button"
+                onClick={() => setActiveTab(t.key)}
+                aria-current={on ? 'page' : undefined}
+                style={{ background: t.color, boxShadow: `0 4px 0 ${t.edge}${on ? ', 0 0 0 3px #fff' : ''}` }}
+                className={`shrink-0 h-11 pl-3 pr-4 rounded-xl border-2 border-[#0B1026] text-white text-[13px] font-bold flex items-center gap-2 cursor-pointer transition-transform active:translate-y-[3px] ${on ? '' : 'opacity-85 hover:opacity-100 hover:-translate-y-0.5'}`}
+              >
+                <Icon className="w-4 h-4" />
+                {t.label}
+                {t.key === 'outlets' && <span className="ml-0.5 text-[11px] font-extrabold bg-black/25 rounded-md px-1.5 py-0.5">{accounts.length}</span>}
+              </button>
+            );
+          })}
+        </nav>
+      </header>
+
+      {/* The work sheet */}
+      <main className="flex-1 min-w-0 mx-2 md:mx-4 mb-4 rounded-[26px] bg-nx-canvas text-nx-ink border-2 border-[#2A3470] shadow-[0_6px_0_#05081A] p-4 md:p-6 lg:p-8 space-y-6 admin-sheet">
 
         {/* TAB 1: OUTLETS DIRECTORY & ACCOUNTS MANAGEMENT */}
         {activeTab === 'outlets' && (
