@@ -21,8 +21,34 @@ export async function goToPayment(months: number, test = false): Promise<void> {
     body: JSON.stringify({ months, ...(test ? { test: true } : {}) }),
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok || !data.short_url) throw new Error(data.error || 'Could not start the payment.');
-  window.location.href = data.short_url;
+  if (!res.ok || !data.payment_session_id) throw new Error(data.error || 'Could not start the payment.');
+  await openCheckout(data.payment_session_id, data.mode);
+}
+
+declare global {
+  interface Window {
+    Cashfree?: (opts: { mode: 'sandbox' | 'production' }) => { checkout: (o: { paymentSessionId: string; redirectTarget?: string }) => Promise<unknown> };
+  }
+}
+
+function loadCashfreeSdk(): Promise<void> {
+  if (typeof window === 'undefined') return Promise.reject(new Error('Open this in the browser.'));
+  if (window.Cashfree) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = 'https://sdk.cashfree.com/js/v3/cashfree.js';
+    s.async = true;
+    s.onload = () => resolve();
+    s.onerror = () => reject(new Error('Could not load the payment page. Check your connection and try again.'));
+    document.head.appendChild(s);
+  });
+}
+
+// Opens Cashfree's hosted checkout for a payment session in this tab. Cashfree returns the owner to /billing.
+export async function openCheckout(paymentSessionId: string, mode: 'sandbox' | 'production' = 'production'): Promise<void> {
+  await loadCashfreeSdk();
+  if (!window.Cashfree) throw new Error('Could not load the payment page. Please try again.');
+  await window.Cashfree({ mode }).checkout({ paymentSessionId, redirectTarget: '_self' });
 }
 
 // Monthly is one month; yearly is twelve months at the yearly price.

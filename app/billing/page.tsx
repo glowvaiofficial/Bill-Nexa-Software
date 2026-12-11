@@ -7,7 +7,7 @@ import { auth, db, collection, onSnapshot, query, where } from '@/lib/firebase';
 import { useAppState } from '@/lib/store';
 import { accessFor, fmt, paymentStatusFor, PAYMENT_LABEL, PaymentStatus } from '@/lib/billingAccess';
 import { isAdminEmail } from '@/lib/adminAccess';
-import { goToPayment, checkPaymentStatus, confirmReturnedPayment } from '@/lib/checkout';
+import { goToPayment, checkPaymentStatus, confirmReturnedPayment, openCheckout } from '@/lib/checkout';
 import { missingOutletDetails } from '@/lib/outletProfile';
 import { BillingHistory } from '@/components/settings/BillingHistory';
 
@@ -304,8 +304,8 @@ export default function BillingPage() {
                     <p className="text-sm font-bold text-nx-ink">{what}</p>
                     <p className={'text-sm ' + tone}>{line}</p>
                   </div>
-                  {(a.status === 'created' || a.status === 'partial') && a.short_url && (
-                    <a href={a.short_url} className="rounded-xl bg-nx-blue px-4 py-2 text-xs font-bold text-white hover:bg-blue-700">Continue to payment</a>
+                  {(a.status === 'created' || a.status === 'partial') && a.payment_session_id && (
+                    <button type="button" onClick={() => { openCheckout(a.payment_session_id).catch(() => undefined); }} className="rounded-xl bg-nx-blue px-4 py-2 text-xs font-bold text-white hover:bg-blue-700 cursor-pointer">Continue to payment</button>
                   )}
                   {(a.status === 'created' || a.status === 'partial') && (
                     <button

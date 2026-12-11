@@ -2,7 +2,7 @@
 // extended from its current end (or from now, if it has ended), so paying again early adds to the time
 // already paid. No autopay: nothing is charged again unless the owner pays again.
 import { adminDb } from '@/lib/firebaseAdmin';
-import { cashfree } from '@/lib/cashfree';
+import { cashfree, cashfreeMode } from '@/lib/cashfree';
 import { refreshPaymentTotals } from '@/lib/billingSync';
 import { SITE_URL } from '@/lib/constants';
 
@@ -51,20 +51,20 @@ export async function createPaymentLink(args: { ownerUid: string; months: number
   const ref = `bn${Date.now().toString(36)}${args.ownerUid.slice(0, 8)}`.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
   const phone = /^[6-9]\d{9}$/.test(args.phone) ? args.phone : '';
   if (!phone) throw new Error('A valid 10-digit mobile number is needed to pay.');
+  // Cashfree's Orders API with hosted checkout. (The Payment Links API needs separate approval from Cashfree.)
+  const customerId = args.ownerUid.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 50) || 'owner';
   const body: Record<string, unknown> = {
-    link_id: ref,
-    link_amount: amount / 100,
-    link_currency: 'INR',
-    link_purpose: args.testAmountPaise ? 'Bill Nexa: test payment' : `Bill Nexa: ${paidPlanLabel(args.months)}`,
-    customer_details: { customer_name: args.name.slice(0, 80) || 'Outlet owner', customer_phone: phone, ...(args.email ? { customer_email: args.email } : {}) },
-    link_partial_payments: false,
-    link_notify: { send_sms: false, send_email: false },
-    link_auto_reminders: false,
-    link_expiry_time: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString(),
-    link_meta: { return_url: `${BASE_URL}/billing?ref=${ref}`, notify_url: `${BASE_URL}/api/billing/cashfree-webhook` },
-    link_notes: { owner_uid: args.ownerUid, months: String(args.months) },
+    order_id: ref,
+    order_amount: amount / 100,
+    order_currency: 'INR',
+    order_note: args.testAmountPaise ? 'Bill Nexa: test payment' : `Bill Nexa: ${paidPlanLabel(args.months)}`,
+    customer_details: { customer_id: customerId, customer_name: args.name.slice(0, 80) || 'Outlet owner', customer_phone: phone, ...(args.email ? { customer_email: args.email } : {}) },
+    order_meta: { return_url: `${BASE_URL}/billing?ref=${ref}`, notify_url: `${BASE_URL}/api/billing/cashfree-webhook` },
+    order_expiry_time: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString(),
+    order_tags: { owner_uid: args.ownerUid.slice(0, 60), months: String(args.months) },
   };
-  const link = await cashfree<{ link_id: string; link_url: string }>('POST', '/links', body);
+  const order = await cashfree<{ order_id: string; payment_session_id: string }>('POST', '/orders', body);
+  if (!order.payment_session_id) throw new Error('Cashfree did not return a payment session.');
   const db = adminDb();
   await db.collection('billing_payments').doc(ref).set({
     owner_uid: args.ownerUid,
@@ -72,14 +72,14 @@ export async function createPaymentLink(args: { ownerUid: string; months: number
     months: args.months,
     amount,
     status: 'created',
-    payment_link_id: link.link_id || ref,
-    short_url: link.link_url,
+    payment_link_id: order.order_id || ref,
+    payment_session_id: order.payment_session_id,
     provider: 'cashfree',
     ...(args.testAmountPaise ? { test: true } : {}),
     created_at: new Date().toISOString(),
   });
   await db.collection('users').doc(args.ownerUid).set({ payment_pending_ref: ref }, { merge: true });
-  return { reference_id: ref, short_url: link.link_url, amount };
+  return { reference_id: ref, payment_session_id: order.payment_session_id, mode: cashfreeMode(), amount };
 }
 
 // Applies a paid payment link once: checks Cashfree says it is paid, extends the period, and writes the
@@ -93,13 +93,13 @@ export async function applyPaidPayment(referenceId: string): Promise<'applied' |
   const p = snap.data() as Record<string, any>;
   if (p.status === 'paid') return 'already';
 
-  const link = await cashfree<{ link_status: string }>('GET', `/links/${encodeURIComponent(String(p.payment_link_id))}`);
-  if (link.link_status !== 'PAID') return 'not_paid';
+  const order = await cashfree<{ order_status: string }>('GET', `/orders/${encodeURIComponent(String(p.payment_link_id))}`);
+  if (order.order_status !== 'PAID') return 'not_paid';
 
-  // The order that actually succeeded, so the ledger can point at the real payment.
-  const orders = await cashfree<{ order_id?: string; cf_order_id?: string | number; order_status?: string }[]>('GET', `/links/${encodeURIComponent(String(p.payment_link_id))}/orders?status=PAID`).catch(() => []);
-  const first = Array.isArray(orders) ? orders[0] : undefined;
-  const paymentId = first?.order_id || (first?.cf_order_id != null ? String(first.cf_order_id) : null);
+  // The payment that actually succeeded, so the ledger can point at the real payment.
+  const attempts = await cashfree<{ cf_payment_id?: string | number; payment_status?: string }[]>('GET', `/orders/${encodeURIComponent(String(p.payment_link_id))}/payments`).catch(() => []);
+  const okPay = Array.isArray(attempts) ? attempts.find((x) => x.payment_status === 'SUCCESS') : undefined;
+  const paymentId = okPay?.cf_payment_id != null ? String(okPay.cf_payment_id) : null;
   const now = new Date();
   const userRef = db.collection('users').doc(p.owner_uid);
 
@@ -143,7 +143,7 @@ export async function applyPaidPayment(referenceId: string): Promise<'applied' |
         currency: 'INR',
         invoice_id: referenceId,
         invoice_number: null,
-        invoice_url: p.short_url || null,
+        invoice_url: null,
         payment_id: paymentId,
         period_start: period.start.toISOString(),
         period_end: period.end.toISOString(),
@@ -177,13 +177,13 @@ export async function syncPaymentLink(referenceId: string): Promise<string> {
   const p = snap.data() as Record<string, any>;
   if (p.status === 'paid' || p.status === 'expired' || p.status === 'cancelled') return p.status;
 
-  const link = await cashfree<{ link_status: string }>('GET', `/links/${encodeURIComponent(String(p.payment_link_id))}`);
-  if (link.link_status === 'PAID') {
+  const link = await cashfree<{ order_status: string }>('GET', `/orders/${encodeURIComponent(String(p.payment_link_id))}`);
+  if (link.order_status === 'PAID') {
     const result = await applyPaidPayment(referenceId);
     return result === 'applied' || result === 'already' ? 'paid' : 'created';
   }
 
-  const next = link.link_status === 'EXPIRED' ? 'expired' : link.link_status === 'CANCELLED' ? 'cancelled' : link.link_status === 'PARTIALLY_PAID' ? 'partial' : 'created';
+  const next = link.order_status === 'EXPIRED' ? 'expired' : link.order_status === 'TERMINATED' || link.order_status === 'TERMINATION_REQUESTED' ? 'cancelled' : 'created';
   // Written inside a transaction that refuses to touch a payment that has reached a final state in the meantime. Another
   // caller (the webhook, the return page) may have marked this payment paid while Cashfree was being asked; an unconditional
   // write here used to put a paid payment back to "created", and the next sweep then extended the subscription again.

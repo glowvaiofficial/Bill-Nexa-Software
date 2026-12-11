@@ -8,7 +8,7 @@ export const maxDuration = 60;
 // Cashfree posts payment events here. Set this URL in the Cashfree dashboard (Developers, Webhooks):
 //   https://<your-domain>/api/billing/cashfree-webhook
 // Every call is checked against the signature over the raw body. The body is never trusted for the outcome:
-// the payment link is read back from Cashfree and our record moves to match, so a replayed or forged event
+// the order is read back from Cashfree and our record moves to match, so a replayed or forged event
 // cannot extend anyone's plan. Anything that fails returns 500 so Cashfree retries.
 export async function POST(req: NextRequest) {
   const rawBody = await req.text();
@@ -33,7 +33,7 @@ export async function POST(req: NextRequest) {
   }
 
   const data = event?.data || {};
-  const linkId: string = String(data.link_id || data.order?.order_tags?.link_id || '');
+  const linkId: string = String(data.order?.order_id || data.link_id || '');
   try {
     if (linkId) await syncPaymentLink(linkId);
     else await sweepOpenPayments();

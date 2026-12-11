@@ -12,11 +12,15 @@ export function cashfreeKeys() {
   return { appId, secret };
 }
 
+export function cashfreeMode(): 'sandbox' | 'production' {
+  return process.env.CASHFREE_ENV === 'sandbox' ? 'sandbox' : 'production';
+}
+
 function baseUrl() {
   return process.env.CASHFREE_ENV === 'sandbox' ? 'https://sandbox.cashfree.com/pg' : 'https://api.cashfree.com/pg';
 }
 
-export async function cashfree<T = any>(method: 'GET' | 'POST', path: string, body?: unknown): Promise<T> {
+export async function cashfree<T = any>(method: 'GET' | 'POST' | 'PATCH', path: string, body?: unknown): Promise<T> {
   const { appId, secret } = cashfreeKeys();
   const res = await fetch(`${baseUrl()}${path}`, {
     method,

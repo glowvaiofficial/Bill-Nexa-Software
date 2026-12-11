@@ -39,10 +39,10 @@ export async function POST(req: NextRequest) {
   if (pay.status === 'cancelled' || pay.status === 'expired') return NextResponse.json({ ok: true, status: pay.status });
 
   try {
-    await cashfree('POST', `/links/${encodeURIComponent(String(pay.payment_link_id))}/cancel`);
+    await cashfree('PATCH', `/orders/${encodeURIComponent(String(pay.payment_link_id))}`, { order_status: 'TERMINATED' });
   } catch (err: unknown) {
     // Cashfree says the link is already closed (paid, expired or cancelled). Check what it is now, instead of guessing.
-    const current = await cashfree<{ link_status: string }>('GET', `/links/${encodeURIComponent(String(pay.payment_link_id))}`).then((r) => ({ status: r.link_status.toLowerCase() })).catch(() => null);
+    const current = await cashfree<{ order_status: string }>('GET', `/orders/${encodeURIComponent(String(pay.payment_link_id))}`).then((r) => ({ status: r.order_status === 'PAID' ? 'paid' : r.order_status === 'EXPIRED' ? 'expired' : r.order_status === 'TERMINATED' ? 'cancelled' : 'active' })).catch(() => null);
     if (current?.status === 'paid') return NextResponse.json({ error: 'This payment has already been paid, so it cannot be cancelled.' }, { status: 409 });
     if (!current || (current.status !== 'cancelled' && current.status !== 'expired')) {
       console.error('Cancel payment link failed:', err);
