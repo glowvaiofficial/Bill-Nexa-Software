@@ -323,17 +323,19 @@ export default function Admin2006Page() {
   // Per-outlet totals come from Firestore's server-side aggregation: the count and sum are computed
   // on Google's side and only the results are returned, so opening this panel never downloads every
   // order just to add them up. Nothing polls — the panel loads when it opens and again on Refresh.
-  const getWorkspaceStats = async (uid: string, strict = false) => {
+  const getWorkspaceStats = async (uid: string, strict = false, light = false) => {
     try {
+      // `light` is the repeat refresh: it skips the customer list (which reads every customer document) and the menu count.
       const [orderAgg, menuCount, customersSnap] = await Promise.all([
         getAggregateFromServer(query(collection(db, 'orders'), where('owner_id', '==', uid)), {
           orders_count: count(),
           total_revenue: sum('total'),
         }),
-        getCountFromServer(query(collection(db, 'menu_items'), where('owner_id', '==', uid))),
-        getDocs(query(collection(db, 'customers'), where('owner_id', '==', uid))),
+        light ? Promise.resolve(null) : getCountFromServer(query(collection(db, 'menu_items'), where('owner_id', '==', uid))),
+        light ? Promise.resolve(null) : getDocs(query(collection(db, 'customers'), where('owner_id', '==', uid))),
       ]);
       const agg = orderAgg.data();
+      if (!menuCount || !customersSnap) return { orders_count: Number(agg.orders_count) || 0, total_revenue: Number(agg.total_revenue) || 0 };
       return {
         orders_count: Number(agg.orders_count) || 0,
         total_revenue: Number(agg.total_revenue) || 0,
@@ -375,7 +377,7 @@ export default function Admin2006Page() {
     }
   };
 
-  // Order totals are server-side aggregates, so they are refreshed on a steady beat (every 30 seconds while the
+  // Order totals are server-side aggregates, so they are refreshed on a steady beat (every 2 minutes while the
   // Outlets or Analytics tab is on screen and the browser tab is visible) instead of listening to every order.
   const [statsAt, setStatsAt] = useState('');
   const accountsRef = useRef<OutletAccount[]>([]);
@@ -384,7 +386,7 @@ export default function Admin2006Page() {
     const list = accountsRef.current;
     if (list.length === 0) return;
     const results = await Promise.all(list.map(async (a) => {
-      try { return [a.uid, await getWorkspaceStats(a.uid, true)] as const; } catch { return null; }
+      try { return [a.uid, await getWorkspaceStats(a.uid, true, true)] as const; } catch { return null; }
     }));
     const map = new Map(results.filter((r): r is NonNullable<typeof r> => r !== null));
     if (map.size === 0) return;
@@ -393,7 +395,7 @@ export default function Admin2006Page() {
   };
   useEffect(() => {
     if (!isUnlocked || (activeTab !== 'outlets' && activeTab !== 'analytics')) return;
-    const id = setInterval(() => { if (document.visibilityState === 'visible') void refreshStats(); }, 30_000);
+    const id = setInterval(() => { if (document.visibilityState === 'visible') void refreshStats(); }, 120_000);
     return () => clearInterval(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isUnlocked, activeTab]);
@@ -492,7 +494,7 @@ export default function Admin2006Page() {
   useEffect(() => {
     if (!isSuperAdmin) return;
     runSweep();
-    const id = setInterval(runSweep, 60_000);
+    const id = setInterval(runSweep, 300_000);
     return () => clearInterval(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isSuperAdmin]);
