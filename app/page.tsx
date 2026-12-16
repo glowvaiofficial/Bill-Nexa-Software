@@ -132,14 +132,23 @@ export default function HomePage() {
             <p className="mt-8 max-w-[520px] text-[18px] leading-[1.6] text-nx-ink/75">
               One system for billing, kitchen tickets, table and online orders, stock, cash, khata, reports and staff control. Built for outlets that run on a counter and a notebook today.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-6">
+            <div className="mt-9 flex flex-wrap items-center gap-4">
               <PrimaryCTA>Start free</PrimaryCTA>
               <Link href="/demo" className="nx-btn nx-btn-light">Book a demo</Link>
+              <a
+                href="https://github.com/glowvaiofficial/Bill-Nexa-Software/releases/latest/download/bill-nexa-release.apk"
+                className="nx-btn nx-btn-light inline-flex items-center gap-2"
+                download
+              >
+                <Smartphone className="h-4 w-4" />
+                Download Android App (APK)
+              </a>
             </div>
             <div className="mt-8 flex flex-wrap gap-2">
               <span className="nx-chip"><Check className="h-4 w-4 text-nx-mint" strokeWidth={3} />{PLAN.trialDays} days free</span>
               <span className="nx-chip"><Check className="h-4 w-4 text-nx-mint" strokeWidth={3} />No card</span>
               <span className="nx-chip"><Check className="h-4 w-4 text-nx-mint" strokeWidth={3} />₹{PLAN.monthly}/month after</span>
+              <span className="nx-chip"><Check className="h-4 w-4 text-nx-mint" strokeWidth={3} />Android Mobile POS</span>
             </div>
           </div>
 
