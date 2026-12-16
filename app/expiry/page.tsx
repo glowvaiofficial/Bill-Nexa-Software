@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { useAppState } from '@/lib/store';
-import { db, doc, writeBatch, increment } from '@/lib/firebase';
+import { db, doc, runTransaction } from '@/lib/firebase';
 import type { Batch } from '@/types';
 import { AlertTriangle, Trash2 } from 'lucide-react';
 import { Toast } from '@/components/ui/Toast';
@@ -48,20 +48,22 @@ export default function ExpiryPage() {
 
   const [toastMessage, setToastMessage] = useState('');
 
-  // These two writes used to be separate, unguarded updateDoc calls — the batch zeroing had no
-  // try/catch at all, and the product stock decrement swallowed its own failure with .catch(() =>
-  // {}). If the second write failed for any reason (the product doc missing, a permission hiccup,
-  // a dropped connection) the batch was already gone but the product's on-hand stock was never
-  // reduced to match — silently overstating real inventory with nothing shown to the user. A
-  // single atomic batch write means either both happen or neither does.
+  // Single transaction: zero the batch and clamp product stock at >= 0 if the product still exists.
   const writeOff = async (b: Batch) => {
     if (!confirm(`Write off ${b.qty_remaining} × ${b.product_name}? This removes it from stock.`)) return;
     const qty = b.qty_remaining;
     try {
-      const batch = writeBatch(db);
-      batch.update(doc(db, 'batches', b.id), { qty_remaining: 0 });
-      batch.update(doc(db, 'products', b.product_id), { stock: increment(-qty) });
-      await batch.commit();
+      const batchRef = doc(db, 'batches', b.id);
+      const productRef = doc(db, 'products', b.product_id);
+      await runTransaction(db, async (tx) => {
+        const prodSnap = await tx.get(productRef);
+        tx.update(batchRef, { qty_remaining: 0 });
+        if (prodSnap.exists()) {
+          const cur = Number(prodSnap.data().stock) || 0;
+          tx.update(productRef, { stock: Math.max(0, cur - qty) });
+        }
+      });
+      setToastMessage('Expired batch written off from stock.');
     } catch (err) {
       console.warn('Write-off notice:', err);
       setToastMessage('Could not write off this batch. Check your connection and try again.');

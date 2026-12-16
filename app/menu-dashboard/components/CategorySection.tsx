@@ -61,7 +61,10 @@ export const CategorySection: React.FC<CategorySectionProps> = ({
         isOpen={showDeleteModal}
         title="Delete Category"
         message={`Are you sure you want to delete "${category.name}" and all its ${items.length} items? This action will remove them from your menu.`}
-        onConfirm={() => deleteCategory(category.id)}
+        onConfirm={async () => {
+          const ok = await deleteCategory(category.id);
+          if (!ok) onError('Could not delete this category. Check your permissions or connection.');
+        }}
         onClose={() => setShowDeleteModal(false)}
       />
     </div>

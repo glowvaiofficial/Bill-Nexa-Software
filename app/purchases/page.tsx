@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { useAppState } from '@/lib/store';
-import { db, collection, query, where, onSnapshot, doc, setDoc, updateDoc, deleteDoc, increment } from '@/lib/firebase';
+import { db, collection, query, where, onSnapshot, doc, setDoc, deleteDoc, increment, writeBatch } from '@/lib/firebase';
 import type { Supplier, Purchase, PurchaseLine } from '@/types';
 import { Plus, Trash2 } from 'lucide-react';
 
@@ -29,18 +29,27 @@ export default function PurchasesPage() {
   const [cost, setCost] = useState('');
   const [expiry, setExpiry] = useState('');
   const [paid, setPaid] = useState('');
+  const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
   useEffect(() => {
     if (!dataOwnerId) return;
-    const u1 = onSnapshot(query(collection(db, 'suppliers'), where('owner_id', '==', dataOwnerId)), (s) => {
-      const list: Supplier[] = []; s.forEach((d) => list.push({ id: d.id, ...d.data() } as Supplier));
-      setSuppliers(list.sort((a, b) => a.name.localeCompare(b.name)));
-    });
-    const u2 = onSnapshot(query(collection(db, 'purchases'), where('owner_id', '==', dataOwnerId)), (s) => {
-      const list: Purchase[] = []; s.forEach((d) => list.push({ id: d.id, ...d.data() } as Purchase));
-      setPurchases(list.sort((a, b) => b.created_at.localeCompare(a.created_at)));
-    });
+    const u1 = onSnapshot(
+      query(collection(db, 'suppliers'), where('owner_id', '==', dataOwnerId)),
+      (s) => {
+        const list: Supplier[] = []; s.forEach((d) => list.push({ id: d.id, ...d.data() } as Supplier));
+        setSuppliers(list.sort((a, b) => a.name.localeCompare(b.name)));
+      },
+      (err) => console.warn('Suppliers sync notice:', err),
+    );
+    const u2 = onSnapshot(
+      query(collection(db, 'purchases'), where('owner_id', '==', dataOwnerId)),
+      (s) => {
+        const list: Purchase[] = []; s.forEach((d) => list.push({ id: d.id, ...d.data() } as Purchase));
+        setPurchases(list.sort((a, b) => b.created_at.localeCompare(a.created_at)));
+      },
+      (err) => console.warn('Purchases sync notice:', err),
+    );
     return () => { u1(); u2(); };
   }, [dataOwnerId]);
 
@@ -49,19 +58,23 @@ export default function PurchasesPage() {
   const addSupplier = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!dataOwnerId || !sName.trim()) return flash(false, 'Enter the supplier name.');
-    await setDoc(doc(db, 'suppliers', `sup-${Date.now()}`), {
-      owner_id: dataOwnerId, name: sName.trim(), phone: sPhone.trim(), gstin: sGstin.trim().toUpperCase(), created_at: new Date().toISOString(),
-    });
-    setSName(''); setSPhone(''); setSGstin('');
-    flash(true, 'Supplier saved.');
+    try {
+      await setDoc(doc(db, 'suppliers', `sup-${Date.now()}`), {
+        owner_id: dataOwnerId, name: sName.trim(), phone: sPhone.trim(), gstin: sGstin.trim().toUpperCase(), created_at: new Date().toISOString(),
+      });
+      setSName(''); setSPhone(''); setSGstin('');
+      flash(true, 'Supplier saved.');
+    } catch {
+      flash(false, 'Could not save supplier. Check permissions or connection.');
+    }
   };
 
   const addLine = () => {
     const p = products.find((x) => x.id === pick);
     const q = Number(qty), c = Number(cost);
     if (!p) return flash(false, 'Choose a product.');
-    if (!(q > 0)) return flash(false, 'Quantity must be above zero.');
-    if (!(c >= 0)) return flash(false, 'Enter the unit cost.');
+    if (!qty.trim() || !Number.isFinite(q) || q <= 0) return flash(false, 'Quantity must be above zero.');
+    if (!cost.trim() || !Number.isFinite(c) || c < 0) return flash(false, 'Enter the unit cost.');
     setLines([...lines, { product_id: p.id, name: p.name, qty: q, unit_cost: c, expiry_date: expiry }]);
     setPick(''); setQty(''); setCost(''); setExpiry('');
   };
@@ -70,44 +83,65 @@ export default function PurchasesPage() {
 
   const savePurchase = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!dataOwnerId) return;
+    if (!dataOwnerId || busy) return;
     const sup = suppliers.find((s) => s.id === supplierId);
     if (!sup) return flash(false, 'Choose a supplier.');
+    if (!pDate) return flash(false, 'Choose the purchase date.');
     if (lines.length === 0) return flash(false, 'Add at least one product.');
+    setBusy(true);
     const id = `pur-${Date.now()}`;
-    const paidAmt = Math.min(Number(paid) || 0, total);
-    await setDoc(doc(db, 'purchases', id), {
-      owner_id: dataOwnerId,
-      supplier_id: sup.id,
-      supplier_name: sup.name,
-      invoice_no: invoiceNo.trim(),
-      purchase_date: pDate,
-      lines,
-      total: Math.round(total * 100) / 100,
-      paid: paidAmt,
-      created_at: new Date().toISOString(),
-    });
-    // Each line becomes a stock batch so the shelf life of this delivery is tracked on its own.
-    await Promise.all(lines.map((l) => setDoc(doc(db, 'batches', `bat-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`), {
-      owner_id: dataOwnerId,
-      product_id: l.product_id,
-      product_name: l.name,
-      lot_no: invoiceNo.trim() || id,
-      qty_remaining: l.qty,
-      expiry_date: l.expiry_date || '',
-      unit_cost: l.unit_cost,
-      received_at: new Date().toISOString(),
-    })));
-    // Receiving stock: add quantities and record the latest cost on each product.
-    await Promise.all(lines.map((l) => updateDoc(doc(db, 'products', l.product_id), {
-      stock: increment(l.qty),
-      cost: l.unit_cost,
-    })));
-    setLines([]); setInvoiceNo(''); setPaid(''); setSupplierId('');
-    flash(true, `Purchase received. ${lines.length} product${lines.length > 1 ? 's' : ''} restocked.`);
+    const nowIso = new Date().toISOString();
+    const paidAmt = Math.max(0, Math.min(Number(paid) || 0, total));
+    try {
+      const batch = writeBatch(db);
+      batch.set(doc(db, 'purchases', id), {
+        owner_id: dataOwnerId,
+        supplier_id: sup.id,
+        supplier_name: sup.name,
+        invoice_no: invoiceNo.trim(),
+        purchase_date: pDate,
+        lines,
+        total: Math.round(total * 100) / 100,
+        paid: paidAmt,
+        created_at: nowIso,
+      });
+      // Aggregate product stock & latest cost per product so each product is updated once per batch.
+      const productUpdates = new Map<string, { qty: number; cost: number }>();
+      lines.forEach((l, idx) => {
+        batch.set(doc(db, 'batches', `bat-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 6)}`), {
+          owner_id: dataOwnerId,
+          product_id: l.product_id,
+          product_name: l.name,
+          lot_no: invoiceNo.trim() || id,
+          qty_remaining: l.qty,
+          expiry_date: l.expiry_date || '',
+          unit_cost: l.unit_cost,
+          received_at: nowIso,
+        });
+        const prev = productUpdates.get(l.product_id);
+        productUpdates.set(l.product_id, { qty: (prev?.qty || 0) + l.qty, cost: l.unit_cost });
+      });
+      productUpdates.forEach((u, productId) => {
+        batch.update(doc(db, 'products', productId), { stock: increment(u.qty), cost: u.cost });
+      });
+      await batch.commit();
+      setLines([]); setInvoiceNo(''); setPaid(''); setSupplierId('');
+      flash(true, `Purchase received. ${lines.length} line${lines.length > 1 ? 's' : ''} restocked.`);
+    } catch {
+      flash(false, 'Could not save purchase. Check your connection and try again.');
+    } finally {
+      setBusy(false);
+    }
   };
 
-  const removeSupplier = (s: Supplier) => { if (confirm(`Delete ${s.name}?`)) deleteDoc(doc(db, 'suppliers', s.id)); };
+  const removeSupplier = async (s: Supplier) => {
+    if (!confirm(`Delete ${s.name}?`)) return;
+    try {
+      await deleteDoc(doc(db, 'suppliers', s.id));
+    } catch {
+      flash(false, 'Could not delete supplier.');
+    }
+  };
 
   const field = 'w-full min-w-0 rounded-xl border border-gray-300 px-3 py-2.5 text-sm focus:border-nx-blue focus:outline-none';
 

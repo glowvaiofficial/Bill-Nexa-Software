@@ -8,11 +8,15 @@ import { csvLine, rangeFor, type PeriodKey } from '@/lib/salesReport';
 
 export default function ItemsStockPage() {
   const { menuItems, categories, updateMenuItem, stockLogs, addStockLog, userProfile, activeStaff } = useAppState();
+  const canManage = !activeStaff || activeStaff.role === 'owner' || activeStaff.role === 'manager';
 
   const [activeTab, setActiveTab] = useState<'entry' | 'report'>('entry');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [reportDateFilter, setReportDateFilter] = useState<PeriodKey>('Today');
+  const [showReportFilter, setShowReportFilter] = useState(false);
+  const [reportSearch, setReportSearch] = useState('');
+  const [saving, setSaving] = useState(false);
 
   // Local draft stock quantities & tracking state for Tab 1
   const [draftStock, setDraftStock] = useState<Record<string, { qty: number; tracked: boolean }>>(() => {
@@ -41,8 +45,13 @@ export default function ItemsStockPage() {
 
   // Handle local changes
   const handleToggleTrack = (itemId: string, enabled: boolean) => {
+    if (!canManage) {
+      setToastMessage('Only the owner or a manager can change stock tracking.');
+      return;
+    }
+    const liveItem = menuItems.find((m) => m.id === itemId);
     setDraftStock((prev) => {
-      const current = prev[itemId] || { qty: 50, tracked: false };
+      const current = prev[itemId] || { qty: liveItem?.stock ?? 50, tracked: liveItem?.track_stock ?? true };
       return {
         ...prev,
         [itemId]: { ...current, tracked: enabled },
@@ -52,9 +61,10 @@ export default function ItemsStockPage() {
   };
 
   const handleQtyChange = (itemId: string, newQty: number) => {
-    const validQty = Math.max(0, newQty);
+    const validQty = Math.max(0, Number.isFinite(newQty) ? newQty : 0);
+    const liveItem = menuItems.find((m) => m.id === itemId);
     setDraftStock((prev) => {
-      const current = prev[itemId] || { qty: 50, tracked: true };
+      const current = prev[itemId] || { qty: liveItem?.stock ?? 50, tracked: liveItem?.track_stock ?? true };
       return {
         ...prev,
         [itemId]: { ...current, qty: validQty },
@@ -74,38 +84,50 @@ export default function ItemsStockPage() {
   });
 
   // Apply Stock changes
-  const handleApplyStock = () => {
-    if (!hasChanges) return;
+  const handleApplyStock = async () => {
+    if (!hasChanges || saving) return;
+    setSaving(true);
 
     const changedItemsLog: { name: string; menu_item_id: string; change: number }[] = [];
+    const failedIds = new Set<string>();
+    const pendingUpdates: Promise<void>[] = [];
 
     menuItems.forEach((item) => {
       if (!touchedIds.has(item.id)) return;
       const draft = draftStock[item.id];
-      if (draft) {
-        const initialStock = item.stock ?? 50;
-        const initialTracked = item.track_stock ?? true;
-        const diff = draft.qty - initialStock;
+      if (!draft) return;
+      const initialStock = item.stock ?? 50;
+      const initialTracked = item.track_stock ?? true;
+      const diff = draft.qty - initialStock;
+      const trackedChanged = draft.tracked !== initialTracked;
 
-        if (diff !== 0 || draft.tracked !== initialTracked) {
-          updateMenuItem(item.id, {
-            stock: draft.qty,
-            track_stock: draft.tracked,
-          });
+      if (diff !== 0 || trackedChanged) {
+        const patch: Partial<typeof item> = {};
+        if (diff !== 0 || !trackedChanged) patch.stock = draft.qty;
+        if (trackedChanged) patch.track_stock = draft.tracked;
 
-          if (diff !== 0) {
-            changedItemsLog.push({
-              name: item.name,
-              menu_item_id: item.id,
-              change: diff,
-            });
-          }
-        }
+        pendingUpdates.push(
+          updateMenuItem(item.id, patch).then((ok) => {
+            if (!ok) {
+              failedIds.add(item.id);
+              return;
+            }
+            if (diff !== 0) {
+              changedItemsLog.push({
+                name: item.name,
+                menu_item_id: item.id,
+                change: diff,
+              });
+            }
+          })
+        );
       }
     });
 
+    await Promise.all(pendingUpdates);
+
     if (changedItemsLog.length > 0) {
-      addStockLog({
+      await addStockLog({
         // The person who really made the change (the signed-in staff member, or the owner), not a fixed name.
         logged_by: activeStaff?.name || userProfile?.owner_name || 'Owner',
         source: 'Item Stock page',
@@ -113,8 +135,13 @@ export default function ItemsStockPage() {
       });
     }
 
-    setTouchedIds(new Set());
-    setToastMessage('Stock updated! ✅');
+    setSaving(false);
+    setTouchedIds(failedIds);
+    if (failedIds.size > 0) {
+      setToastMessage('Some stock updates could not be saved. Check your permissions or connection.');
+    } else {
+      setToastMessage('Stock updated! ✅');
+    }
   };
 
   // Filter items by category & search
@@ -128,9 +155,16 @@ export default function ItemsStockPage() {
   // The filter holds a period name ("Today", "This Week"...), so it is turned into real dates first. It used to compare the
   // word "Today" with a date such as "2026-12-03", which never matched, so the report was always empty and could not be exported.
   const stockRange = rangeFor(reportDateFilter, new Date());
+  const reportTerm = reportSearch.trim().toLowerCase();
   const filteredStockLogs = stockLogs.filter((log) => {
     const t = new Date(log.date).getTime();
-    return Number.isFinite(t) && t >= stockRange.from && t <= stockRange.to;
+    if (!Number.isFinite(t) || t < stockRange.from || t > stockRange.to) return false;
+    if (!reportTerm) return true;
+    return (
+      log.logged_by.toLowerCase().includes(reportTerm) ||
+      log.source.toLowerCase().includes(reportTerm) ||
+      log.items.some((it) => it.name.toLowerCase().includes(reportTerm))
+    );
   });
 
   // Export CSV for stock logs
@@ -253,7 +287,9 @@ export default function ItemsStockPage() {
                   {/* Items List */}
                   <div className="divide-y divide-gray-200">
                     {categoryItems.map((item) => {
-                      const draft = draftStock[item.id] || { qty: item.stock ?? 50, tracked: item.track_stock ?? true };
+                      const draft = touchedIds.has(item.id) && draftStock[item.id]
+                        ? draftStock[item.id]
+                        : { qty: item.stock ?? 50, tracked: item.track_stock ?? true };
                       const isTracked = draft.tracked;
 
                       return (
@@ -339,15 +375,15 @@ export default function ItemsStockPage() {
           {/* FIXED BOTTOM: Apply Stock Button */}
           <div className="fixed bottom-[78px] left-4 right-4 lg:bottom-5 lg:left-auto lg:right-6 lg:w-72 z-40">
             <button
-              disabled={!hasChanges}
+              disabled={!hasChanges || saving}
               onClick={handleApplyStock}
               className={`w-full py-3.5 rounded-xl text-sm font-bold transition-all shadow-lg cursor-pointer ${
-                hasChanges
+                hasChanges && !saving
                   ? 'bg-nx-blue text-white hover:bg-blue-700 shadow-blue-500/20'
                   : 'bg-gray-200 text-gray-400 cursor-not-allowed'
               }`}
             >
-              Apply Stock
+              {saving ? 'Saving…' : 'Apply Stock'}
             </button>
           </div>
         </div>
@@ -378,8 +414,9 @@ export default function ItemsStockPage() {
             <div className="flex items-center space-x-2">
               <button
                 type="button"
-                className="p-2 bg-blue-50 text-nx-blue rounded-lg border border-blue-200 hover:bg-blue-100 transition-colors cursor-pointer"
-                title="Filter options"
+                onClick={() => setShowReportFilter((v) => !v)}
+                className={`p-2 rounded-lg border transition-colors cursor-pointer ${showReportFilter ? 'bg-nx-blue text-white border-nx-blue' : 'bg-blue-50 text-nx-blue border-blue-200 hover:bg-blue-100'}`}
+                title="Filter stock report"
               >
                 <Filter className="w-4 h-4" />
               </button>
@@ -393,6 +430,20 @@ export default function ItemsStockPage() {
               </button>
             </div>
           </div>
+
+          {/* Optional report search filter */}
+          {showReportFilter && (
+            <div className="relative">
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+              <input
+                type="text"
+                value={reportSearch}
+                onChange={(e) => setReportSearch(e.target.value)}
+                placeholder="Filter by item name, staff, or source..."
+                className="w-full pl-9 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-lg text-xs text-nx-ink focus:bg-white focus:border-nx-blue focus:outline-none"
+              />
+            </div>
+          )}
 
           {/* Results count */}
           <div className="text-xs text-gray-500">

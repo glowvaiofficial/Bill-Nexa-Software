@@ -2,31 +2,67 @@
 
 import React, { useState } from 'react';
 import { useAppState } from '@/lib/store';
-import { Plus, AlertTriangle, CheckCircle2, X } from 'lucide-react';
+import { Plus, AlertTriangle, CheckCircle2, X, Trash2 } from 'lucide-react';
+import { Toast } from '@/components/ui/Toast';
 
 export default function RawMaterialsPage() {
-  const { rawMaterials, addRawMaterial, updateRawMaterialQty } = useAppState();
+  const { rawMaterials, addRawMaterial, updateRawMaterialQty, deleteRawMaterial, activeStaff } = useAppState();
+  const canManage = !activeStaff || activeStaff.role === 'owner' || activeStaff.role === 'manager';
   const [showModal, setShowModal] = useState(false);
   const [name, setName] = useState('');
   const [unit, setUnit] = useState('kg');
   const [quantity, setQuantity] = useState('');
   const [minThreshold, setMinThreshold] = useState('');
+  const [drafts, setDrafts] = useState<Record<string, string>>({});
+  const [saving, setSaving] = useState(false);
+  const [toast, setToast] = useState('');
 
-  const handleCreate = (e: React.FormEvent) => {
+  const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name || !quantity) return;
-
-    addRawMaterial({
-      name,
+    if (!canManage || !name.trim() || quantity === '' || saving) return;
+    const qty = Number(quantity);
+    const min = minThreshold === '' ? 5 : Number(minThreshold);
+    if (!(qty >= 0) || !(min >= 0)) {
+      setToast('Quantities must be zero or above.');
+      return;
+    }
+    setSaving(true);
+    const ok = await addRawMaterial({
+      name: name.trim(),
       unit,
-      quantity: Number(quantity),
-      min_threshold: Number(minThreshold) || 5,
+      quantity: qty,
+      min_threshold: min,
     });
-
+    setSaving(false);
+    if (!ok) {
+      setToast('Could not save raw material. Check permissions or connection.');
+      return;
+    }
     setName('');
     setQuantity('');
     setMinThreshold('');
     setShowModal(false);
+    setToast('Raw material added.');
+  };
+
+  const commitQty = async (id: string, nextQty: number) => {
+    const clamped = Math.max(0, Number.isFinite(nextQty) ? nextQty : 0);
+    const ok = await updateRawMaterialQty(id, clamped);
+    if (!ok) {
+      setToast('Could not update quantity. Check your connection.');
+      return;
+    }
+    setDrafts((prev) => {
+      const copy = { ...prev };
+      delete copy[id];
+      return copy;
+    });
+  };
+
+  const handleDelete = async (id: string, matName: string) => {
+    if (!canManage || !confirm(`Delete ${matName}?`)) return;
+    const ok = await deleteRawMaterial(id);
+    setToast(ok ? `${matName} deleted.` : 'Could not delete raw material.');
   };
 
   return (
@@ -41,13 +77,15 @@ export default function RawMaterialsPage() {
           </p>
         </div>
 
-        <button
-          onClick={() => setShowModal(true)}
-          className="px-4 py-2 bg-nx-blue text-white rounded-xl text-xs font-semibold hover:bg-indigo-800 transition-colors flex items-center space-x-1.5 shadow-xs"
-        >
-          <Plus className="w-4 h-4" />
-          <span>Add Raw Material</span>
-        </button>
+        {canManage && (
+          <button
+            onClick={() => setShowModal(true)}
+            className="px-4 py-2 bg-nx-blue text-white rounded-xl text-xs font-semibold hover:bg-indigo-800 transition-colors flex items-center space-x-1.5 shadow-xs"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Add Raw Material</span>
+          </button>
+        )}
       </div>
 
       {/* Table */}
@@ -63,8 +101,15 @@ export default function RawMaterialsPage() {
             </tr>
           </thead>
           <tbody>
-            {rawMaterials.map((rm) => {
+            {rawMaterials.length === 0 ? (
+              <tr>
+                <td colSpan={5} className="p-8 text-center text-gray-400">
+                  No raw materials added yet.
+                </td>
+              </tr>
+            ) : rawMaterials.map((rm) => {
               const isLow = rm.quantity <= rm.min_threshold;
+              const draftVal = drafts[rm.id] ?? String(rm.quantity);
               return (
                 <tr key={rm.id} className="border-b border-gray-200 hover:bg-gray-50">
                   <td className="p-3 font-semibold text-nx-ink">{rm.name}</td>
@@ -81,12 +126,45 @@ export default function RawMaterialsPage() {
                     </span>
                   </td>
                   <td className="p-3 text-right">
-                    <input
-                      type="number"
-                      value={rm.quantity}
-                      onChange={(e) => updateRawMaterialQty(rm.id, Number(e.target.value))}
-                      className="w-20 px-2 py-1 bg-white border border-gray-300 rounded-md text-xs text-right font-semibold focus:border-nx-blue focus:outline-none"
-                    />
+                    <div className="inline-flex items-center gap-1.5">
+                      <input
+                        type="number"
+                        min="0"
+                        step="any"
+                        value={draftVal}
+                        onChange={(e) => setDrafts((prev) => ({ ...prev, [rm.id]: e.target.value }))}
+                        onBlur={() => {
+                          const n = Number(draftVal);
+                          if (drafts[rm.id] !== undefined && Number.isFinite(n) && n !== rm.quantity) void commitQty(rm.id, n);
+                        }}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            e.preventDefault();
+                            void commitQty(rm.id, Number(draftVal));
+                          }
+                        }}
+                        className="w-20 px-2 py-1 bg-white border border-gray-300 rounded-md text-xs text-right font-semibold focus:border-nx-blue focus:outline-none"
+                      />
+                      {drafts[rm.id] !== undefined && Number(draftVal) !== rm.quantity && (
+                        <button
+                          type="button"
+                          onClick={() => void commitQty(rm.id, Number(draftVal))}
+                          className="px-2 py-1 rounded-md bg-nx-blue text-white text-[11px] font-bold hover:bg-blue-700"
+                        >
+                          Save
+                        </button>
+                      )}
+                      {canManage && (
+                        <button
+                          type="button"
+                          onClick={() => void handleDelete(rm.id, rm.name)}
+                          className="p-1 text-red-600 hover:bg-red-50 rounded-md"
+                          title="Delete material"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      )}
+                    </div>
                   </td>
                 </tr>
               );
@@ -166,9 +244,10 @@ export default function RawMaterialsPage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-nx-blue text-white rounded-xl text-xs font-semibold hover:bg-indigo-800"
+                  disabled={saving}
+                  className="px-4 py-2 bg-nx-blue text-white rounded-xl text-xs font-semibold hover:bg-indigo-800 disabled:opacity-60"
                 >
-                  Save Material
+                  {saving ? 'Saving…' : 'Save Material'}
                 </button>
               </div>
             </form>
@@ -176,6 +255,7 @@ export default function RawMaterialsPage() {
         </div>
       )}
 
+      {toast && <Toast message={toast} onClose={() => setToast('')} />}
     </div>
   );
 }

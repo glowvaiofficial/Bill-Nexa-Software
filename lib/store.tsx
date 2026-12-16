@@ -63,6 +63,7 @@ export interface UserProfile {
   alert_settings?: Record<string, unknown>;
   menu_seeded?: boolean;
   menu_source?: string;
+  menu_cards?: string[];
   razorpay_short_url?: string;
   razorpay_subscription_id?: string;
   last_paid_at?: string;
@@ -245,7 +246,7 @@ interface AppStateContextType {
   resetMenuData: () => Promise<void>;
   resetStockData: () => Promise<void>;
   resetCustomerData: () => Promise<void>;
-  addStockLog: (log: Omit<StockLog, 'id' | 'date'>) => void;
+  addStockLog: (log: Omit<StockLog, 'id' | 'date'>) => Promise<boolean>;
   closeShift: (shift: Omit<ShiftLog, 'closed_at' | 'id'> & { id?: string }) => Promise<boolean>;
   staffList: StaffMember[];
   coupons: Coupon[];
@@ -271,8 +272,9 @@ interface AppStateContextType {
     menuCard?: string
   ) => Promise<boolean>;
   toggleTableOccupancy: (tableId: string) => void;
-  addRawMaterial: (material: Omit<RawMaterial, 'id'>) => void;
-  updateRawMaterialQty: (id: string, qty: number) => void;
+  addRawMaterial: (material: Omit<RawMaterial, 'id'>) => Promise<boolean>;
+  updateRawMaterialQty: (id: string, qty: number) => Promise<boolean>;
+  deleteRawMaterial: (id: string) => Promise<boolean>;
   addCashEntry: (entry: Omit<CashDrawerEntry, 'id' | 'date'> & { date?: string }) => Promise<boolean>;
   addExpense: (expense: Omit<Expense, 'id' | 'date'>) => Promise<boolean>;
   addCustomer: (customer: Omit<Customer, 'id'>) => Promise<boolean>;
@@ -307,6 +309,16 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         setDataOwnerId(null);
         setStaffClaim(null);
         setUserProfile(null);
+        setMenuItems([]);
+        setCategories([]);
+        setRawMaterials([]);
+        setProducts([]);
+        setBatches([]);
+        setStockLogs([]);
+        setOrders([]);
+        setCoupons([]);
+        setLoyalty([]);
+        setStaffList([]);
         setIsAuthLoading(false);
         return;
       }
@@ -619,15 +631,16 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   };
 
   const loadSampleDemoData = () => {
-    if (!dataOwnerId) {
-      setCategories(INITIAL_CATEGORIES);
-      setMenuItems(INITIAL_MENU);
+    if (dataOwnerId) {
+      seedSampleMenu(dataOwnerId);
+      return;
     }
+    setCategories(INITIAL_CATEGORIES);
+    setMenuItems(INITIAL_MENU);
     setRawMaterials(INITIAL_RAW_MATERIALS);
     setExpenses(INITIAL_EXPENSES);
     setCustomers(INITIAL_CUSTOMERS);
     setEmployees(INITIAL_EMPLOYEES);
-    if (dataOwnerId) seedSampleMenu(dataOwnerId);
   };
 
   const [isHydrated, setIsHydrated] = useState(false);
@@ -777,6 +790,19 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     employees,
   ]);
 
+  // Keep menu cards in sync across devices via userProfile.menu_cards + existing categories/items.
+  useEffect(() => {
+    if (!dataOwnerId) return;
+    const discovered = new Set<string>([...DEFAULT_MENUS]);
+    (userProfile?.menu_cards || []).forEach((m) => { if (typeof m === 'string' && m.trim()) discovered.add(m.trim()); });
+    categories.forEach((c) => { if (c.menu_card && c.menu_card.trim()) discovered.add(c.menu_card.trim()); });
+    menuItems.forEach((i) => { if (i.menu_card && i.menu_card.trim()) discovered.add(i.menu_card.trim()); });
+    setMenus((prev) => {
+      const merged = Array.from(new Set([...prev, ...discovered]));
+      return merged.length === prev.length && merged.every((m, idx) => m === prev[idx]) ? prev : merged;
+    });
+  }, [dataOwnerId, userProfile?.menu_cards, categories, menuItems]);
+
   const addMenuCard = (menuName: string) => {
     const formatted = menuName.trim();
     if (!formatted) return;
@@ -785,8 +811,12 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       setActiveMenu(existing);
       return;
     }
-    setMenus((prev) => [...prev, formatted]);
+    const next = [...menus, formatted];
+    setMenus(next);
     setActiveMenu(formatted);
+    if (dataOwnerId) {
+      setDoc(doc(db, 'users', dataOwnerId), { menu_cards: next }, { merge: true }).catch((err) => console.warn('Menu card sync notice:', err));
+    }
   };
 
   // How many of an item (all portions together) are on the bill now.
@@ -857,30 +887,33 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   // failures are a transient blip, not a real outage), and only when every attempt is exhausted
   // does it fall back — flagged as unconfirmed, so the caller can make the invoice_no distinct
   // even if another offline device fell back to the same seq at the same time.
+  // Single transaction with native maxAttempts: 3 (never racing overlapping transactions on timeout,
+  // which caused 400 failed-precondition errors when a cold connection took >5s).
   const allocateInvoiceSeq = async (
     ownerId: string | null | undefined,
     fallback: number
   ): Promise<{ seq: number; confirmed: boolean }> => {
     if (!ownerId) return { seq: fallback, confirmed: false };
     const ref = doc(db, 'counters', `${ownerId}_invoice`);
-    for (let attempt = 0; attempt < 3; attempt++) {
-      try {
-        const next = runTransaction(db, async (tx) => {
+    try {
+      const next = runTransaction(
+        db,
+        async (tx) => {
           const snap = await tx.get(ref);
           const last = snap.exists() ? Number(snap.data().seq) || 0 : fallback - 1;
           const seq = Math.max(last, fallback - 1) + 1;
           tx.set(ref, { seq, owner_id: ownerId }, { merge: true });
           return seq;
-        });
-        const timeout = new Promise<number>((_, reject) => setTimeout(() => reject(new Error('Invoice counter timed out')), 5000));
-        const seq = await Promise.race([next, timeout]);
-        return { seq, confirmed: true };
-      } catch (err) {
-        console.warn(`Invoice counter notice (attempt ${attempt + 1}/3):`, err);
-        if (attempt < 2) await new Promise((r) => setTimeout(r, 400 * (attempt + 1)));
-      }
+        },
+        { maxAttempts: 3 }
+      );
+      const timeout = new Promise<number>((_, reject) => setTimeout(() => reject(new Error('Invoice counter timed out')), 12000));
+      const seq = await Promise.race([next, timeout]);
+      return { seq, confirmed: true };
+    } catch (err) {
+      console.warn('Invoice counter notice:', err);
+      return { seq: fallback, confirmed: false };
     }
-    return { seq: fallback, confirmed: false };
   };
 
   // Takes up to `want` from one stock field inside a transaction and returns how much was taken.
@@ -1052,7 +1085,7 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     for (const i of newOrder.items) {
       if (i.menu_item_id.startsWith('prod-')) {
         const productId = i.menu_item_id.slice(5);
-        updateDoc(doc(db, 'products', productId), { stock: increment(-i.qty) }).catch((err) => console.warn('Stock notice:', err));
+        await takeStock('products', productId, 'stock', i.qty);
         // Use up the batch that expires soonest first, so stock sells before it spoils.
         // Each batch is taken inside a transaction so two tills cannot sell the same units.
         let left = i.qty;
@@ -1331,10 +1364,18 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   };
 
   // A stock change is saved to the database as well as shown, so the Stock Report is still there after a reload and on every device.
-  const addStockLog = (log: Omit<StockLog, 'id' | 'date'>) => {
+  const addStockLog = async (log: Omit<StockLog, 'id' | 'date'>): Promise<boolean> => {
     const entry: StockLog = { ...log, id: `sl-${Date.now()}-${Math.floor(Math.random() * 1e6)}`, date: new Date().toISOString(), owner_id: dataOwnerId ?? undefined };
     setStockLogs((prev) => [entry, ...prev]);
-    if (dataOwnerId) setDoc(doc(db, 'stock_logs', entry.id), { ...entry, owner_id: dataOwnerId }).catch((err) => console.warn('Stock log notice:', err));
+    if (!dataOwnerId) return true;
+    try {
+      await setDoc(doc(db, 'stock_logs', entry.id), { ...entry, owner_id: dataOwnerId });
+      return true;
+    } catch (err) {
+      console.warn('Stock log notice:', err);
+      setStockLogs((prev) => prev.filter((s) => s.id !== entry.id));
+      return false;
+    }
   };
 
   useEffect(() => {
@@ -1611,23 +1652,17 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   };
 
   const deleteMenuItem = async (id: string): Promise<boolean> => {
-    let removed: MenuItem | undefined;
-    setMenuItems((prev) => {
-      removed = prev.find((item) => item.id === id);
-      return prev.filter((item) => item.id !== id);
-    });
+    const gone = menuItems.find((item) => item.id === id);
+    setMenuItems((prev) => prev.filter((item) => item.id !== id));
+    if (!dataOwnerId) return true;
     try {
       markMenuOwned();
       await deleteDoc(doc(db, 'menu_items', id));
-      const gone = menuItems.find((item) => item.id === id);
       if (gone) void logMenuChange('menu_item_deleted', gone.name, { price: gone.price }, null);
       return true;
     } catch (err) {
       console.warn('Menu item delete sync notice:', err);
-      if (removed) {
-        const restored = removed;
-        setMenuItems((prev) => [...prev, restored]);
-      }
+      if (gone) setMenuItems((prev) => [...prev, gone]);
       return false;
     }
   };
@@ -1660,6 +1695,7 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     setMenuItems((prev) => prev.filter(
       (item) => item.category_id !== id || !belongsToMenuCard(item.menu_card, targetMenuCard)
     ));
+    if (!dataOwnerId) return true;
     try {
       if (!categoryUsedByOtherMenu) await deleteDoc(doc(db, 'menu_categories', id));
       await Promise.all(removedItems.map((item) => deleteDoc(doc(db, 'menu_items', item.id))));
@@ -1693,7 +1729,7 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     const migratedItems = new Map<string, MenuItem>();
     const newItemsList: MenuItem[] = [];
 
-    extractedCategories.forEach((cat) => {
+    extractedCategories.forEach((cat, catIdx) => {
       const upperCatName = cat.name.toUpperCase();
       let existingCat = updatedCategories.find((c) =>
         c.name.toUpperCase() === upperCatName &&
@@ -1703,7 +1739,7 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
       if (!existingCat) {
         existingCat = {
-          id: `cat-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+          id: `cat-${Date.now()}-${catIdx}-${Math.random().toString(36).substring(2, 6)}`,
           name: upperCatName,
           sort_order: updatedCategories.length + 1,
           menu_card: targetMenuCard,
@@ -1726,18 +1762,18 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         });
       }
 
-      cat.items.forEach((item) => {
+      cat.items.forEach((item, itemIdx) => {
         const fullPrice = item.full_price || item.price;
         const halfPrice = item.half_price && item.half_price !== fullPrice ? item.half_price : null;
 
         newItemsList.push({
-          id: `m-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+          id: `m-${Date.now()}-${catIdx}-${itemIdx}-${Math.random().toString(36).substring(2, 6)}`,
           category_id: existingCat!.id,
-          menu_card: activeMenu,
+          menu_card: targetMenuCard,
           name: item.name,
           price: fullPrice,
           half_price: halfPrice,
-          image_url: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300',
+          image_url: '',
           is_available: true,
           stock: 50,
         });
@@ -1821,14 +1857,41 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }
   };
 
-  const addRawMaterial = (material: Omit<RawMaterial, 'id'>) => {
-    if (!dataOwnerId) return;
-    const id = 'rm-' + Date.now();
-    setDoc(doc(db, 'raw_materials', id), { ...material, id, owner_id: dataOwnerId }).catch((err) => console.warn('Raw material notice:', err));
+  const addRawMaterial = async (material: Omit<RawMaterial, 'id'>): Promise<boolean> => {
+    if (!dataOwnerId) return false;
+    const id = `rm-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`;
+    const qty = Math.max(0, Number(material.quantity) || 0);
+    const min = Math.max(0, Number(material.min_threshold) || 0);
+    try {
+      await setDoc(doc(db, 'raw_materials', id), { ...material, quantity: qty, min_threshold: min, id, owner_id: dataOwnerId });
+      return true;
+    } catch (err) {
+      console.warn('Raw material notice:', err);
+      return false;
+    }
   };
 
-  const updateRawMaterialQty = (id: string, qty: number) => {
-    updateDoc(doc(db, 'raw_materials', id), { quantity: qty }).catch((err) => console.warn('Raw material notice:', err));
+  const updateRawMaterialQty = async (id: string, qty: number): Promise<boolean> => {
+    if (!dataOwnerId) return false;
+    const valid = Math.max(0, Number.isFinite(qty) ? qty : 0);
+    try {
+      await updateDoc(doc(db, 'raw_materials', id), { quantity: valid });
+      return true;
+    } catch (err) {
+      console.warn('Raw material notice:', err);
+      return false;
+    }
+  };
+
+  const deleteRawMaterial = async (id: string): Promise<boolean> => {
+    if (!dataOwnerId) return false;
+    try {
+      await deleteDoc(doc(db, 'raw_materials', id));
+      return true;
+    } catch (err) {
+      console.warn('Raw material delete notice:', err);
+      return false;
+    }
   };
 
   const addExpense = async (expense: Omit<Expense, 'id' | 'date'>): Promise<boolean> => {
@@ -1971,6 +2034,7 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         toggleTableOccupancy,
         addRawMaterial,
         updateRawMaterialQty,
+        deleteRawMaterial,
         addCashEntry,
         addExpense,
         addCustomer,

@@ -21,9 +21,12 @@ import { Toast } from '@/components/ui/Toast';
 import { extractMenuFromImage, InvalidMenuPhotoError } from '@/lib/extractMenu';
 import { ExtractedMenuData } from '@/types';
 import { filterMenuCardData } from '@/lib/menuCards';
+import { SITE } from '@/components/site/siteConfig';
 
 export default function MenuDashboardPage() {
-  const { menus, activeMenu, setActiveMenu, addMenuCard, categories, menuItems, bulkSaveExtractedItems, resetMenuData, loadSampleDemoData, userProfile } = useAppState();
+  const { menus, activeMenu, setActiveMenu, addMenuCard, categories, menuItems, bulkSaveExtractedItems, resetMenuData, loadSampleDemoData, userProfile, dataOwnerId, activeStaff } = useAppState();
+  const canManageMenu = !activeStaff || activeStaff.role === 'owner' || activeStaff.role === 'manager';
+  const isSampleMenu = userProfile?.menu_source === 'sample';
 
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [showCategoryDropdown, setShowCategoryDropdown] = useState(false);
@@ -163,20 +166,23 @@ export default function MenuDashboardPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          {menuItems.length > 0 ? (
+          {canManageMenu && (menuItems.length > 0 ? (
             <button
               type="button"
               onClick={async () => {
-                if (confirm("Are you sure you want to clear all sample demo menu items to build your own custom menu?")) {
+                const msg = isSampleMenu
+                  ? "Clear all sample demo menu items to build your own custom menu?"
+                  : "Clear ALL menu categories and dishes? This cannot be undone.";
+                if (confirm(msg)) {
                   await resetMenuData();
-                  showToast("All sample demo menu items cleared! You can now add your own restaurant dishes.");
+                  showToast("Menu cleared! You can now add your own dishes.");
                 }
               }}
               className="px-3.5 py-1.5 bg-red-50 border border-red-200 text-red-700 rounded-full text-xs font-bold hover:bg-red-100 transition-colors flex items-center space-x-1.5 cursor-pointer shadow-xs"
-              title="Wipe demo items to build your custom menu from scratch"
+              title={isSampleMenu ? "Wipe demo items to build your custom menu from scratch" : "Clear all menu items"}
             >
               <Trash2 className="w-3.5 h-3.5 text-red-600" />
-              <span>Clear Demo Menu</span>
+              <span>{isSampleMenu ? 'Clear Demo Menu' : 'Clear Menu'}</span>
             </button>
           ) : (
             <button
@@ -190,25 +196,28 @@ export default function MenuDashboardPage() {
               <RotateCcw className="w-3.5 h-3.5 text-emerald-600" />
               <span>Load Sample Menu</span>
             </button>
+          ))}
+
+          {canManageMenu && (
+            <button
+              type="button"
+              onClick={() => setAddMenuCardOpen(true)}
+              className="px-3.5 py-1.5 bg-blue-50 border border-blue-200 text-nx-blue rounded-full text-xs font-bold hover:bg-blue-100 transition-colors flex items-center space-x-1.5 cursor-pointer shadow-xs"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              <span>+ Add Menu Card</span>
+            </button>
           )}
 
           <button
             type="button"
-            onClick={() => setAddMenuCardOpen(true)}
-            className="px-3.5 py-1.5 bg-blue-50 border border-blue-200 text-nx-blue rounded-full text-xs font-bold hover:bg-blue-100 transition-colors flex items-center space-x-1.5 cursor-pointer shadow-xs"
-          >
-            <Plus className="w-3.5 h-3.5" />
-            <span>+ Add Menu Card</span>
-          </button>
-
-          <button
-            type="button"
             onClick={async () => {
-              if (!userProfile?.uid) {
+              const ownerId = dataOwnerId || userProfile?.uid;
+              if (!ownerId) {
                 showToast('Sign in again to get your menu link.');
                 return;
               }
-              const link = `${window.location.origin}/order/${userProfile.uid}`;
+              const link = `${window.location.origin}/order/${ownerId}`;
               try {
                 await navigator.clipboard.writeText(link);
                 showToast('Menu link copied to clipboard!');
@@ -478,18 +487,18 @@ export default function MenuDashboardPage() {
                 <div className="bg-red-500 h-full w-full"></div>
               </div>
               <p className="text-[11px] text-gray-500 pt-1 font-semibold">
-                Upgrade to Growth Pro or Enterprise to upload unlimited menu dishes and unlock AI camera extraction!
+                Upgrade your Bill Nexa plan to unlock unlimited menu dishes and AI camera extraction.
               </p>
             </div>
 
             <div className="space-y-2 pt-1">
               <a
-                href="https://wa.me/919666777465?text=Hi%2C%20I%20want%20to%20upgrade%20my%20Bill%20Nexa%20Software%20Subscription%20Plan!"
+                href={SITE.whatsapp}
                 target="_blank"
                 rel="noreferrer"
                 className="w-full py-3 bg-nx-blue hover:bg-blue-700 text-white font-extrabold text-xs rounded-xl transition-colors flex items-center justify-center space-x-2 shadow-xs block"
               >
-                <span>Upgrade Plan with Super Admin ⚡</span>
+                <span>Contact Bill Nexa Support</span>
               </a>
 
               <button

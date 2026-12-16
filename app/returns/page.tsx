@@ -37,11 +37,15 @@ export default function ReturnsPage() {
 
   useEffect(() => {
     if (!dataOwnerId) return;
-    const unsub = onSnapshot(query(collection(db, 'returns'), where('owner_id', '==', dataOwnerId)), (s) => {
-      const list: ReturnRecord[] = [];
-      s.forEach((d) => list.push({ id: d.id, ...d.data() } as ReturnRecord));
-      setReturns(list.sort((a, b) => b.created_at.localeCompare(a.created_at)));
-    });
+    const unsub = onSnapshot(
+      query(collection(db, 'returns'), where('owner_id', '==', dataOwnerId)),
+      (s) => {
+        const list: ReturnRecord[] = [];
+        s.forEach((d) => list.push({ id: d.id, ...d.data() } as ReturnRecord));
+        setReturns(list.sort((a, b) => b.created_at.localeCompare(a.created_at)));
+      },
+      (err) => console.warn('Returns sync notice:', err),
+    );
     return () => unsub();
   }, [dataOwnerId]);
 
@@ -66,7 +70,11 @@ export default function ReturnsPage() {
   }, [orders, search]);
 
   // The ways this bill was paid. A refund goes back the same way (only the owner's own session may choose another).
-  const paidWith = (o: Order): string[] => (o.payments && o.payments.length ? o.payments.map((p) => p.method) : [o.payment_method]);
+  const paidWith = (o: Order): string[] => {
+    if (o.payments && o.payments.length) return o.payments.map((p) => p.method);
+    if (String(o.payment_method) === 'split') return ['cash', 'upi', 'card'];
+    return [o.payment_method];
+  };
   const isCreditBill = (o: Order) => o.payment_method === 'due' || o.is_credit === true;
   const methodAllowed = (o: Order, m: string) => (m === 'due' ? isCreditBill(o) : isOwnerSession || paidWith(o).includes(m));
   const pick = (o: Order) => {
@@ -160,9 +168,9 @@ export default function ReturnsPage() {
                         <td className="text-right">{done}</td>
                         <td className="text-right">
                           <input
-                            type="number" min={0} max={left} disabled={left <= 0}
+                            type="number" min={0} max={left} step={1} disabled={left <= 0}
                             value={qtys[idx] || ''}
-                            onChange={(e) => setQtys({ ...qtys, [idx]: Math.max(0, Math.min(left, Number(e.target.value) || 0)) })}
+                            onChange={(e) => setQtys({ ...qtys, [idx]: Math.max(0, Math.min(left, Math.floor(Number(e.target.value) || 0))) })}
                             className="w-20 rounded-lg border border-gray-300 px-2 py-1 text-right disabled:bg-gray-100"
                           />
                         </td>
@@ -182,7 +190,7 @@ export default function ReturnsPage() {
               </div>
               <div className="flex items-center justify-between">
                 <p className="text-sm font-bold">Refund: {money(refundTotal)}</p>
-                <button type="button" onClick={submit} disabled={busy || !canRefund} className="inline-flex items-center gap-2 rounded-xl bg-nx-blue px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"><Undo2 className="h-4 w-4" />Record return</button>
+                <button type="button" onClick={submit} disabled={busy || !canRefund || picks.length === 0} className="inline-flex items-center gap-2 rounded-xl bg-nx-blue px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"><Undo2 className="h-4 w-4" />{busy ? 'Recording…' : 'Record return'}</button>
               </div>
             </div>
           )}

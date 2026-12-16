@@ -35,27 +35,60 @@ export default function ProductsPage() {
     if (products.some((p) => p.barcode === code)) return setError('A product with this barcode already exists.');
     if (!name.trim()) return setError('Enter the product name.');
     const sell = Number(price);
+    const costNum = cost.trim() ? Number(cost) : 0;
+    const stockNum = stock.trim() ? Number(stock) : 0;
+    const lowNum = lowAt.trim() ? Number(lowAt) : 0;
     if (!(sell > 0)) return setError('Enter a selling price above zero.');
+    if (!(costNum >= 0) || !(stockNum >= 0) || !(lowNum >= 0)) return setError('Cost, stock, and alert level must be zero or above.');
     const id = `prd-${Date.now()}`;
-    await setDoc(doc(db, 'products', id), {
-      owner_id: dataOwnerId,
-      barcode: code,
-      name: name.trim(),
-      category: category.trim(),
-      price: sell,
-      cost: Number(cost) || 0,
-      stock: Number(stock) || 0,
-      low_stock_at: Number(lowAt) || 0,
-      active: true,
-      created_at: new Date().toISOString(),
-    });
-    setSaved(`${name.trim()} added.`);
-    setBarcode(''); setName(''); setCategory(''); setPrice(''); setCost(''); setStock('');
+    try {
+      await setDoc(doc(db, 'products', id), {
+        owner_id: dataOwnerId,
+        barcode: code,
+        name: name.trim(),
+        category: category.trim(),
+        price: sell,
+        cost: costNum,
+        stock: stockNum,
+        low_stock_at: lowNum,
+        active: true,
+        created_at: new Date().toISOString(),
+      });
+      setSaved(`${name.trim()} added.`);
+      setBarcode(''); setName(''); setCategory(''); setPrice(''); setCost(''); setStock('');
+    } catch {
+      setError('Could not add product. Check permissions or connection.');
+    }
   };
 
-  const adjust = (id: string, delta: number) => updateDoc(doc(db, 'products', id), { stock: increment(delta) });
-  const toggle = (id: string, active: boolean) => updateDoc(doc(db, 'products', id), { active: !active });
-  const remove = (id: string, n: string) => { if (confirm(`Delete ${n}?`)) deleteDoc(doc(db, 'products', id)); };
+  const adjust = async (id: string, currentStock: number, delta: number) => {
+    if (delta < 0 && currentStock <= 0) return;
+    setError('');
+    try {
+      await updateDoc(doc(db, 'products', id), { stock: increment(delta) });
+    } catch {
+      setError('Could not update stock. Check your connection.');
+    }
+  };
+
+  const toggle = async (id: string, active: boolean) => {
+    setError('');
+    try {
+      await updateDoc(doc(db, 'products', id), { active: !active });
+    } catch {
+      setError('Could not update product status.');
+    }
+  };
+
+  const remove = async (id: string, n: string) => {
+    if (!confirm(`Delete ${n}?`)) return;
+    setError('');
+    try {
+      await deleteDoc(doc(db, 'products', id));
+    } catch {
+      setError('Could not delete product.');
+    }
+  };
 
   return (
     <div className="space-y-6 font-sans text-nx-ink">
@@ -108,13 +141,13 @@ export default function ProductsPage() {
                     </div>
                     <div className="flex items-center gap-2">
                       {low && <span className="flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-bold text-amber-800"><AlertTriangle className="h-3 w-3" />Low</span>}
-                      <button type="button" onClick={() => adjust(p.id, -1)} className="h-7 w-7 rounded-lg bg-gray-100 font-bold">−</button>
+                      <button type="button" disabled={p.stock <= 0} onClick={() => void adjust(p.id, p.stock, -1)} className="h-7 w-7 rounded-lg bg-gray-100 font-bold disabled:opacity-40">−</button>
                       <span className="w-12 text-center font-mono font-bold">{p.stock}</span>
-                      <button type="button" onClick={() => adjust(p.id, 1)} className="h-7 w-7 rounded-lg bg-gray-100 font-bold">+</button>
+                      <button type="button" onClick={() => void adjust(p.id, p.stock, 1)} className="h-7 w-7 rounded-lg bg-gray-100 font-bold">+</button>
                       {canManage && (
                         <>
-                          <button type="button" onClick={() => toggle(p.id, p.active)} className="ml-2 text-[11px] font-semibold text-gray-600 hover:underline">{p.active ? 'Pause' : 'Resume'}</button>
-                          <button type="button" onClick={() => remove(p.id, p.name)} className="rounded-lg p-1.5 text-red-600 hover:bg-red-50" title="Delete"><Trash2 className="h-4 w-4" /></button>
+                          <button type="button" onClick={() => void toggle(p.id, p.active)} className="ml-2 text-[11px] font-semibold text-gray-600 hover:underline">{p.active ? 'Pause' : 'Resume'}</button>
+                          <button type="button" onClick={() => void remove(p.id, p.name)} className="rounded-lg p-1.5 text-red-600 hover:bg-red-50" title="Delete"><Trash2 className="h-4 w-4" /></button>
                         </>
                       )}
                     </div>

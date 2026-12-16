@@ -31,6 +31,7 @@ export const AddItemModal: React.FC<AddItemModalProps> = ({
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
+    if (!isOpen) return;
     if (itemToEdit) {
       setName(itemToEdit.name);
       setCategoryId(itemToEdit.category_id);
@@ -43,40 +44,65 @@ export const AddItemModal: React.FC<AddItemModalProps> = ({
       setCategoryId(activeMenuCategories[0]?.id || '');
       setPrice('');
       setHalfPrice('');
-      setImageUrl('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300');
+      setImageUrl('');
       setStation('kitchen');
     }
-  }, [itemToEdit, categories, menuItems, activeMenu, isOpen]);
+    // Only reset when the modal opens or target item changes; ignore background menuItems snapshots.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [itemToEdit?.id, isOpen]);
 
   if (!isOpen) return null;
 
+  // Compress uploaded photo to a small JPEG Data URL so it persists in Firestore across devices/reloads.
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      const url = URL.createObjectURL(e.target.files[0]);
-      setImageUrl(url);
-    }
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxSide = 240;
+        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          setImageUrl(canvas.toDataURL('image/jpeg', 0.75));
+        }
+      };
+      img.src = String(reader.result || '');
+    };
+    reader.readAsDataURL(file);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !price || saving) return;
+    const parsedPrice = Number(price);
+    const parsedHalf = halfPrice.trim() ? Number(halfPrice) : null;
+    if (!name.trim() || !(parsedPrice > 0) || saving) return;
+    if (parsedHalf !== null && !(parsedHalf > 0)) {
+      onSuccessToast('Half price must be above zero.');
+      return;
+    }
     setSaving(true);
 
     const ok = itemToEdit
       ? await updateMenuItem(itemToEdit.id, {
           name: name.trim(),
           category_id: categoryId || activeMenuCategories[0]?.id,
-          price: Number(price),
-          half_price: halfPrice ? Number(halfPrice) : null,
+          price: parsedPrice,
+          half_price: parsedHalf,
           image_url: imageUrl,
           station,
         })
       : await addMenuItem({
           name: name.trim(),
           category_id: categoryId || activeMenuCategories[0]?.id || 'cat-1',
-          price: Number(price),
-          half_price: halfPrice ? Number(halfPrice) : null,
-          image_url: imageUrl || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300',
+          price: parsedPrice,
+          half_price: parsedHalf,
+          image_url: imageUrl || '',
           is_available: true,
           stock: 50,
           station,
