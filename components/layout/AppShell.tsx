@@ -16,7 +16,7 @@ import { missingOutletDetails } from '@/lib/outletProfile';
 import { accountStatusOf, STATUS_MESSAGE, AccountStatus } from '@/lib/accountStatusCore';
 
 // Public or Standalone routes that do not require a signed-in session.
-const PUBLIC_ROUTES = ['/', '/login', '/register', '/forgot-password', '/features', '/printing', '/pricing', '/about', '/industries', '/faq', '/security', '/how-it-works', '/integrations', '/blog', '/careers', '/privacy', '/terms', '/refund-policy', '/demo', '/hardware', '/help'];
+const PUBLIC_ROUTES = ['/', '/login', '/mobile-auth', '/register', '/forgot-password', '/features', '/printing', '/pricing', '/about', '/industries', '/faq', '/security', '/how-it-works', '/integrations', '/blog', '/careers', '/privacy', '/terms', '/refund-policy', '/demo', '/hardware', '/help'];
 const PUBLIC_PREFIXES = ['/receipt', '/admin2006', '/table/', '/contact', '/staff/', '/order/', '/industries/', '/features/', '/blog/', '/help/'];
 
 function isPublicPath(pathname: string | null): boolean {
