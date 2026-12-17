@@ -134,6 +134,7 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
   const [printCount, setPrintCount] = useState(1);
   // Set while the WhatsApp bill is being saved and sent. Declared with the other state, above the early return.
   const [sendingWhatsApp, setSendingWhatsApp] = useState(false);
+  const [placing, setPlacing] = useState(false);
 
   // The overlay stays mounted between orders, so its own settings must be cleared once an order is done (the cart is
   // emptied after a save). Without this the next guest inherited the last bill's coupon, tip, extra charge, split
@@ -283,7 +284,6 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
   };
 
   // Place Final Order Action
-  const [placing, setPlacing] = useState(false);
   const handleFinalOrderSubmit = async () => {
     if (placing) return;
     const request = buildOrderRequest();
