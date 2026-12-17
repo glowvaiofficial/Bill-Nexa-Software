@@ -11,7 +11,12 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Missing Authorization token.' }, { status: 401 });
     }
     const decoded = await adminAuth().verifyIdToken(match[1]);
-    const token = await adminAuth().createCustomToken(decoded.uid);
+    const token = await adminAuth().createCustomToken(decoded.uid, {
+      owner_id: decoded.uid,
+      role: 'owner',
+      email: decoded.email || '',
+      email_verified: true,
+    });
     return NextResponse.json({ token });
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : 'Unable to create mobile session.';
