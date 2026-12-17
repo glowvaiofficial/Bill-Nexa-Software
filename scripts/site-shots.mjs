@@ -413,13 +413,12 @@ async function seed() {
 }
 
 // ---------- Capture ----------
-async function signIn(page, token) {
-  await page.evaluate(async ({ cfg, tok }) => {
-    const appMod = await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js');
-    const authMod = await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js');
-    const fbApp = appMod.initializeApp(cfg);
-    await authMod.signInWithCustomToken(authMod.getAuth(fbApp), tok);
-  }, { cfg: webConfig, tok: token });
+// Owner sessions need a verified Google account, so sign in the way the staff do: the outlet's staff page and the owner's PIN.
+async function signIn(page) {
+  await page.goto(BASE + '/staff/' + S.owner.code, { waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(2500);
+  for (const d of S.owner.pin) await page.getByRole('button', { name: d, exact: true }).first().click();
+  await page.waitForURL(/place-order|dashboard/, { timeout: 30000 });
 }
 
 // The outlet has staff, so a shared device first asks who is working. The owner picks their own name and PIN.
@@ -478,14 +477,13 @@ async function main() {
     const { receiptOrder, docs } = await seed();
     console.log(`Seeded ${docs} records.`);
     await auth.createUser({ uid, email: `${uid}@example.invalid`, displayName: 'Ravi Kumar' }).catch(() => undefined);
-    const token = await auth.createCustomToken(uid);
+    
 
     const want = (name) => ONLY.length === 0 || ONLY.includes(name);
     const desktop = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, locale: 'en-IN', timezoneId: 'Asia/Kolkata' });
     await desktop.clock.setFixedTime(SHOT_TIME);
     const page = await desktop.newPage();
-    await page.goto(BASE + '/login', { waitUntil: 'domcontentloaded' });
-    await signIn(page, token);
+    await signIn(page);
     await page.goto(BASE + '/dashboard', { waitUntil: 'domcontentloaded' });
     await settle(page, 5000);
 
@@ -546,8 +544,7 @@ async function main() {
       await save('staff-login', await mob.screenshot());
     }
     if (want('pos-phone')) {
-      await mob.goto(BASE + '/login', { waitUntil: 'domcontentloaded' });
-      await signIn(mob, token);
+      await signIn(mob);
       await mob.goto(BASE + '/place-order', { waitUntil: 'domcontentloaded' });
       await settle(mob, 4000);
       await save('pos-phone', await mob.screenshot());
