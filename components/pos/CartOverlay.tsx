@@ -283,10 +283,17 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
   };
 
   // Place Final Order Action
-  const handleFinalOrderSubmit = () => {
+  const [placing, setPlacing] = useState(false);
+  const handleFinalOrderSubmit = async () => {
+    if (placing) return;
     const request = buildOrderRequest();
     if (!request) return;
-    onPlaceOrder(request.method, request.details);
+    setPlacing(true);
+    try {
+      await onPlaceOrder(request.method, request.details);
+    } finally {
+      setPlacing(false);
+    }
   };
 
   // Saves the order, then sends its bill on WhatsApp. The bill is built from the saved order, so
@@ -1000,12 +1007,12 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
 
             <button
               type="button"
-              disabled={cart.length === 0}
+              disabled={cart.length === 0 || placing}
               onClick={handleFinalOrderSubmit}
               className="py-2.5 bg-nx-blue text-white rounded-full text-xs font-bold hover:bg-blue-700 transition-colors flex items-center justify-center space-x-1 shadow-xs cursor-pointer disabled:opacity-50"
             >
               <Printer className="w-3.5 h-3.5" />
-              <span>🖨️ Order</span>
+              <span>{placing ? 'Placing…' : '🖨️ Order'}</span>
             </button>
           </div>
         </div>

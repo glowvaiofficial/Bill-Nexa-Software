@@ -598,15 +598,17 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   // screen directly, because the listener would replace it with the database's state and the menu would flicker.
   const menuSeededRef = useRef<boolean | undefined>(undefined);
   const seedingRef = useRef(false);
+  const seedFailedRef = useRef(false);
   useEffect(() => { menuSeededRef.current = userProfile?.menu_seeded; }, [userProfile?.menu_seeded]);
 
   const seedSampleMenu = async (uid: string) => {
-    if (seedingRef.current) return;
+    // Only the owner's own sign-in may write the sample menu (a staff PIN sign-in cannot, and would just fail again and again).
+    if (seedingRef.current || seedFailedRef.current || auth.currentUser?.uid !== uid) return;
     seedingRef.current = true;
     try {
       // Already has the sample (from an earlier load)? Then nothing to add.
       const existing = await getDocs(query(collection(db, 'menu_items'), where('owner_id', '==', uid)));
-      if (existing.docs.some((d) => /^(m-d+|s.{1,10}-m-d+)$/.test(d.id))) return;
+      if (existing.docs.some((d) => /^(m-\d+|s.{1,10}-m-\d+)$/.test(d.id))) return;
       // The sample's ids are shared by every outlet, and a database record belongs to the outlet that wrote it. So each
       // outlet gets its own copies, with ids that start with its own uid.
       const prefix = `s${uid.slice(0, 10)}-`;
@@ -618,6 +620,7 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       menuSeededRef.current = true;
     } catch (err) {
       console.warn('Sample menu sync notice:', err);
+      seedFailedRef.current = true;
     } finally {
       seedingRef.current = false;
     }
@@ -907,7 +910,7 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         },
         { maxAttempts: 3 }
       );
-      const timeout = new Promise<number>((_, reject) => setTimeout(() => reject(new Error('Invoice counter timed out')), 12000));
+      const timeout = new Promise<number>((_, reject) => setTimeout(() => reject(new Error('Invoice counter timed out')), 4000));
       const seq = await Promise.race([next, timeout]);
       return { seq, confirmed: true };
     } catch (err) {

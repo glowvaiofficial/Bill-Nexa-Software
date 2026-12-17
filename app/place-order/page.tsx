@@ -195,7 +195,7 @@ export default function PlaceOrderPage() {
       // The bill is saved, so the cart is done with. Leaving it full let a second tap ring the same sale again.
       clearCart();
       setActiveReceipt(newOrder);
-      showToast(`Order #${newOrder.order_number} placed! ✅`);
+      showToast(`Order ${String(newOrder.order_number).replace(/^#?/, "#")} placed! ✅`);
     } catch (err) {
       console.error(err);
       showToast('Could not place the order. Please try again.');
@@ -238,7 +238,7 @@ export default function PlaceOrderPage() {
       clearCart();
       setCartOverlayOpen(false);
       setActiveReceipt(newOrder);
-      showToast(`Order #${newOrder.order_number} placed! ✅`);
+      showToast(`Order ${String(newOrder.order_number).replace(/^#?/, "#")} placed! ✅`);
       return newOrder;
     } catch (err) {
       console.error(err);
@@ -746,7 +746,7 @@ export default function PlaceOrderPage() {
         onCompleteOrder={() => {
           clearCart();
           if (activeReceipt) {
-            showToast(`Order #${activeReceipt.order_number} completed & cart reset! ✅`);
+            showToast(`Order ${String(activeReceipt.order_number).replace(/^#?/, "#")} completed & cart reset! ✅`);
           }
           setActiveReceipt(null);
         }}
