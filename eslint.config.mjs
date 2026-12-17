@@ -26,7 +26,7 @@ const eslintConfig = defineConfig([
   },
   // The live and screenshot scripts are plain Node scripts, not app code.
   { files: ['scripts/**', 'tests/live/**'], rules: { '@typescript-eslint/no-unused-vars': 'off' } },
-  globalIgnores(['.next/**', 'out/**', 'build/**', 'next-env.d.ts', 'node_modules/**', '.kilo/**', 'coverage/**']),
+  globalIgnores(['.next/**', 'out/**', 'build/**', 'next-env.d.ts', 'node_modules/**', '.kilo/**', 'coverage/**', 'mobile/**']),
 ]);
 
 export default eslintConfig;
