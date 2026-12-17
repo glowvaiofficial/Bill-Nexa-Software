@@ -910,7 +910,7 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         },
         { maxAttempts: 3 }
       );
-      const timeout = new Promise<number>((_, reject) => setTimeout(() => reject(new Error('Invoice counter timed out')), 4000));
+      const timeout = new Promise<number>((_, reject) => setTimeout(() => reject(new Error('Invoice counter timed out')), 2500));
       const seq = await Promise.race([next, timeout]);
       return { seq, confirmed: true };
     } catch (err) {
