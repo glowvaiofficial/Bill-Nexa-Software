@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   ActivityIndicator,
   KeyboardAvoidingView,
@@ -25,6 +26,11 @@ export const LoginScreen: React.FC = () => {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
+  // The staff code is remembered on this phone, so the next sign-in is only the PIN (owners can sign in this way too).
+  useEffect(() => {
+    AsyncStorage.getItem('bn-staff-code').then((c) => { if (c) setCode(c); }).catch(() => undefined);
+  }, []);
+
   const handleStaffLogin = async () => {
     setError('');
     if (!isFirebaseConfigured || !auth) {
@@ -37,6 +43,7 @@ export const LoginScreen: React.FC = () => {
     try {
       const res = await api.staffLogin(code.trim(), pin.trim());
       await signInWithCustomToken(auth, res.token);
+      AsyncStorage.setItem('bn-staff-code', code.trim()).catch(() => undefined);
     } catch (err: any) {
       setError(err?.message || 'Invalid staff code or PIN.');
     } finally {
@@ -114,7 +121,7 @@ export const LoginScreen: React.FC = () => {
           {mode === 'staff' ? (
             <View style={{ gap: 12 }}>
               <Text style={styles.helper}>
-                Enter the staff code from your outlet&rsquo;s Staff Access page and your 4-digit PIN. All bills &amp; stock sync live with the website.
+                Stays inside the app, no browser. Enter the staff code from your outlet&rsquo;s Staff Access page and your 4-digit PIN. Owners can sign in this way too. All bills &amp; stock sync live with the website.
               </Text>
               <View>
                 <Text style={styles.label}>Staff Code</Text>

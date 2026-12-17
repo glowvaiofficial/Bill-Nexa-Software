@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   auth,
   googleProvider,
@@ -17,6 +17,7 @@ export default function MobileAuthPage() {
   const [status, setStatus] = useState<'checking' | 'ready' | 'signing_in' | 'redirecting' | 'error'>('checking');
   const [error, setError] = useState('');
   const [deepLink, setDeepLink] = useState('');
+  const autoTried = useRef(false);
 
   const bridgeToApp = useCallback(async (u: User) => {
     setStatus('redirecting');
@@ -52,9 +53,23 @@ export default function MobileAuthPage() {
       if (!active) return;
       setUser(u);
       if (u) {
+        try { sessionStorage.removeItem('bn-auth-tried'); } catch { /* private mode */ }
         void bridgeToApp(u);
       } else {
         setStatus('ready');
+        // Go straight to Google, so the owner does not have to tap a button on this page first. Tried once per visit:
+        // if they come back without signing in (cancelled), the button below is shown instead of looping.
+        let tried = false;
+        try { tried = sessionStorage.getItem('bn-auth-tried') === '1'; } catch { /* private mode */ }
+        if (!autoTried.current && !tried) {
+          autoTried.current = true;
+          try { sessionStorage.setItem('bn-auth-tried', '1'); } catch { /* private mode */ }
+          setStatus('signing_in');
+          signInWithRedirect(auth, googleProvider).catch((err: unknown) => {
+            setError(err instanceof Error ? err.message : 'Google sign-in failed.');
+            setStatus('error');
+          });
+        }
       }
     });
 
