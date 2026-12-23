@@ -27,9 +27,9 @@ export function Wordmark({ className = '' }: { className?: string }) {
   );
 }
 
-// `tone` is accepted so existing call sites keep working; the header is the same on every page.
+// The home page passes tone="light" for a plain white bar without the offer strip. Every other page gets the full header.
 export function SiteHeader({ tone }: { tone?: "light" | "dark" }) {
-  void tone;
+  const plain = tone === 'light';
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -44,13 +44,13 @@ export function SiteHeader({ tone }: { tone?: "light" | "dark" }) {
   useEffect(() => setOpen(false), [pathname]);
 
   return (
-    <div className="fixed inset-x-0 top-0 z-50">
-      <div className="nx-dark flex h-9 items-center justify-center gap-3 px-4 text-[12.5px] font-semibold">
+    <div className="fixed inset-x-0 top-0 z-50" style={plain ? { '--nav-b': '74px' } as React.CSSProperties : undefined}>
+      {!plain && <div className="nx-dark flex h-9 items-center justify-center gap-3 px-4 text-[12.5px] font-semibold">
         <span className="hidden h-1.5 w-1.5 rounded-full bg-nx-gold sm:inline-block" />
         <span className="truncate"><span className="text-nx-gold">{PLAN.trialDays} days free</span> for every feature · no card · ₹{PLAN.monthly}/month after</span>
         <Link href={SITE.registerUrl} className="hidden items-center gap-1 text-white underline underline-offset-4 hover:text-nx-gold sm:inline-flex">Start now <ArrowRight className="h-3.5 w-3.5" /></Link>
-      </div>
-      <header className={`border-b-[1.5px] border-nx-ink bg-white/95 backdrop-blur-md transition-shadow ${scrolled ? 'shadow-[0_6px_0_-2px_rgba(11,16,38,0.08)]' : ''}`}>
+      </div>}
+      <header className={`${plain ? 'bg-white' : 'border-b-[1.5px] border-nx-ink bg-white/95 backdrop-blur-md'} transition-shadow ${scrolled ? 'shadow-[0_6px_0_-2px_rgba(11,16,38,0.08)]' : ''}`}>
         <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between gap-6 px-5 lg:px-10">
           <Link href="/" className="flex items-center gap-2.5" aria-label="Bill Nexa home">
             <BrandMark size={38} />

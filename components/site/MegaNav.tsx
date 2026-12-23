@@ -80,7 +80,7 @@ export function DesktopNav() {
       {current && (
         <div
           onMouseEnter={() => hold(current.key)}
-          className={`fixed left-1/2 top-[102px] z-50 -translate-x-1/2 rounded-[20px] border-[1.5px] border-nx-ink bg-white p-6 shadow-[0_8px_0_#0B1026] ${current.wide ? 'w-[min(1180px,calc(100vw-40px))]' : 'w-[min(440px,calc(100vw-40px))]'}`}
+          className={`fixed left-1/2 top-[var(--nav-b,102px)] z-50 -translate-x-1/2 rounded-[20px] border-[1.5px] border-nx-ink bg-white p-6 shadow-[0_8px_0_#0B1026] ${current.wide ? 'w-[min(1180px,calc(100vw-40px))]' : 'w-[min(440px,calc(100vw-40px))]'}`}
         >
           <p className="nx-kicker text-nx-ink/70">{current.heading}</p>
           {current.wide ? (
