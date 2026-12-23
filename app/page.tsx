@@ -6,6 +6,8 @@ import { SiteHeader, SiteFooter, FloatingWhatsApp } from '@/components/site/Site
 import { SITE } from '@/components/site/siteConfig';
 import { JsonLd } from '@/components/site/PageShell';
 import { TryCounter } from '@/components/site/landing/TryCounter';
+import { Motion } from '@/components/site/landing/Motion';
+import { Graphic, type GraphicName } from '@/components/site/landing/Graphics';
 import s from '@/components/site/landing/landing.module.css';
 import { INDUSTRIES, INDUSTRY_GROUPS, FEATURES, FEATURE_GROUPS, SETUP_STEPS, PLAN } from '@/lib/marketing/catalog';
 import { shot, type ShotName } from '@/lib/marketing/shots';
@@ -15,12 +17,12 @@ import { SITE_URL } from '@/lib/constants';
 const APK = 'https://github.com/glowvaiofficial/Bill-Nexa-Software/releases/latest/download/bill-nexa-release.apk';
 const rupees = (n: number) => `₹${n.toLocaleString('en-IN')}`;
 
-const PANELS: { title: string; text: string; shot: ShotName; href: string; link: string; look: string }[] = [
-  { title: 'The kitchen gets the ticket', text: 'Counter, table and online orders arrive oldest first, with a chime. After 15 minutes the ticket’s clock turns red.', shot: 'kitchen', href: '/features/kitchen-display', link: 'Kitchen display', look: 'bg-nx-gold' },
-  { title: 'The floor shows the table', text: 'Free, ordering or asking for the bill, with the running total. Guests can order from a QR code at their seat.', shot: 'floor', href: '/features/floor-plan', link: 'Floor plan and tables', look: 'bg-[#CFD6FF]' },
-  { title: 'The store room warns you early', text: 'Set a minimum for rice, oil or chicken, and see what needs a refill before the rush starts.', shot: 'raw-materials', href: '/features/inventory', link: 'Stock and ingredients', look: 'bg-[#A9E8D3]' },
-  { title: 'The cash drawer adds itself up', text: 'Opening cash, every cash bill and every rupee taken out, in one running total. You see who is on shift and what should be left.', shot: 'cash-drawer', href: '/features/cash-and-khata', link: 'Cash drawer and khata', look: 'bg-nx-ink text-white' },
-  { title: 'You close the day on one page', text: 'Bills, the cash, UPI and card split, and the cash that should be in the drawer. Print it or share it on WhatsApp.', shot: 'z-report', href: '/features/day-end-report', link: 'Day-end report', look: 'bg-nx-blue text-white' },
+const PANELS: { title: string; text: string; shot: ShotName; href: string; link: string; look: string; graphic: GraphicName }[] = [
+  { title: 'The kitchen gets the ticket', text: 'Counter, table and online orders arrive oldest first, with a chime. After 15 minutes the ticket’s clock turns red.', shot: 'kitchen', href: '/features/kitchen-display', link: 'Kitchen display', look: 'bg-nx-gold', graphic: 'kitchen' },
+  { title: 'The floor shows the table', text: 'Free, ordering or asking for the bill, with the running total. Guests can order from a QR code at their seat.', shot: 'floor', href: '/features/floor-plan', link: 'Floor plan and tables', look: 'bg-[#CFD6FF]', graphic: 'floor' },
+  { title: 'The store room warns you early', text: 'Set a minimum for rice, oil or chicken, and see what needs a refill before the rush starts.', shot: 'raw-materials', href: '/features/inventory', link: 'Stock and ingredients', look: 'bg-[#A9E8D3]', graphic: 'stock' },
+  { title: 'The cash drawer adds itself up', text: 'Opening cash, every cash bill and every rupee taken out, in one running total. You see who is on shift and what should be left.', shot: 'cash-drawer', href: '/features/cash-and-khata', link: 'Cash drawer and khata', look: 'bg-nx-ink text-white', graphic: 'cash' },
+  { title: 'You close the day on one page', text: 'Bills, the cash, UPI and card split, and the cash that should be in the drawer. Print it or share it on WhatsApp.', shot: 'z-report', href: '/features/day-end-report', link: 'Day-end report', look: 'bg-nx-blue text-white', graphic: 'day' },
 ];
 
 const CHANNELS = [
@@ -45,9 +47,14 @@ const FAQS = [
 const wrap = 'mx-auto max-w-[1280px] px-5 lg:px-10';
 const textLink = 'inline-flex min-h-11 items-center gap-2 font-bold underline decoration-2 underline-offset-[6px] hover:decoration-4';
 
+// Each word rises out of its own line. Screen readers still get one sentence.
+function Words({ text }: { text: string }) {
+  return <>{text.split(' ').map((w, i) => <React.Fragment key={i}>{i > 0 && ' '}<span className={s.word}><span style={{ '--d': i } as React.CSSProperties}>{w}</span></span></React.Fragment>)}</>;
+}
+
 export default function HomePage() {
   return (
-    <main className={`nx-site ${s.page} min-h-screen overflow-x-clip antialiased`}>
+    <main id="home" className={`nx-site ${s.page} min-h-screen overflow-x-clip antialiased`}>
       <JsonLd data={[
         { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.company, brand: SITE.name, url: SITE_URL, logo: `${SITE_URL}/logo.svg`, telephone: '+91-99127-99855', areaServed: 'IN' },
         {
@@ -59,15 +66,16 @@ export default function HomePage() {
           ],
         },
       ]} />
+      <Motion root="home" />
       <SiteHeader tone="light" />
 
       {/* Hero: a counter that works */}
       <section className="bg-nx-blue pb-16 pt-[104px] text-white lg:flex lg:min-h-[min(100vh,960px)] lg:items-center lg:pb-14">
         <div className={`${wrap} grid w-full items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14`}>
           <div className="min-w-0">
-            <h1 className={s.h1}>Restaurant billing you can learn by tapping</h1>
-            <p className="mt-6 max-w-[460px] text-[18px] text-white/90">Try it here. Tap a few dishes, then print. The bill comes out first and the kitchen ticket follows, as it does at your counter.</p>
-            <div className="mt-8 flex flex-wrap gap-4">
+            <h1 className={`${s.h1} ${s.now}`}><Words text="Restaurant billing you can learn by tapping" /></h1>
+            <p className={`${s.after} mt-6 max-w-[460px] text-[18px] text-white/90`}>Try it here. Tap a few dishes, then print. The bill comes out first and the kitchen ticket follows, as it does at your counter.</p>
+            <div className={`${s.after} mt-8 flex flex-wrap gap-4`}>
               <Link href={SITE.registerUrl} className="nx-btn nx-btn-gold">Start {PLAN.trialDays} days free <ArrowRight className="h-4 w-4" /></Link>
               <Link href="/demo" className="nx-btn nx-btn-light">Book a demo</Link>
             </div>
@@ -81,18 +89,19 @@ export default function HomePage() {
       {/* What happens after the bill */}
       <section id="product" className="py-24 lg:py-32">
         <div className={wrap}>
-          <h2 className={`${s.h2} max-w-[900px]`}>One bill at the counter keeps the whole outlet up to date</h2>
+          <h2 data-r className={`${s.h2} max-w-[900px]`}><Words text="One bill at the counter keeps the whole outlet up to date" /></h2>
           <div className={`${s.stack} mt-14`}>
             {PANELS.map((p, i) => {
               const img = shot(p.shot);
               return (
-                <article key={p.title} className={`${s.panel} ${p.look}`} style={{ '--i': i } as React.CSSProperties}>
+                <article key={p.title} data-panel className={`${s.panel} ${p.look}`} style={{ '--i': i } as React.CSSProperties}>
                   <div className="p-7 pb-0 sm:p-10 sm:pb-0 lg:p-12 lg:pr-8">
                     <h3 className="text-[clamp(28px,3vw,42px)] font-bold leading-[1.05]">{p.title}</h3>
                     <p className="mt-5 max-w-[420px] text-[17.5px]">{p.text}</p>
                     <Link href={p.href} className={`${textLink} mt-5`}>{p.link} <ArrowRight className="h-4 w-4" /></Link>
+                    <Graphic name={p.graphic} />
                   </div>
-                  <div className={s.screen}><Image src={img.src} width={img.width} height={img.height} alt={img.alt} sizes="(min-width: 1024px) 60vw, 100vw" /></div>
+                  <div className={s.screen} data-r><Image src={img.src} width={img.width} height={img.height} alt={img.alt} sizes="(min-width: 1024px) 60vw, 100vw" /></div>
                 </article>
               );
             })}
@@ -104,13 +113,13 @@ export default function HomePage() {
       <section className="bg-nx-ink py-24 text-white lg:py-32">
         <div className={wrap}>
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <h2 className={`${s.h2} max-w-[760px]`}>Six ways to reach your customers, one place to run them</h2>
+            <h2 data-r className={`${s.h2} max-w-[760px]`}><Words text="Six ways to reach your customers, one place to run them" /></h2>
             <Link href="/integrations" className={`${textLink} shrink-0`}>What Bill Nexa works with <ArrowRight className="h-4 w-4" /></Link>
           </div>
-          <div className={`${s.rail} mt-14`}>
+          <div className={`${s.rail} mt-14`} data-r>
             <div className={s.tickets}>
-              {CHANNELS.map((c) => (
-                <Link key={c.title} href={c.href} className={s.ticket}>
+              {CHANNELS.map((c, i) => (
+                <Link key={c.title} href={c.href} className={s.ticket} style={{ '--d': i } as React.CSSProperties}>
                   <c.icon className="h-8 w-8 text-nx-blue" strokeWidth={1.8} />
                   <h3 className="mt-6 text-[23px] font-bold leading-[1.05]">{c.title}</h3>
                   <p className="mt-3 text-[15.5px] !leading-snug">{c.text}</p>
@@ -133,9 +142,9 @@ export default function HomePage() {
               <Link href="/hardware" className={textLink}>Check your hardware <ArrowRight className="h-4 w-4" /></Link>
             </div>
           </div>
-          <div className={s.rolls} role="img" aria-label="The same bill on 58, 72 and 80 mm paper, drawn to scale">
+          <div className={s.rolls} data-r role="img" aria-label="The same bill on 58, 72 and 80 mm paper, drawn to scale">
             {[58, 72, 80].map((mm) => (
-              <div key={mm} className={s.roll} style={{ '--w': mm } as React.CSSProperties}>
+              <div key={mm} className={s.roll} style={{ '--w': mm, '--d': (mm - 58) / 11 } as React.CSSProperties}>
                 <div className={s.slip}>
                   <p>Your Outlet</p>
                   <ul>{[['1 Biryani', '260'], ['2 Naan', '90'], ['1 Lassi', '90'], ['CGST', '11'], ['SGST', '11']].map(([a, b]) => <li key={a}><span>{a}</span><span>{b}.00</span></li>)}</ul>
@@ -154,10 +163,10 @@ export default function HomePage() {
           <h2 className={`${s.h2} max-w-[800px]`}>Find your kind of outlet</h2>
           <div className={`${s.outlets} mt-14 space-y-12`}>
             {INDUSTRY_GROUPS.map((g) => (
-              <div key={g.id} className="grid gap-4 lg:grid-cols-[240px_1fr] lg:gap-10">
+              <div key={g.id} data-r className="grid gap-4 lg:grid-cols-[240px_1fr] lg:gap-10">
                 <h3 className="text-[18px] font-bold !tracking-normal text-nx-blue lg:pt-3">{g.name}</h3>
                 <ul className="flex flex-wrap gap-x-8 gap-y-2 font-head text-[clamp(26px,3.3vw,46px)] font-semibold leading-[1.2] tracking-[-0.035em]">
-                  {INDUSTRIES.filter((i) => i.group === g.id).map((i) => <li key={i.slug}><Link href={`/industries/${i.slug}`} className="inline-block py-1">{i.name}</Link></li>)}
+                  {INDUSTRIES.filter((i) => i.group === g.id).map((i, n) => <li key={i.slug} style={{ '--d': n } as React.CSSProperties}><Link href={`/industries/${i.slug}`} className="inline-block py-1">{i.name}</Link></li>)}
                 </ul>
               </div>
             ))}
@@ -177,11 +186,11 @@ export default function HomePage() {
                 <Link href="/pricing" className={textLink}>Read the pricing page <ArrowRight className="h-4 w-4" /></Link>
               </div>
             </div>
-            <dl className="self-center border-t-2 border-nx-ink">
-              {PLAN.options.map((o) => {
+            <dl data-r className={`${s.prices} self-center`}>
+              {PLAN.options.map((o, i) => {
                 const saved = PLAN.monthly * o.months - o.price;
                 return (
-                  <div key={o.months} className="flex items-baseline justify-between gap-4 border-b-2 border-nx-ink py-4">
+                  <div key={o.months} className="flex items-baseline justify-between gap-4 py-4" style={{ '--d': i } as React.CSSProperties}>
                     <dt className="text-[18px] font-semibold">{o.label}{saved > 0 && <span className="ml-3 inline-block rounded-md bg-nx-ink px-2.5 py-1 text-[14px] text-white">Save {rupees(saved)}</span>}</dt>
                     <dd className="font-head text-[clamp(32px,4vw,54px)] font-bold leading-none tracking-[-0.045em]">{rupees(o.price)}</dd>
                   </div>
@@ -206,10 +215,10 @@ export default function HomePage() {
       <section className="py-24 lg:py-32">
         <div className={wrap}>
           <h2 className={`${s.h2} max-w-[860px]`}>From Google sign-in to your first bill in six steps</h2>
-          <ol className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          <ol className={`${s.steps} mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3`}>
             {SETUP_STEPS.map((st, i) => (
-              <li key={st.title}>
-                <span className="font-head text-[64px] font-bold leading-none tracking-[-0.05em] text-nx-blue">{i + 1}</span>
+              <li key={st.title} data-r style={{ '--d': i % 3 } as React.CSSProperties}>
+                <span className="inline-block font-head text-[64px] font-bold leading-none tracking-[-0.05em] text-nx-blue">{i + 1}</span>
                 <h3 className="mt-4 text-[24px] font-bold leading-tight">{st.title}</h3>
                 <p className="mt-3 max-w-[380px] text-[16.5px] text-nx-ink/80">{st.text}</p>
               </li>
@@ -258,7 +267,7 @@ export default function HomePage() {
       {/* Close */}
       <section className="bg-nx-blue py-24 text-white lg:py-36">
         <div className={wrap}>
-          <h2 className="max-w-[1100px] text-[clamp(48px,8.4vw,128px)] font-bold leading-[.92] !tracking-[-0.055em]">Open your first bill today</h2>
+          <h2 data-r className="max-w-[1100px] text-[clamp(48px,8.4vw,128px)] font-bold leading-[.92] !tracking-[-0.055em]"><Words text="Open your first bill today" /></h2>
           <div className="mt-12 flex flex-wrap items-center gap-x-5 gap-y-5">
             <Link href={SITE.registerUrl} className="nx-btn nx-btn-gold">Start {PLAN.trialDays} days free <ArrowRight className="h-4 w-4" /></Link>
             <Link href="/demo" className="nx-btn nx-btn-light">Book a demo</Link>
