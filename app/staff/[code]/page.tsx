@@ -65,10 +65,10 @@ export default function StaffLoginPage() {
 
         <div className="grid grid-cols-3 gap-3">
           {['1','2','3','4','5','6','7','8','9'].map((d) => (
-            <button key={d} type="button" onClick={() => press(d)} disabled={busy} className="h-14 rounded-xl border-[1.5px] border-nx-ink bg-white text-xl font-bold shadow-[3px_3px_0_#0B1026] transition-transform hover:bg-nx-blue-tint active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:opacity-50">{d}</button>
+            <button key={d} type="button" onClick={() => press(d)} disabled={busy} className="h-14 rounded-xl border-[1.5px] border-nx-ink bg-white text-xl font-bold shadow-[0_3px_0_#0B1026] transition-transform hover:bg-nx-blue-tint active:translate-y-0.5 active:shadow-none disabled:opacity-50">{d}</button>
           ))}
           <span />
-          <button type="button" onClick={() => press('0')} disabled={busy} className="h-14 rounded-xl border-[1.5px] border-nx-ink bg-white text-xl font-bold shadow-[3px_3px_0_#0B1026] transition-transform hover:bg-nx-blue-tint active:translate-x-0.5 active:translate-y-0.5 active:shadow-none disabled:opacity-50">0</button>
+          <button type="button" onClick={() => press('0')} disabled={busy} className="h-14 rounded-xl border-[1.5px] border-nx-ink bg-white text-xl font-bold shadow-[0_3px_0_#0B1026] transition-transform hover:bg-nx-blue-tint active:translate-y-0.5 active:shadow-none disabled:opacity-50">0</button>
           <button type="button" onClick={() => { setPin(pin.slice(0, -1)); setError(''); }} className="h-14 rounded-xl flex items-center justify-center text-nx-ink/70 hover:bg-nx-blue-tint"><Delete className="h-5 w-5" aria-label="Delete" /></button>
         </div>
       </div>

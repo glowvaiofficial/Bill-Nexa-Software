@@ -487,7 +487,7 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
               className="w-full py-2 bg-white border border-dashed border-nx-blue text-nx-blue rounded-xl text-xs font-bold hover:bg-blue-50 transition-colors flex items-center justify-center space-x-1.5 cursor-pointer shadow-2xs"
             >
               <Plus className="w-3.5 h-3.5" />
-              <span>+ Add Temporary Item</span>
+              <span>Add temporary item</span>
             </button>
 
             {/* Bill Calculations Card Inside Section 1 */}
@@ -993,7 +993,7 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
               className="py-2.5 bg-white border border-gray-300 text-gray-700 rounded-full text-xs font-bold hover:bg-gray-50 transition-colors flex items-center justify-center space-x-1 cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>← Menu</span>
+              <span>Menu</span>
             </button>
 
             <button
@@ -1002,7 +1002,7 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
               className="py-2.5 bg-gray-100 border border-gray-300 text-gray-900 rounded-full text-xs font-bold hover:bg-gray-200 transition-colors flex items-center justify-center space-x-1 cursor-pointer"
             >
               <Printer className="w-3.5 h-3.5 text-gray-700" />
-              <span>🖨️ KOT</span>
+              <span>KOT</span>
             </button>
 
             <button
@@ -1012,7 +1012,7 @@ export const CartOverlay: React.FC<CartOverlayProps> = ({
               className="py-2.5 bg-nx-blue text-white rounded-full text-xs font-bold hover:bg-blue-700 transition-colors flex items-center justify-center space-x-1 shadow-xs cursor-pointer disabled:opacity-50"
             >
               <Printer className="w-3.5 h-3.5" />
-              <span>{placing ? 'Placing…' : '🖨️ Order'}</span>
+              <span>{placing ? 'Placing…' : 'Order'}</span>
             </button>
           </div>
         </div>

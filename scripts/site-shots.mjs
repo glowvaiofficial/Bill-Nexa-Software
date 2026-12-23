@@ -458,9 +458,9 @@ async function addToCart(page, name, portion = 'plain') {
   const card = page.locator('div.rounded-xl', { has: page.locator('h3', { hasText: name }) }).first();
   await card.scrollIntoViewIfNeeded();
   if (portion === 'half') {
-    await card.getByRole('button', { name: /\+ Half/ }).first().click();
+    await card.getByRole('button', { name: /^\s*Half\s*$/ }).first().click();
   } else if (portion === 'full') {
-    await card.getByRole('button', { name: /\+ Add/ }).first().click();
+    await card.getByRole('button', { name: /^\s*Add\s*$/ }).first().click();
     await page.getByText('2 Persons', { exact: true }).click();
     await page.getByRole('button', { name: /^Add\s*•/ }).click();
   } else {
@@ -472,7 +472,7 @@ async function addToCart(page, name, portion = 'plain') {
 async function main() {
   console.log(`Demo outlet ${uid}. Screens are captured as at ${SHOT_TIME.toISOString()} (8:15 pm IST, ${SHOT_DAY}).`);
   fs.writeFileSync(path.join(process.env.TEMP || '.', 'site-shots-last-uid.txt'), uid);
-  const browser = await chromium.launch({ channel: 'chrome', headless: true });
+  const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] });
   try {
     const { receiptOrder, docs } = await seed();
     console.log(`Seeded ${docs} records.`);

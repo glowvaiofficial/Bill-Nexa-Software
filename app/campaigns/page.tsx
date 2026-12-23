@@ -100,7 +100,7 @@ export default function CampaignsPage() {
 
       {canManage && (
         <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr]">
-          <div className="space-y-3 rounded-2xl border border-gray-200 p-5">
+          <div className="space-y-3 rounded-2xl border border-gray-200 bg-white p-5">
             <p className="text-[11px] font-bold uppercase tracking-wide text-gray-500">New campaign</p>
             <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Campaign name, e.g. Weekend biryani offer" className={field} />
             <textarea value={message} onChange={(e) => setMessage(e.target.value)} rows={4} className={field} />
@@ -117,7 +117,7 @@ export default function CampaignsPage() {
             <button type="button" onClick={saveCampaign} className="inline-flex items-center gap-2 rounded-xl bg-nx-blue px-4 py-2.5 text-sm font-semibold text-white">Save campaign</button>
           </div>
 
-          <div className="rounded-2xl border border-gray-200 p-5">
+          <div className="rounded-2xl border border-gray-200 bg-white p-5">
             <p className="text-[11px] font-bold uppercase tracking-wide text-gray-500">Campaigns ({campaigns.length})</p>
             {campaigns.length === 0 ? <p className="mt-4 text-sm text-gray-500">No campaigns yet.</p> : (
               <ul className="mt-3 divide-y divide-gray-100">
@@ -140,7 +140,7 @@ export default function CampaignsPage() {
       )}
 
       {active && (
-        <div className="rounded-2xl border border-gray-200 p-5">
+        <div className="rounded-2xl border border-gray-200 bg-white p-5">
           <div className="mb-3 flex items-center justify-between">
             <p className="font-bold">{active.title}</p>
             <p className="text-xs text-gray-500">{sentPhones.size} of {active.recipients.length} sent</p>

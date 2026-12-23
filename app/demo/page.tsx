@@ -53,7 +53,7 @@ export default function DemoPage() {
           <ol className="relative space-y-6 before:absolute before:bottom-4 before:left-[23px] before:top-4 before:w-[2px] before:bg-nx-ink/20 before:content-['']">
             {STEPS.map((s, i) => (
               <li key={s.t} className="relative flex gap-5">
-                <span className="relative z-10 grid h-12 w-12 shrink-0 place-items-center rounded-xl border-[1.5px] border-nx-ink bg-nx-gold font-head text-[18px] font-extrabold shadow-[3px_3px_0_#0B1026]">{i + 1}</span>
+                <span className="relative z-10 grid h-12 w-12 shrink-0 place-items-center rounded-xl border-[1.5px] border-nx-ink bg-nx-gold font-head text-[18px] font-extrabold shadow-[0_3px_0_#0B1026]">{i + 1}</span>
                 <div className="nx-card min-w-0 flex-1 p-6">
                   <h3 className="text-[22px] font-bold leading-tight">{s.t}</h3>
                   <p className="mt-2 text-[15.5px] leading-relaxed text-nx-ink/70">{s.d}</p>

@@ -159,7 +159,7 @@ export default function PurchasesPage() {
       {msg && <p className={`rounded-xl px-4 py-2 text-sm font-semibold ${msg.ok ? 'bg-emerald-50 text-emerald-800' : 'bg-red-50 text-red-700'}`}>{msg.text}</p>}
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <form onSubmit={addSupplier} className="space-y-3 rounded-2xl border border-gray-200 p-5">
+        <form onSubmit={addSupplier} className="space-y-3 rounded-2xl border border-gray-200 bg-white p-5">
           <p className="text-[11px] font-bold uppercase tracking-wide text-gray-500">Add a supplier</p>
           <input value={sName} onChange={(e) => setSName(e.target.value)} placeholder="Supplier name" className={field} />
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -177,7 +177,7 @@ export default function PurchasesPage() {
           </ul>
         </form>
 
-        <form onSubmit={savePurchase} className="space-y-3 rounded-2xl border border-gray-200 p-5">
+        <form onSubmit={savePurchase} className="space-y-3 rounded-2xl border border-gray-200 bg-white p-5">
           <p className="text-[11px] font-bold uppercase tracking-wide text-gray-500">Receive a purchase</p>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <select value={supplierId} onChange={(e) => setSupplierId(e.target.value)} className={field}>
@@ -223,7 +223,7 @@ export default function PurchasesPage() {
         </form>
       </div>
 
-      <div className="rounded-2xl border border-gray-200 p-5">
+      <div className="rounded-2xl border border-gray-200 bg-white p-5">
         <p className="text-[11px] font-bold uppercase tracking-wide text-gray-500">Purchase history</p>
         {purchases.length === 0 ? <p className="mt-4 text-sm text-gray-500">No purchases yet.</p> : (
           <table className="mt-3 w-full text-sm">

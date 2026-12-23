@@ -377,7 +377,7 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="space-y-6 bg-white max-w-4xl font-sans select-none pb-24">
+    <div className="space-y-6 max-w-5xl mx-auto font-sans select-none pb-24">
       
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-200 pb-5">

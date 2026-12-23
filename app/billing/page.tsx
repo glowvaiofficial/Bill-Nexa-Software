@@ -211,7 +211,7 @@ export default function BillingPage() {
   const paidUntil = view.periodEnd && (view.state === 'active' || view.state === 'grace') ? view.periodEnd : null;
 
   return (
-    <div className="max-w-4xl space-y-6">
+    <div className="mx-auto max-w-5xl space-y-6">
       <div>
         <h1 className="text-2xl font-black text-nx-ink">Billing plan</h1>
         <p className="text-sm text-gray-700">Pay for the months you need. Extra months are added to the end of your paid period.</p>

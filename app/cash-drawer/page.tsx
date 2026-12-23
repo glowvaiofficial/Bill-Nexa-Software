@@ -307,7 +307,7 @@ export default function CashDrawerPage() {
       </div>
 
       {/* DATE NAVIGATION BAR */}
-      <div className="flex items-center justify-between bg-gray-50 border border-gray-200 rounded-xl p-2.5 shadow-2xs">
+      <div className="flex items-center justify-between bg-white border border-gray-200 rounded-xl p-2.5 shadow-2xs">
         <button
           type="button"
           onClick={handlePrevDay}
@@ -362,7 +362,7 @@ export default function CashDrawerPage() {
       )}
 
       {/* CARD 1 — CASH DRAWER SUMMARY */}
-      <div className="bg-nx-blue-tint border border-indigo-100 rounded-xl p-4 shadow-xs space-y-3">
+      <div className="bg-white border border-gray-200 rounded-xl p-5 space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-bold text-nx-ink flex items-center space-x-2">
             <Wallet className="w-5 h-5 text-nx-blue" />
@@ -448,7 +448,7 @@ export default function CashDrawerPage() {
       </div>
 
       {/* CARD 2 — CASH IN */}
-      <div className="bg-nx-blue-tint border border-indigo-100 rounded-xl p-4 shadow-xs space-y-3">
+      <div className="bg-white border border-gray-200 rounded-xl p-5 space-y-3">
         <div
           onClick={() => setCashInExpanded(!cashInExpanded)}
           className="flex items-center justify-between cursor-pointer"
@@ -477,7 +477,7 @@ export default function CashDrawerPage() {
               <div className="space-y-1 text-gray-600 pl-2">
                 {dateCashOrders.map((ord) => (
                   <div key={ord.id} className="flex justify-between text-[11px]">
-                    <span>Order #{ord.order_number} ({new Date(ord.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})</span>
+                    <span>Order {String(ord.order_number).replace(/^#?/, '#')} ({new Date(ord.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})</span>
                     <span className="font-semibold text-gray-800">₹{ord.total}</span>
                   </div>
                 ))}
@@ -507,7 +507,7 @@ export default function CashDrawerPage() {
       </div>
 
       {/* CARD 3 — CASH OUT */}
-      <div className="bg-nx-blue-tint border border-indigo-100 rounded-xl p-4 shadow-xs space-y-3">
+      <div className="bg-white border border-gray-200 rounded-xl p-5 space-y-3">
         <div
           onClick={() => setCashOutExpanded(!cashOutExpanded)}
           className="flex items-center justify-between cursor-pointer"
@@ -546,7 +546,7 @@ export default function CashDrawerPage() {
       </div>
 
       {/* CARD 4 — CASH VERIFICATION */}
-      <div className="bg-nx-blue-tint border border-indigo-100 rounded-xl p-4 shadow-xs space-y-3">
+      <div className="bg-white border border-gray-200 rounded-xl p-5 space-y-3">
         <h2 className="text-base font-bold text-nx-ink flex items-center space-x-2">
           <ShieldCheck className="w-5 h-5 text-nx-blue" />
           <span>Cash Verification</span>
@@ -634,7 +634,7 @@ export default function CashDrawerPage() {
           className="px-5 py-3 bg-indigo-100 border border-indigo-300 text-nx-ink rounded-full text-xs font-bold shadow-xl hover:bg-indigo-200 transition-all flex items-center space-x-1.5 cursor-pointer"
         >
           <Plus className="w-4 h-4 text-nx-blue" />
-          <span>+ Cash Entry</span>
+          <span>Cash Entry</span>
         </button>
       </div>
 

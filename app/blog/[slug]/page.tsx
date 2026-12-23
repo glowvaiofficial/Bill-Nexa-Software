@@ -57,7 +57,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
               : <p key={i}>{para}</p>,
           )}
           {feature && (
-            <p className="nx-card mt-10 !bg-nx-gold-tint p-6 text-[16px] !shadow-[5px_5px_0_#FFB81C]">
+            <p className="nx-card mt-10 !bg-nx-gold-tint p-6 text-[16px] !shadow-[0_5px_0_#FFB81C]">
               In Bill Nexa: <Link href={`/features/${feature.slug}`} className="font-semibold text-nx-blue underline underline-offset-4">{feature.name}</Link>. {feature.short}
             </p>
           )}
@@ -68,7 +68,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           <p className="nx-kicker">More articles</p>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             {more.map((p) => (
-              <Link key={p.slug} href={`/blog/${p.slug}`} className="group rounded-[18px] border-[1.5px] border-white/80 p-6 shadow-[5px_5px_0_#FFB81C] transition-transform hover:-translate-y-1">
+              <Link key={p.slug} href={`/blog/${p.slug}`} className="group rounded-[18px] border-[1.5px] border-white/80 p-6 shadow-[0_5px_0_#FFB81C] transition-transform hover:-translate-y-1">
                 <p className="font-head text-[22px] font-bold leading-tight">{p.title}</p>
                 <p className="mt-2 text-[14.5px] text-white/75">{p.summary}</p>
               </Link>

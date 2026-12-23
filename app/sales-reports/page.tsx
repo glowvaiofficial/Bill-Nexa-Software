@@ -118,7 +118,7 @@ export default function SalesReportsPage() {
       </div>
 
       {/* SECTION 1 — PERIOD */}
-      <div className="bg-gray-50 rounded-xl p-4 border border-gray-200 space-y-3">
+      <div className="bg-white rounded-xl p-5 border border-gray-200 space-y-3">
         <h2 className="text-sm font-bold text-nx-blue flex items-center space-x-1.5">
           <FileText className="w-4 h-4" />
           <span>Sales Report Period</span>

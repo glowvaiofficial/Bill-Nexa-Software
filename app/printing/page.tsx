@@ -51,7 +51,7 @@ export default function PrintingPage() {
 
           <div className="nx-rise relative mx-auto w-full max-w-[340px]" style={{ animationDelay: '150ms' }}>
             <div className="absolute -left-6 top-10 hidden h-24 w-24 rotate-12 rounded-2xl border-[1.5px] border-nx-ink bg-nx-blue lg:block" aria-hidden="true" />
-            <div className="relative -rotate-2 rounded-t-[14px] border-[1.5px] border-nx-ink bg-white p-6 text-[13px] text-nx-ink shadow-[8px_8px_0_#FFB81C]">
+            <div className="relative -rotate-2 rounded-t-[14px] border-[1.5px] border-nx-ink bg-white p-6 text-[13px] text-nx-ink shadow-[0_8px_0_#FFB81C]">
               <div className="space-y-1 border-b-2 border-dashed border-nx-ink/30 pb-3 text-center">
                 <p className="font-head text-[19px] font-extrabold tracking-tight">Your Outlet Name</p>
                 <p className="text-nx-ink/65">Your address line appears here</p>
@@ -83,7 +83,7 @@ export default function PrintingPage() {
           <ol className="relative space-y-6 before:absolute before:bottom-4 before:left-[23px] before:top-4 before:w-[2px] before:bg-nx-ink/20 before:content-['']">
             {STEPS.map((s, i) => (
               <li key={s.t} className="relative flex gap-5">
-                <span className="relative z-10 grid h-12 w-12 shrink-0 place-items-center rounded-xl border-[1.5px] border-nx-ink bg-nx-gold font-head text-[18px] font-extrabold shadow-[3px_3px_0_#0B1026]">{i + 1}</span>
+                <span className="relative z-10 grid h-12 w-12 shrink-0 place-items-center rounded-xl border-[1.5px] border-nx-ink bg-nx-gold font-head text-[18px] font-extrabold shadow-[0_3px_0_#0B1026]">{i + 1}</span>
                 <div className="nx-card min-w-0 flex-1 p-6">
                   <h3 className="text-[22px] font-bold leading-tight">{s.t}</h3>
                   <p className="mt-2 text-[15.5px] leading-relaxed text-nx-ink/70">{s.d}</p>
@@ -111,7 +111,7 @@ export default function PrintingPage() {
       </section>
 
       <section className="mx-auto max-w-[1280px] px-5 py-20 lg:px-10 lg:py-28">
-        <div className="nx-dark rounded-[24px] border-[1.5px] border-nx-ink p-8 shadow-[8px_8px_0_#3347FF] md:p-14">
+        <div className="nx-dark rounded-[24px] border-[1.5px] border-nx-ink p-8 shadow-[0_8px_0_#3347FF] md:p-14">
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
             <div>
               <Eyebrow>Good to know</Eyebrow>

@@ -161,7 +161,7 @@ export default function OnlineOrderPage() {
           return (
             <section key={cat.id} className="space-y-3">
               <h2 className="nx-kicker text-nx-ink">{cat.name}</h2>
-              <ul className="divide-y divide-nx-line overflow-hidden nx-card !shadow-[4px_4px_0_#0B1026]">
+              <ul className="divide-y divide-nx-line overflow-hidden nx-card !shadow-[0_4px_0_#0B1026]">
                 {list.map((item) => {
                   const inCart = cart.find((c) => c.item.id === item.id)?.qty || 0;
                   return (
@@ -171,7 +171,7 @@ export default function OnlineOrderPage() {
                         <p className="text-sm text-nx-ink/70">{money(item.price)}</p>
                       </div>
                       {inCart === 0 ? (
-                        <button type="button" onClick={() => addQty(item, 1)} className="rounded-lg border-[1.5px] border-nx-ink bg-white px-4 py-1.5 text-sm font-bold text-nx-ink shadow-[2px_2px_0_#0B1026] hover:bg-nx-blue hover:text-white">Add</button>
+                        <button type="button" onClick={() => addQty(item, 1)} className="rounded-lg border-[1.5px] border-nx-ink bg-white px-4 py-1.5 text-sm font-bold text-nx-ink shadow-[0_2px_0_#0B1026] hover:bg-nx-blue hover:text-white">Add</button>
                       ) : (
                         <div className="flex items-center gap-3">
                           <button type="button" onClick={() => addQty(item, -1)} className="grid h-8 w-8 place-items-center rounded-lg border-[1.5px] border-nx-ink bg-white"><Minus className="h-4 w-4" /></button>

@@ -205,7 +205,7 @@ export default function MenuDashboardPage() {
               className="px-3.5 py-1.5 bg-blue-50 border border-blue-200 text-nx-blue rounded-full text-xs font-bold hover:bg-blue-100 transition-colors flex items-center space-x-1.5 cursor-pointer shadow-xs"
             >
               <Plus className="w-3.5 h-3.5" />
-              <span>+ Add Menu Card</span>
+              <span>Add Menu Card</span>
             </button>
           )}
 

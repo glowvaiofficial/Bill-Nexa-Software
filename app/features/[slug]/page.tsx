@@ -75,7 +75,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
           </div>
           <ol className="grid gap-3 sm:grid-cols-2">
             {feature.points.map((p, i) => (
-              <li key={p} className={`nx-card flex gap-4 p-5 !shadow-[4px_4px_0_#0B1026] ${i === 0 && feature.points.length % 2 === 1 ? 'sm:col-span-2' : ''}`}>
+              <li key={p} className={`nx-card flex gap-4 p-5 !shadow-[0_4px_0_#0B1026] ${i === 0 && feature.points.length % 2 === 1 ? 'sm:col-span-2' : ''}`}>
                 <NumBadge n={i + 1} tone={i % 3 === 0 ? 'blue' : i % 3 === 1 ? 'gold' : 'ink'} />
                 <span className="text-[16px] leading-snug text-nx-ink/90">{p}</span>
               </li>
@@ -120,7 +120,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
             <ul className="grid gap-3 sm:grid-cols-2">
               {usedBy.map((i) => (
                 <li key={i.slug}>
-                  <Link href={`/industries/${i.slug}`} className="nx-card nx-card-hover group flex items-center gap-4 p-4 !shadow-[4px_4px_0_#0B1026]">
+                  <Link href={`/industries/${i.slug}`} className="nx-card nx-card-hover group flex items-center gap-4 p-4 !shadow-[0_4px_0_#0B1026]">
                     <IconTile slug={i.slug} size={40} />
                     <span className="flex-1 font-head text-[17px] font-bold tracking-[-0.02em]">{i.name}</span>
                     <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />

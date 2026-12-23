@@ -105,7 +105,7 @@ export default function ProductsPage() {
 
       <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr]">
         {canManage && (
-          <form onSubmit={add} className="space-y-3 rounded-2xl border border-gray-200 p-5">
+          <form onSubmit={add} className="space-y-3 rounded-2xl border border-gray-200 bg-white p-5">
             <p className="text-[11px] font-bold uppercase tracking-wide text-gray-500">New product</p>
             <input value={barcode} onChange={(e) => setBarcode(e.target.value.replace(/\s/g, ''))} placeholder="Barcode (scan or type)" className={field} />
             <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Product name" className={field} />
@@ -125,7 +125,7 @@ export default function ProductsPage() {
           </form>
         )}
 
-        <div className={`rounded-2xl border border-gray-200 p-5 ${canManage ? '' : 'lg:col-span-2'}`}>
+        <div className={`rounded-2xl border border-gray-200 bg-white p-5 ${canManage ? '' : 'lg:col-span-2'}`}>
           <p className="text-[11px] font-bold uppercase tracking-wide text-gray-500">Products ({shown.length})</p>
           {shown.length === 0 ? (
             <p className="mt-4 text-sm text-gray-500">No products yet.</p>

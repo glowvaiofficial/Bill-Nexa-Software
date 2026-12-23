@@ -85,26 +85,29 @@ export default function KitchenPage() {
   const cooking = tickets.filter((t) => t.status === 'cooking' && forStation(t));
 
   const column = (title: string, list: KitchenTicket[], tone: { band: string; badge: string }) => (
-    <section className="space-y-4">
-      <div className={`flex items-center justify-between rounded-xl px-4 py-2.5 ${tone.band}`}>
-        <h2 className="text-sm font-bold uppercase tracking-wide">{title}</h2>
-        <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${tone.badge}`}>{list.length}</span>
+    <section>
+      <div className="flex items-center justify-between px-1 pb-2.5">
+        <h2 className="text-xl font-bold">{title}</h2>
+        <span className={`rounded-full px-2.5 py-0.5 text-sm font-bold ${tone.badge}`}>{list.length}</span>
       </div>
+      <div className={`relative z-[1] h-3.5 rounded-full ${tone.band}`} aria-hidden="true" />
+      <div className="grid items-start gap-x-4 gap-y-6 px-3 sm:grid-cols-2">
 
       {list.length === 0 && (
-        <p className="rounded-2xl border border-dashed border-gray-300 bg-white p-8 text-center text-sm text-gray-500">
+        <p className="col-span-full p-10 text-center text-sm text-gray-600">
           No tickets here right now.
         </p>
       )}
 
-      {list.map((t) => {
+      {list.map((t, n) => {
         const mins = minutesSince(t.created_at, now);
         const late = mins >= 15;
         const shownItems = t.items.filter((i) => stationFilter === 'all' || (i.station || 'kitchen') === stationFilter);
         return (
           <article
             key={t.id}
-            className={`rounded-2xl border-2 bg-white p-5 shadow-sm ${late ? 'border-red-400' : 'border-gray-200'}`}
+            style={{ animationDelay: `${Math.min(n * 60, 480)}ms` }}
+            className={`nx-ticket -mt-1 rounded-xl bg-white p-5 ${late ? 'shadow-[0_5px_0_#D92D2D]' : 'shadow-[0_5px_0_#C6CDE6]'}`}
           >
             <header className="flex items-start justify-between gap-3">
               <div>
@@ -142,7 +145,7 @@ export default function KitchenPage() {
                 <button
                   type="button"
                   onClick={() => setStatus(t, 'cooking')}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 py-3 font-bold text-white shadow-sm transition hover:bg-amber-600"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-nx-gold py-3 font-bold text-nx-ink"
                 >
                   <Flame className="h-4 w-4" /> Start cooking
                 </button>
@@ -150,7 +153,7 @@ export default function KitchenPage() {
                 <button
                   type="button"
                   onClick={() => setStatus(t, 'ready')}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3 font-bold text-white shadow-sm transition hover:bg-emerald-700"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 py-3 font-bold text-white"
                 >
                   <Check className="h-4 w-4" /> Ready to serve
                 </button>
@@ -159,13 +162,14 @@ export default function KitchenPage() {
           </article>
         );
       })}
+      </div>
     </section>
   );
 
   return (
     <main className="min-h-screen bg-gray-50 font-sans text-gray-900">
-      <div className="border-b border-gray-200 bg-white px-6 py-5">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
+      <div className="px-2 pt-1">
+        <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-nx-blue text-white">
               <ChefHat className="h-6 w-6" />
@@ -186,7 +190,7 @@ export default function KitchenPage() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-6xl px-6 py-6">
+      <div className="mx-auto max-w-[1360px] px-2 py-6">
         <div className="mb-6 flex flex-wrap gap-2">
           {(['all', 'kitchen', 'bar'] as Station[]).map((s) => (
             <button
@@ -204,9 +208,9 @@ export default function KitchenPage() {
           ))}
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-2">
-          {column('New', newOnes, { band: 'bg-red-50 text-red-800', badge: 'bg-red-600 text-white' })}
-          {column('Cooking', cooking, { band: 'bg-amber-50 text-amber-800', badge: 'bg-amber-500 text-white' })}
+        <div className="grid gap-x-10 gap-y-12 lg:grid-cols-2">
+          {column('New', newOnes, { band: 'bg-nx-ink shadow-[inset_0_3px_0_rgba(255,255,255,.22),0_3px_0_#3A4478]', badge: 'bg-nx-ink text-white' })}
+          {column('Cooking', cooking, { band: 'bg-nx-gold shadow-[inset_0_3px_0_rgba(255,255,255,.5),0_3px_0_#B77F00]', badge: 'bg-nx-gold text-nx-ink' })}
         </div>
       </div>
     </main>

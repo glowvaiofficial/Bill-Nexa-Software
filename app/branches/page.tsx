@@ -120,7 +120,7 @@ export default function BranchesPage() {
       {msg && <p className="rounded-xl bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-800">{msg}</p>}
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="space-y-4 rounded-2xl border border-gray-200 p-5">
+        <div className="space-y-4 rounded-2xl border border-gray-200 bg-white p-5">
           <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wide text-gray-500"><Building2 className="h-4 w-4" />This outlet</p>
           <p className="font-semibold">{outletName}</p>
           <div>
@@ -148,7 +148,7 @@ export default function BranchesPage() {
           ) : null}
         </div>
 
-        <div className="space-y-4 rounded-2xl border border-gray-200 p-5">
+        <div className="space-y-4 rounded-2xl border border-gray-200 bg-white p-5">
           <p className="text-[11px] font-bold uppercase tracking-wide text-gray-500">Group totals today</p>
           {groupLinks.length === 0 ? (
             <p className="text-sm text-gray-500">No branches have linked to this outlet yet. Ask each branch to enter your Outlet ID.</p>

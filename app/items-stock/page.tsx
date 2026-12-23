@@ -278,7 +278,7 @@ export default function ItemsStockPage() {
               if (categoryItems.length === 0) return null;
 
               return (
-                <div key={cat.id} className="bg-gray-100 rounded-xl p-4 shadow-xs">
+                <div key={cat.id} className="bg-white rounded-xl p-5">
                   {/* Category Title */}
                   <h2 className="text-lg font-bold uppercase text-nx-blue mb-3 tracking-wide">
                     {cat.name}
@@ -465,7 +465,7 @@ export default function ItemsStockPage() {
               });
 
               return (
-                <div key={log.id} className="bg-gray-100 rounded-xl p-4 shadow-xs space-y-3">
+                <div key={log.id} className="bg-white rounded-xl p-5 space-y-3">
                   
                   {/* Header Row */}
                   <div className="flex items-start justify-between">

@@ -121,7 +121,7 @@ export default function AggregatorsPage() {
 
       <div className="grid gap-4 md:grid-cols-3">
         {summary.map((s) => (
-          <div key={s.p} className="rounded-2xl border border-gray-200 p-5">
+          <div key={s.p} className="rounded-2xl border border-gray-200 bg-white p-5">
             <p className="text-[11px] font-bold uppercase tracking-wide text-gray-500">{s.p} today</p>
             <p className="mt-2 text-2xl font-black">{money(s.net)} <span className="text-sm font-semibold text-gray-500">net</span></p>
             <p className="text-xs text-gray-500">{s.count} order{s.count === 1 ? '' : 's'} · {money(s.gross)} gross · {money(s.fee)} commission</p>
@@ -131,7 +131,7 @@ export default function AggregatorsPage() {
 
       {canManage ? (
         <form onSubmit={save} className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
-          <div className="space-y-3 rounded-2xl border border-gray-200 p-5">
+          <div className="space-y-3 rounded-2xl border border-gray-200 bg-white p-5">
             <p className="text-[11px] font-bold uppercase tracking-wide text-gray-500">Platform order</p>
             <div className="grid grid-cols-2 gap-3">
               <select value={platform} onChange={(e) => setPlatform(e.target.value)} className={field}>
@@ -144,7 +144,7 @@ export default function AggregatorsPage() {
             <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Note for the kitchen (optional)" className={field} />
           </div>
 
-          <div className="space-y-3 rounded-2xl border border-gray-200 p-5">
+          <div className="space-y-3 rounded-2xl border border-gray-200 bg-white p-5">
             <p className="text-[11px] font-bold uppercase tracking-wide text-gray-500">Dishes in the order</p>
             <div className="grid grid-cols-[1.6fr_0.6fr_auto] gap-2">
               <select value={pick} onChange={(e) => setPick(e.target.value)} className={field}>
@@ -176,7 +176,7 @@ export default function AggregatorsPage() {
         <p className="rounded-2xl border border-dashed border-gray-300 p-8 text-center text-sm text-gray-500">Only the owner or a manager records platform orders.</p>
       )}
 
-      <div className="rounded-2xl border border-gray-200 p-5">
+      <div className="rounded-2xl border border-gray-200 bg-white p-5">
         <p className="text-[11px] font-bold uppercase tracking-wide text-gray-500">Recent platform orders</p>
         {aggOrders.length === 0 ? <p className="mt-4 text-sm text-gray-500">None yet.</p> : (
           <table className="mt-3 w-full text-sm">

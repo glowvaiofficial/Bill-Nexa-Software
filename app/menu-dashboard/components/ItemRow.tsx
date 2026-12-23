@@ -30,7 +30,8 @@ export const ItemRow: React.FC<ItemRowProps> = ({ item, onEdit, onError }) => {
   return (
     <div
       onClick={() => onEdit(item)}
-      className="bg-nx-blue-tint rounded-xl mb-2 p-3 flex items-center justify-between hover:bg-indigo-100/70 transition-all cursor-pointer select-none border border-indigo-100"
+      data-tilt
+      className="bg-[#F3F5FC] rounded-xl p-3 flex items-center justify-between cursor-pointer select-none shadow-[0_4px_0_#C6CDE6]"
     >
       <div className="flex items-center space-x-3 min-w-0">
         {/* Food Image */}
@@ -61,7 +62,7 @@ export const ItemRow: React.FC<ItemRowProps> = ({ item, onEdit, onError }) => {
                 : 'bg-red-100 text-red-700 hover:bg-red-200'
             }`}
           >
-            <span>{item.is_available ? '✅ In Stock' : '❌ Out of Stock'}</span>
+            <span>{item.is_available ? 'In stock' : 'Out of stock'}</span>
           </button>
         </div>
       </div>

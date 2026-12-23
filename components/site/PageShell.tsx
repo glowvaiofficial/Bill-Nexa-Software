@@ -187,7 +187,7 @@ export function FAQList({ items, schema = true }: { items: QA[]; schema?: boolea
     <>
       <div className="space-y-3">
         {items.map((f) => (
-          <details key={f.q} className="group nx-card !shadow-[3px_3px_0_#0B1026] open:!shadow-[5px_5px_0_#3347FF]">
+          <details key={f.q} className="group nx-card !shadow-[0_3px_0_#0B1026] open:!shadow-[0_5px_0_#3347FF]">
             <summary className="flex cursor-pointer list-none items-start justify-between gap-5 px-5 py-4 font-head text-[18px] font-bold leading-snug tracking-[-0.02em] sm:px-6 sm:text-[20px] [&::-webkit-details-marker]:hidden">
               {f.q}
               <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg border-[1.5px] border-nx-ink bg-nx-gold transition-transform group-open:rotate-45" aria-hidden="true"><Plus className="h-4 w-4" /></span>
@@ -211,7 +211,7 @@ export function ClosingCTA({ title = 'See it in your own outlet.' }: { title?: s
   return (
     <section className="mt-24">
       <div className="mx-auto max-w-[1280px] px-5 lg:px-10">
-        <div className="nx-blue-bg nx-gridbg-dark relative overflow-hidden rounded-[26px] border-[1.5px] border-nx-ink px-7 py-14 shadow-[8px_8px_0_#0B1026] md:px-14 md:py-16">
+        <div className="nx-blue-bg nx-gridbg-dark relative overflow-hidden rounded-[26px] border-[1.5px] border-nx-ink px-7 py-14 shadow-[0_8px_0_#0B1026] md:px-14 md:py-16">
           <div className="absolute -right-10 -top-10 h-44 w-44 rotate-12 rounded-3xl border-[1.5px] border-nx-ink bg-nx-gold" aria-hidden="true" />
           <h2 className="relative max-w-[780px] text-[clamp(34px,4.8vw,64px)] font-extrabold leading-[0.98]">{title}</h2>
           <p className="relative mt-5 max-w-[560px] text-[17px] text-white/85">The first {PLAN.trialDays} days are free, with no card needed. Sign in with Google and load your menu in a few minutes.</p>

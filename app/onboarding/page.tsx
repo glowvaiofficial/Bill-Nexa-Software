@@ -46,7 +46,7 @@ const EMPTY: Form = {
 
 const inputClass = (bad: boolean) =>
   `w-full rounded-xl border-[1.5px] bg-white px-3.5 py-3 text-[15px] font-semibold text-nx-ink outline-none transition-shadow ${
-    bad ? 'border-nx-coral focus:shadow-[3px_3px_0_#FF5C5C]' : 'border-nx-ink focus:shadow-[3px_3px_0_#3347FF]'
+    bad ? 'border-nx-coral focus:shadow-[0_3px_0_#FF5C5C]' : 'border-nx-ink focus:shadow-[0_3px_0_#3347FF]'
   }`;
 const labelClass = 'mb-1.5 block text-[13.5px] font-bold text-nx-ink';
 

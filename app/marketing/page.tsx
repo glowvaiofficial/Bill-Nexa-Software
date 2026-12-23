@@ -65,7 +65,7 @@ export default function MarketingPage() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_1.3fr]">
-        <form onSubmit={create} className="space-y-4 rounded-2xl border border-gray-200 p-5">
+        <form onSubmit={create} className="space-y-4 rounded-2xl border border-gray-200 bg-white p-5">
           <p className="text-[11px] font-bold uppercase tracking-wide text-gray-500">New coupon</p>
           <input value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="Code, e.g. WEEKEND15" className={field} />
           <div className="grid grid-cols-2 gap-3">
@@ -88,7 +88,7 @@ export default function MarketingPage() {
           <button type="submit" className="inline-flex items-center gap-2 rounded-xl bg-nx-blue px-4 py-2.5 text-sm font-semibold text-white"><Plus className="h-4 w-4" />Create coupon</button>
         </form>
 
-        <div className="rounded-2xl border border-gray-200 p-5">
+        <div className="rounded-2xl border border-gray-200 bg-white p-5">
           <p className="text-[11px] font-bold uppercase tracking-wide text-gray-500">Coupons ({coupons.length})</p>
           {coupons.length === 0 ? (
             <p className="mt-4 text-sm text-gray-500">No coupons yet. Create one on the left.</p>

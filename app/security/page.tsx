@@ -70,7 +70,7 @@ export default function SecurityPage() {
             const l = LOOK[i % LOOK.length];
             const dark = l.list === 'light';
             return (
-              <div key={b.kicker} className={`relative overflow-hidden rounded-[22px] border-[1.5px] border-nx-ink p-7 shadow-[6px_6px_0_#0B1026] lg:p-9 ${l.wrap}`}>
+              <div key={b.kicker} className={`relative overflow-hidden rounded-[22px] border-[1.5px] border-nx-ink p-7 shadow-[0_6px_0_#0B1026] lg:p-9 ${l.wrap}`}>
                 <div className="flex items-center gap-4">
                   <span className={`grid h-14 w-14 place-items-center rounded-xl border-[1.5px] border-nx-ink text-nx-ink ${l.tile}`}><l.Icon className="h-6 w-6" /></span>
                   <p className="nx-kicker">{b.kicker}</p>

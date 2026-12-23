@@ -153,7 +153,7 @@ export function AuditLogTable({ initialStaff }: { initialStaff?: string }) {
         </button>
       </div>
 
-      <ul className="divide-y divide-gray-100 rounded-xl border border-gray-200">
+      <ul className="divide-y divide-gray-100 rounded-xl border border-gray-200 bg-white">
         {visible.length === 0 && <li className="p-6 text-center text-sm font-semibold text-gray-700">Nothing matches these filters.</li>}
         {visible.map((r) => {
           const kind = KIND[r.action_type] || { dot: 'bg-gray-400' };

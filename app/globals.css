@@ -390,26 +390,26 @@ p, .body-text {
     display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
     font-weight: 700; font-size: 15px; line-height: 1; white-space: nowrap;
     padding: .95rem 1.4rem; border-radius: 12px;
-    border: 1.5px solid var(--nx-bd);
-    box-shadow: 4px 4px 0 var(--nx-sh);
-    transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+    --k: var(--nx-sh);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 5px 0 var(--k);
+    transition: transform .12s cubic-bezier(.2,.8,.2,1), box-shadow .12s cubic-bezier(.2,.8,.2,1), background-color .12s ease;
   }
-  .nx-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--nx-sh); }
-  .nx-btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--nx-sh); }
-  .nx-btn-primary { background: #3347FF; color: #fff; }
+  .nx-btn:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 7px 0 var(--k); }
+  .nx-btn:active { transform: translateY(5px); box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 0 0 var(--k); }
+  .nx-btn-primary { background: #3347FF; color: #fff; --k: #1B27AD; }
   .nx-btn-primary:hover { background: #2231D9; }
-  .nx-btn-gold { background: #FFB81C; color: #0B1026; }
-  .nx-btn-light { background: #fff; color: #0B1026; }
-  .nx-btn-sm { padding: .7rem 1.05rem; font-size: 14px; border-radius: 10px; box-shadow: 3px 3px 0 var(--nx-sh); }
+  .nx-btn-gold { background: #FFB81C; color: #0B1026; --k: #B77F00; }
+  .nx-btn-light { background: #fff; color: #0B1026; --k: #AEB8DB; border: 1px solid #D9DDF0; border-bottom: 0; }
+  .nx-btn-sm { padding: .7rem 1.05rem; font-size: 14px; border-radius: 10px; }
 
-  .nx-card { background: #fff; border: 1.5px solid #0B1026; border-radius: 18px; box-shadow: 5px 5px 0 #0B1026; }
+  .nx-card { background: #fff; border-radius: 18px; box-shadow: 0 0 0 1px rgba(11,16,38,.08), 0 7px 0 #C6CDE6, 0 24px 30px -18px rgba(11,16,38,.3); }
   .nx-card-hover { transition: transform .18s ease, box-shadow .18s ease; }
-  .nx-card-hover:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 #0B1026; }
+  .nx-card-hover:hover { transform: perspective(900px) translateY(-5px) rotateX(4deg); box-shadow: 0 0 0 1px rgba(51,71,255,.35), 0 12px 0 #B4BDDF, 0 34px 36px -20px rgba(11,16,38,.36); }
   .nx-flat { background: #fff; border: 1px solid #D9DDF0; border-radius: 18px; }
 
   .nx-chip {
     display: inline-flex; align-items: center; gap: .5rem;
-    border: 1.5px solid #0B1026; background: #fff; color: #0B1026;
+    border: 0; box-shadow: 0 0 0 1px rgba(11,16,38,.1), 0 3px 0 #C6CDE6; background: #fff; color: #0B1026;
     border-radius: 999px; padding: .4rem .85rem; font-size: 13.5px; font-weight: 600; line-height: 1.1;
   }
 
@@ -463,99 +463,178 @@ p, .body-text {
 
 /* ------------------------------------------------------------------
    Bill Nexa workspace layer: the signed-in app (wrapped in .nx-app).
-   Colours come from the retheme of Tailwind's gray / blue / indigo; this
-   block adds the shape language: outlined panels, offset shadows, new type.
+   The workspace is a physical model lit from above. Panels are slabs with
+   a visible underside, buttons are keys that sink, screens turn in from
+   the side you are heading to. Only transform and opacity ever animate,
+   nothing loops and nothing is blurred, so it stays quick on a counter PC.
+   Colours come from the retheme of Tailwind's gray / blue / indigo.
    ------------------------------------------------------------------ */
 .nx-app {
+  --slab: 0 0 0 1px rgba(11,16,38,.07), 0 5px 0 #C6CDE6, 0 16px 22px -14px rgba(11,16,38,.28);
+  --slab-up: 0 0 0 1px rgba(51,71,255,.35), 0 9px 0 #B4BDDF, 0 26px 30px -16px rgba(11,16,38,.36);
+  --ease: cubic-bezier(.2,.8,.2,1);
   font-family: var(--font-body), system-ui, sans-serif;
-  background: #F4F6FC;
+  background: #E6EAF6;
   color: #0B1026;
   font-variant-numeric: tabular-nums;
+  overflow-x: clip; /* a screen turning in must not widen the page */
 }
 .nx-app h1, .nx-app h2, .nx-app h3, .nx-app h4 {
   font-family: var(--font-head), system-ui, sans-serif !important;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
 }
 :where(.nx-app) h1, :where(.nx-app) h2, :where(.nx-app) h3 { font-weight: 700; }
-:where(.nx-app) p { font-family: inherit; }
+:where(.nx-app) p { font-family: inherit; color: inherit; line-height: 1.55; }
+/* the canvas is tinted, so the palest text needs more ink to stay readable */
+:where(.nx-app:not(.nx-admin)) .text-gray-400 { color: #656D92; }
+:where(.nx-app:not(.nx-admin)) .text-gray-500 { color: #535B80; }
+.nx-page h1 { font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2rem); line-height: 1.1; }
 .nx-app ::selection { background: #FFB81C; color: #0B1026; }
 
-/* panels: white boxes become outlined cards with a solid offset shadow */
-.nx-app .bg-white:is(.rounded-xl, .rounded-2xl, .rounded-3xl):not(button):not(input):not(select):not(textarea):not(label):not(a):not(span) {
-  border: 1.5px solid #0B1026;
-  border-radius: 14px;
-  box-shadow: 3px 3px 0 #0B1026;
+/* panels are slabs */
+.nx-app .bg-white:is(.rounded-xl, .rounded-2xl, .rounded-3xl):not(button, input, select, textarea, label, a, span),
+.nx-app a.bg-white:is(.rounded-xl, .rounded-2xl):is([class*="p-4"], [class*="p-5"], [class*="p-6"]) {
+  border-color: transparent;
+  border-radius: 16px;
+  box-shadow: var(--slab);
 }
-/* cards that are links */
-.nx-app a.bg-white:is(.rounded-xl, .rounded-2xl)[class*="p-4"], .nx-app a.bg-white:is(.rounded-xl, .rounded-2xl)[class*="p-5"], .nx-app a.bg-white:is(.rounded-xl, .rounded-2xl)[class*="p-6"] {
-  border: 1.5px solid #0B1026; border-radius: 14px; box-shadow: 3px 3px 0 #0B1026;
+.nx-app a.bg-white:is(.rounded-xl, .rounded-2xl):is([class*="p-4"], [class*="p-5"], [class*="p-6"]) { transition: transform .18s var(--ease), box-shadow .18s var(--ease); }
+.nx-app a.bg-white:is(.rounded-xl, .rounded-2xl):is([class*="p-4"], [class*="p-5"], [class*="p-6"]):hover { transform: translateY(-4px); box-shadow: var(--slab-up); }
+.nx-app a.bg-white:is(.rounded-xl, .rounded-2xl):is([class*="p-4"], [class*="p-5"], [class*="p-6"]):active { transform: translateY(4px); box-shadow: 0 0 0 1px rgba(11,16,38,.1), 0 1px 0 #C6CDE6; }
+/* a panel inside a panel is only marked out, never stacked */
+.nx-app :is(.rounded-xl, .rounded-2xl, .rounded-3xl).bg-white :is(.rounded-xl, .rounded-2xl, .rounded-3xl).bg-white:not(button, input, select, textarea, label, a, span) {
+  border: 1px solid #DCE0F0; box-shadow: none; border-radius: 11px;
 }
-/* a card inside a card stays quiet */
-.nx-app :is(.rounded-xl, .rounded-2xl, .rounded-3xl).bg-white :is(.rounded-xl, .rounded-2xl, .rounded-3xl).bg-white:not(button):not(input):not(select):not(textarea):not(label):not(a):not(span) {
-  border: 1px solid #DCE0F0;
-  box-shadow: none;
-  border-radius: 12px;
-}
-.nx-app .rounded-3xl { border-radius: 18px; }
-.nx-app .rounded-2xl { border-radius: 14px; }
-.nx-app .rounded-xl { border-radius: 11px; }
+.nx-app .rounded-3xl { border-radius: 20px; }
+.nx-app .rounded-2xl { border-radius: 16px; }
+.nx-app .rounded-xl { border-radius: 12px; }
 .nx-app .rounded-lg { border-radius: 9px; }
 
-/* shadows become solid offsets */
-.nx-app .shadow-xs, .nx-app .shadow-2xs, .nx-app .shadow-sm { box-shadow: 0 1px 0 rgba(11,16,38,.14); }
-.nx-app .shadow, .nx-app .shadow-md, .nx-app .shadow-lg { box-shadow: 3px 3px 0 #0B1026; }
-.nx-app .shadow-xl, .nx-app .shadow-2xl { box-shadow: 6px 6px 0 #0B1026; }
+.nx-app .shadow-xs, .nx-app .shadow-2xs, .nx-app .shadow-sm { box-shadow: 0 1px 0 rgba(11,16,38,.12); }
+.nx-app .shadow, .nx-app .shadow-md, .nx-app .shadow-lg { box-shadow: 0 4px 0 #C6CDE6, 0 14px 20px -12px rgba(11,16,38,.3); }
+.nx-app .shadow-xl, .nx-app .shadow-2xl { box-shadow: 0 0 0 1px rgba(11,16,38,.08), 0 7px 0 #B4BDDF, 0 36px 50px -20px rgba(11,16,38,.45); }
 
-/* badges and buttons: pills become rounded rectangles; round icon buttons stay circular only when they have a fixed size */
-.nx-app :is(span, a, button, div).rounded-full[class*="px-"] { border-radius: 8px; }
+/* Boxes fixed to the window must be rounded evenly or not at all: rounding one side only stops Chrome drawing on some
+   Intel graphics drivers (seen on UHD Graphics, phone layout). Sheets that rise from the bottom are rounded evenly here. */
+.nx-app .fixed > .bg-white[class*="rounded-t-"] { border-radius: 18px; box-shadow: 0 -16px 44px rgba(11,16,38,.28); }
 
-/* primary buttons */
-.nx-app :is(button, a).bg-nx-blue:not(:disabled),
-.nx-app :is(button, a).bg-blue-600:not(:disabled),
-.nx-app :is(button, a).bg-indigo-600:not(:disabled) {
-  border: 1.5px solid #0B1026;
-  box-shadow: 3px 3px 0 #0B1026;
+/* solid buttons are keys: --k is the colour of the key's side */
+.nx-app :is(button, a):is(.bg-nx-blue, .bg-blue-600, .bg-blue-700, .bg-indigo-600) { --k: #1B27AD; }
+.nx-app :is(button, a):is(.bg-gray-900, .bg-nx-ink) { --k: #3A4478; }
+.nx-app :is(button, a).bg-nx-gold { --k: #B77F00; }
+.nx-app :is(button, a):is(.bg-amber-500, .bg-amber-600, .bg-orange-500, .bg-orange-600) { --k: #9A5B00; }
+.nx-app :is(button, a):is(.bg-green-600, .bg-green-700, .bg-emerald-600, .bg-emerald-700) { --k: #065F46; }
+.nx-app :is(button, a):is(.bg-red-500, .bg-red-600, .bg-red-700) { --k: #8F1515; }
+.nx-app :is(button, a):is(.bg-nx-blue, .bg-blue-600, .bg-blue-700, .bg-indigo-600, .bg-gray-900, .bg-nx-ink, .bg-nx-gold, .bg-amber-500, .bg-amber-600, .bg-orange-500, .bg-orange-600, .bg-green-600, .bg-green-700, .bg-emerald-600, .bg-emerald-700, .bg-red-500, .bg-red-600, .bg-red-700):not(:disabled) {
   font-weight: 700;
-  transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 4px 0 var(--k);
+  transition: transform .12s var(--ease), box-shadow .12s var(--ease), background-color .12s ease;
 }
-.nx-app :is(button, a).bg-nx-blue:not(:disabled):hover,
-.nx-app :is(button, a).bg-blue-600:not(:disabled):hover,
-.nx-app :is(button, a).bg-indigo-600:not(:disabled):hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #0B1026; }
-.nx-app :is(button, a).bg-nx-blue:not(:disabled):active,
-.nx-app :is(button, a).bg-blue-600:not(:disabled):active,
-.nx-app :is(button, a).bg-indigo-600:not(:disabled):active { transform: translate(2px, 2px); box-shadow: 0 0 0 #0B1026; }
+.nx-app :is(button, a):is(.bg-nx-blue, .bg-blue-600, .bg-blue-700, .bg-indigo-600, .bg-gray-900, .bg-nx-ink, .bg-nx-gold, .bg-amber-500, .bg-amber-600, .bg-orange-500, .bg-orange-600, .bg-green-600, .bg-green-700, .bg-emerald-600, .bg-emerald-700, .bg-red-500, .bg-red-600, .bg-red-700):not(:disabled):hover {
+  transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 6px 0 var(--k);
+}
+.nx-app :is(button, a):is(.bg-nx-blue, .bg-blue-600, .bg-blue-700, .bg-indigo-600, .bg-gray-900, .bg-nx-ink, .bg-nx-gold, .bg-amber-500, .bg-amber-600, .bg-orange-500, .bg-orange-600, .bg-green-600, .bg-green-700, .bg-emerald-600, .bg-emerald-700, .bg-red-500, .bg-red-600, .bg-red-700):not(:disabled):active {
+  transform: translateY(4px); box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 0 0 var(--k);
+}
+/* quiet buttons are thinner keys */
+.nx-app button.border:is(.bg-white, .bg-gray-50, .bg-gray-100, .bg-blue-50):not(:disabled) { box-shadow: 0 2px 0 #C6CDE6; transition: transform .12s var(--ease), box-shadow .12s var(--ease), background-color .12s ease; }
+.nx-app button.border:is(.bg-white, .bg-gray-50, .bg-gray-100, .bg-blue-50):not(:disabled):active { transform: translateY(2px); box-shadow: 0 0 0 #C6CDE6; }
 
-/* fields */
-.nx-app :is(input, select, textarea).border:focus,
-.nx-app :is(input, select, textarea).border-gray-200:focus,
-.nx-app :is(input, select, textarea).border-gray-300:focus {
-  border-color: #3347FF;
-  box-shadow: 3px 3px 0 #3347FF;
-  outline: none;
+/* fields are pressed into the slab */
+.nx-app :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea).border {
+  border-radius: 10px; box-shadow: inset 0 2px 0 rgba(11,16,38,.05);
+  transition: box-shadow .15s ease, border-color .15s ease;
 }
-.nx-app :is(input, select, textarea).border { border-radius: 10px; }
+.nx-app :is(input, select, textarea).border:focus { border-color: #3347FF; box-shadow: inset 0 2px 0 rgba(51,71,255,.1), 0 0 0 3px rgba(51,71,255,.18); outline: none; }
+.nx-app :is(button, a):focus-visible { outline: 3px solid #FFB81C; outline-offset: 2px; }
 
 /* tables */
-.nx-app thead, .nx-app thead tr { background: #EDEFF8; }
-.nx-app thead th {
-  background: #EDEFF8; color: #0B1026; font-weight: 700;
-  border-bottom: 1.5px solid #0B1026;
-}
-.nx-app table { font-variant-numeric: tabular-nums; }
+.nx-app thead, .nx-app thead tr, .nx-app thead th { background: #EDF0FA; }
+.nx-app thead th { color: #343B5C; font-weight: 700; border-bottom: 1px solid #D3D9EE; }
+.nx-app tbody tr { transition: background-color .12s ease; }
+.nx-app tbody tr:hover { background-color: #F3F5FF; }
 
 /* the shell */
-.nx-app-main { background-image: radial-gradient(rgba(11,16,38,.10) 1px, transparent 1px); background-size: 18px 18px; }
-.nx-app-main > .bg-white, .nx-app-main > div > .bg-white.min-h-screen { background-color: transparent; }
-.nx-app *::-webkit-scrollbar-thumb { background: #C3C9E0; }
+.nx-app-main > .bg-white, .nx-app-main > .bg-gray-50, .nx-app-main > div > .bg-white.min-h-screen { background-color: transparent; }
+.nx-app *::-webkit-scrollbar-thumb { background: #B4BDDF; }
+.nx-app *::-webkit-scrollbar-track { background: transparent; }
+.nx-bar { background: #fff; box-shadow: var(--slab); }
+.nx-sheet { background: #fff; box-shadow: 0 0 0 1px rgba(11,16,38,.1), 0 7px 0 #B4BDDF, 0 36px 50px -20px rgba(11,16,38,.5); }
+.nx-tray { background: #0B1026; box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 6px 0 #05081A, 0 22px 34px -10px rgba(11,16,38,.55); }
 
-/* Workspace shell motion */
-@keyframes nx-dockpop-up { from { opacity: 0; transform: translate(-50%, 10px) scale(.96); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
-@keyframes nx-dockpop-down { from { opacity: 0; transform: translateY(-8px) scale(.97); } to { opacity: 1; transform: none; } }
-@keyframes nx-page-in { from { opacity: 0; } to { opacity: 1; } }
-.nx-dockpop { animation: nx-dockpop-up .26s cubic-bezier(.34,1.4,.64,1) both; transform-origin: 50% 100%; }
-.nx-dockpop-d { animation: nx-dockpop-down .2s cubic-bezier(.22,1,.36,1) both; transform-origin: 50% 0; }
-.nx-page { animation: nx-page-in .18s ease-out backwards; }
-@media (prefers-reduced-motion: reduce) { .nx-dockpop, .nx-dockpop-d, .nx-page { animation: none; } }
+/* ---- Motion ---- */
+@keyframes nx-dockpop-up { from { opacity: 0; transform: translate(-50%, 14px) perspective(900px) rotateX(-22deg); } to { opacity: 1; transform: translate(-50%, 0) perspective(900px) rotateX(0); } }
+@keyframes nx-dockpop-down { from { opacity: 0; transform: perspective(900px) rotateX(-22deg); } to { opacity: 1; transform: perspective(900px) rotateX(0); } }
+@keyframes nx-turn-fwd { from { opacity: 0; transform: perspective(1800px) translateX(7%) rotateY(-16deg); } to { opacity: 1; transform: perspective(1800px) translateX(0) rotateY(0); } }
+@keyframes nx-turn-back { from { opacity: 0; transform: perspective(1800px) translateX(-7%) rotateY(16deg); } to { opacity: 1; transform: perspective(1800px) translateX(0) rotateY(0); } }
+@keyframes nx-stand { from { opacity: 0; transform: perspective(1200px) translateY(18px) rotateX(-18deg); } to { opacity: 1; transform: perspective(1200px) translateY(0) rotateX(0); } }
+/* page blocks can be thousands of pixels tall, and tipping those in perspective throws their far end past the camera: they only rise */
+@keyframes nx-rise-in { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes nx-slide-fwd { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes nx-slide-back { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+@keyframes nx-hang { 0% { opacity: 0; transform: perspective(900px) rotateX(-70deg); } 45% { opacity: 1; transform: perspective(900px) rotateX(16deg); } 72% { transform: perspective(900px) rotateX(-7deg); } 100% { opacity: 1; transform: perspective(900px) rotateX(0); } }
+.nx-dockpop { animation: nx-dockpop-up .3s var(--ease) both; transform-origin: 50% 100%; }
+.nx-dockpop-d { animation: nx-dockpop-down .24s var(--ease) both; transform-origin: 50% 0; }
+/* backwards only: once finished, no transform is left behind to trap pop-ups that are fixed to the window */
+.nx-page { animation: nx-turn-fwd .46s var(--ease) backwards; transform-origin: 0 40vh; }
+.nx-page[data-turn="back"] { animation-name: nx-turn-back; transform-origin: 100% 40vh; }
+.nx-page > div > *:nth-child(-n+6):not(.fixed) { animation: nx-rise-in .42s var(--ease) backwards; }
+.nx-page > div > *:nth-child(2) { animation-delay: .05s; }
+.nx-page > div > *:nth-child(3) { animation-delay: .1s; }
+.nx-page > div > *:nth-child(4) { animation-delay: .15s; }
+.nx-page > div > *:nth-child(n+5) { animation-delay: .2s; }
+/* pop-ups swing up from the counter, over a plain shade (blurring the page behind is slow on older PCs) */
+.nx-app [class*="backdrop-blur"] { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.nx-app .fixed.inset-0 > .bg-white:is(.rounded-xl, .rounded-2xl, .rounded-3xl) { animation: nx-stand .32s var(--ease) backwards; }
+@media (max-width: 1023px) {
+  .nx-page { animation: nx-slide-fwd .28s var(--ease) backwards; }
+  .nx-page[data-turn="back"] { animation-name: nx-slide-back; }
+  .nx-page > div > *:nth-child(-n+6):not(.fixed) { animation: none; }
+}
+/* kitchen tickets drop onto the rail */
+.nx-ticket { transform-origin: 50% 0; animation: nx-hang .7s cubic-bezier(.3,.7,.3,1) backwards; }
+
+/* things you can pick up lean toward the pointer (see Depth.tsx) */
+.nx-tilt { transform: perspective(700px) rotateX(calc(var(--ty, 0) * -7deg)) rotateY(calc(var(--tx, 0) * 7deg)) translateY(-3px); transition: transform .08s linear !important; }
+
+/* the landing hero: the POS and its receipt at two depths, turned a little, facing you when you point at them */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .nx-stage { transform-style: preserve-3d; transform: perspective(1500px) rotateY(-11deg) rotateX(5deg); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .nx-stage.nx-tilt { transform: perspective(1500px) rotateX(calc(var(--ty, 0) * -5deg)) rotateY(calc(var(--tx, 0) * 7deg)); transition: transform .25s ease-out !important; }
+}
+
+/* rolling figures */
+.nx-roll { display: inline-flex; overflow: hidden; line-height: 1; vertical-align: bottom; }
+.nx-roll i { display: block; font-style: normal; height: 1em; }
+.nx-roll .d { display: block; transition: transform .8s cubic-bezier(.2,.9,.2,1); will-change: transform; }
+
+/* 3D floor model: a plate seen from the corner, tables are blocks that rise when guests sit down */
+.nx-floor3d { perspective: 1500px; }
+.nx-plate { position: relative; transform-style: preserve-3d; transform: rotateX(54deg) rotateZ(-38deg); background: #DDE3F5; border-radius: 10px; box-shadow: -7px 7px 0 #AEB8DB; }
+.nx-plate::before { content: ''; position: absolute; inset: 0; border-radius: 10px; background-image: linear-gradient(#CBD3EC 1px, transparent 1px), linear-gradient(90deg, #CBD3EC 1px, transparent 1px); background-size: 25% 33.34%; }
+.nx-block { --h: 14px; --top: #fff; --l: #B4BDDF; --r: #CBD3EC; position: absolute; transform-style: preserve-3d; cursor: pointer; background: none; border: 0; padding: 0; }
+.nx-block > span { position: absolute; transition: transform .5s var(--ease), height .5s var(--ease), width .5s var(--ease), background-color .3s ease; }
+.nx-block .t { inset: 0; display: flex; align-items: center; justify-content: center; background: var(--top); transform: translateZ(var(--h)); font-weight: 700; backface-visibility: hidden; }
+.nx-block .t b { transform: rotateZ(38deg); font-family: var(--font-head); font-size: 17px; }
+.nx-block .f { left: 0; bottom: 0; width: 100%; height: var(--h); background: var(--r); transform-origin: 50% 100%; transform: rotateX(-90deg); }
+.nx-block .s { left: 0; top: 0; height: 100%; width: var(--h); background: var(--l); transform-origin: 0 50%; transform: rotateY(-90deg); }
+.nx-block[data-s="ordering"] { --h: 40px; --top: #3347FF; --l: #1B27AD; --r: #2231D9; color: #fff; }
+.nx-block[data-s="bill"] { --h: 56px; --top: #FFB81C; --l: #B77F00; --r: #D99400; color: #0B1026; }
+.nx-block:hover, .nx-block:focus-visible { --h: 28px; outline: none; }
+.nx-block:is(:hover, :focus-visible):not([data-s="free"]) { --h: 68px; }
+.nx-block:focus-visible .t { box-shadow: inset 0 0 0 4px #FF5C5C; }
+
+/* extruded sales columns */
+.nx-col { position: relative; transform-origin: 50% 100%; animation: nx-grow .6s var(--ease) backwards; background: var(--c); }
+.nx-col::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 7px; background: var(--ct); transform-origin: 0 100%; transform: skewX(-45deg); }
+.nx-col::after { content: ''; position: absolute; left: 100%; top: 0; bottom: 0; width: 7px; background: var(--cs); transform-origin: 0 0; transform: skewY(-45deg); }
+@keyframes nx-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .nx-dockpop, .nx-dockpop-d, .nx-page, .nx-page > div > *, .nx-ticket, .nx-col, .nx-app .fixed.inset-0 > .bg-white { animation: none !important; }
+  .nx-tilt { transform: none; }
+  .nx-roll .d, .nx-block > span { transition: none; }
+}
 
 /* Super admin control room */
 .nx-gridbg-dark { background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px); background-size: 36px 36px; }

@@ -93,7 +93,7 @@ export function ShiftOpenModal({ date, onClose, onOpened }: { date: string; onCl
             <input type="checkbox" checked={useDenominations} onChange={(e) => setUseDenominations(e.target.checked)} /> Count by notes and coins
           </label>
           {useDenominations ? (
-            <div className="space-y-2 rounded-xl border border-gray-200 p-3">
+            <div className="space-y-2 rounded-xl border border-gray-200 bg-white p-3">
               {NOTES.map((n) => (
                 <div key={n.key} className="flex items-center justify-between gap-2 text-sm font-semibold text-gray-900">
                   <span>{n.label} × </span>

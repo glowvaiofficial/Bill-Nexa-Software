@@ -57,7 +57,7 @@ export default function PricingPage() {
 
           <div className="mt-14 grid gap-6 lg:grid-cols-12">
             {/* best value */}
-            <div className="nx-pop nx-blue-bg relative flex flex-col rounded-[22px] border-[1.5px] border-nx-ink p-8 shadow-[8px_8px_0_#FFB81C] lg:col-span-5 lg:p-10">
+            <div className="nx-pop nx-blue-bg relative flex flex-col rounded-[22px] border-[1.5px] border-nx-ink p-8 shadow-[0_8px_0_#FFB81C] lg:col-span-5 lg:p-10">
               <span className="absolute -top-4 left-8 rounded-lg border-[1.5px] border-nx-ink bg-nx-gold px-3 py-1 font-head text-[14px] font-extrabold text-nx-ink">Best value</span>
               <p className="font-head text-[20px] font-bold">{best.label}</p>
               <p className="mt-4 font-head text-[clamp(64px,8vw,104px)] font-extrabold leading-none tracking-[-0.05em]">₹{best.price.toLocaleString('en-IN')}</p>
@@ -146,7 +146,7 @@ export default function PricingPage() {
         <SectionTitle kicker="Example setups" title="What outlets like yours use." intro="The plan is the same for everyone. What changes is the hardware you put on the counter." />
         <div className="mt-12 grid gap-5 md:grid-cols-2">
           {SETUPS.map((s, i) => (
-            <div key={s.title} className="relative rounded-[18px] border-[1.5px] border-white/80 p-7 shadow-[5px_5px_0_#3347FF]">
+            <div key={s.title} className="relative rounded-[18px] border-[1.5px] border-white/80 p-7 shadow-[0_5px_0_#3347FF]">
               <span className="font-head text-[56px] font-extrabold leading-none text-nx-gold/90">0{i + 1}</span>
               <p className="mt-2 font-head text-[26px] font-bold leading-tight">{s.title}</p>
               <ul className="mt-4 space-y-2 text-[15px] text-white/80">

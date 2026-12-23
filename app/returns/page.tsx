@@ -131,14 +131,14 @@ export default function ReturnsPage() {
       {msg && <p className={`rounded-xl px-4 py-2 text-sm font-semibold ${msg.ok ? 'bg-emerald-50 text-emerald-800' : 'bg-red-50 text-red-700'}`}>{msg.text}</p>}
 
       <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
-        <div className="space-y-4 rounded-2xl border border-gray-200 p-5">
+        <div className="space-y-4 rounded-2xl border border-gray-200 bg-white p-5">
           <p className="text-[11px] font-bold uppercase tracking-wide text-gray-500">Find the bill</p>
           <div className="relative">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
             <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Bill number, e.g. 1234" className={`${field} pl-9`} />
           </div>
           {matches.length > 0 && (
-            <ul className="divide-y divide-gray-100 rounded-xl border border-gray-200">
+            <ul className="divide-y divide-gray-100 rounded-xl border border-gray-200 bg-white">
               {matches.map((o) => (
                 <li key={o.id}>
                   <button type="button" onClick={() => pick(o)} className="flex w-full items-center justify-between px-3 py-2.5 text-left text-sm hover:bg-gray-50">
@@ -196,7 +196,7 @@ export default function ReturnsPage() {
           )}
         </div>
 
-        <div className="rounded-2xl border border-gray-200 p-5">
+        <div className="rounded-2xl border border-gray-200 bg-white p-5">
           <p className="text-[11px] font-bold uppercase tracking-wide text-gray-500">Recent returns</p>
           {returns.length === 0 ? <p className="mt-4 text-sm text-gray-500">No returns yet.</p> : (
             <ul className="mt-3 divide-y divide-gray-100">

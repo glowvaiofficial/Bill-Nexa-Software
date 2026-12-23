@@ -168,7 +168,7 @@ export const BulkUploadReviewModal: React.FC<BulkUploadReviewModalProps> = ({
                 className="px-3 py-1 bg-white border border-nx-blue text-nx-blue rounded-lg text-xs font-bold hover:bg-blue-50 transition-colors flex items-center space-x-1 shrink-0 cursor-pointer shadow-xs"
               >
                 <Plus className="w-3.5 h-3.5" />
-                <span>+ Add Menu</span>
+                <span>Add Menu</span>
               </button>
             </div>
           </div>

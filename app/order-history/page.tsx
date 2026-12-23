@@ -168,7 +168,7 @@ export default function OrderHistoryPage() {
           return (
             <div
               key={ord.id}
-              className={`bg-gray-100 rounded-xl p-4 shadow-xs transition-all ${
+              className={`bg-white rounded-xl p-4 ${
                 isDeleted ? 'opacity-70 border border-red-200 bg-red-50/40' : ''
               }`}
             >

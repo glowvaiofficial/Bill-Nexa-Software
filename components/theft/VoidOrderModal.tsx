@@ -92,7 +92,7 @@ export function VoidOrderModal({
 
         <div className="flex items-center gap-2">
           <Lock className="h-6 w-6 text-nx-blue" />
-          <h2 id="void-title" className="text-base font-black text-nx-ink">Void bill #{order.order_number ?? order.id}</h2>
+          <h2 id="void-title" className="text-base font-black text-nx-ink">Void bill {String(order.order_number ?? order.id).replace(/^#?/, '#')}</h2>
         </div>
         <p className="text-sm font-semibold text-gray-800">
           Amount: {money(order.total ?? 0)}. A voided bill is removed from sales and kept in the voids record with who voided it and who approved.

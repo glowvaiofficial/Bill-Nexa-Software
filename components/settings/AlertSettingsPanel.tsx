@@ -59,7 +59,7 @@ export function AlertSettingsPanel() {
   const title = 'text-xs font-black uppercase tracking-wide text-gray-700';
 
   return (
-    <div className="space-y-5 rounded-2xl border border-gray-200 p-5">
+    <div className="space-y-5 rounded-2xl border border-gray-200 bg-white p-5">
       <div>
         <h2 className="text-base font-bold">Alert settings</h2>
         <p className="text-xs text-gray-700">Choose which actions raise an alert. Alerts appear in Theft Control. Tap a WhatsApp button there to send one to your phone.</p>

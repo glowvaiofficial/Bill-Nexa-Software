@@ -81,7 +81,7 @@ export default function TheftControlPage() {
         rows.sort((a, b) => String(b.timestamp).localeCompare(String(a.timestamp)));
         setAlerts(rows.slice(0, 200));
       },
-      () => setError('Alerts could not be loaded.'),
+      (err) => setError(err.code === 'permission-denied' ? 'Theft alerts open only when the owner signs in with Google. A PIN sign-in cannot see them.' : 'Alerts could not be loaded. Check your connection and refresh.'),
     );
     return () => {
       u1();
@@ -153,10 +153,10 @@ export default function TheftControlPage() {
   const card = 'rounded-2xl border p-5';
 
   return (
-    <div className="max-w-6xl space-y-6">
+    <div className="mx-auto max-w-[1360px] space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-black text-nx-ink">🔒 Theft Control Center</h1>
+          <h1 className="text-2xl font-black text-nx-ink">Theft Control Center</h1>
           <p className="text-sm font-semibold text-gray-800">
             Last checked: {minutesAgo === 0 ? 'just now' : `${minutesAgo} min ago`}
           </p>
@@ -247,7 +247,7 @@ export default function TheftControlPage() {
         {exceptions.length === 0 && <p className="text-sm font-semibold text-gray-700">Nothing unusual found today.</p>}
         <div className="grid gap-3 md:grid-cols-2">
           {exceptions.map((e, i) => (
-            <div key={`${e.type}-${i}`} className="space-y-2 rounded-xl border border-gray-200 p-4">
+            <div key={`${e.type}-${i}`} className="space-y-2 rounded-xl border border-gray-200 bg-white p-4">
               <div className="flex items-center justify-between">
                 <span className={`rounded-md px-2 py-0.5 text-xs font-black uppercase ${SEVERITY_BADGE[e.severity]}`}>{e.severity}</span>
                 {e.amount !== null && <span className="text-xs font-bold text-gray-800">At risk: {money(e.amount)}</span>}

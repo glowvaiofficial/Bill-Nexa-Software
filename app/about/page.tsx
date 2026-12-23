@@ -68,7 +68,7 @@ export default function AboutPage() {
       </section>
 
       <section className="px-5 pb-8 pt-10 lg:px-10">
-        <div className="nx-dark mx-auto max-w-[1280px] rounded-[26px] border-[1.5px] border-nx-ink p-8 shadow-[8px_8px_0_#3347FF] md:p-14">
+        <div className="nx-dark mx-auto max-w-[1280px] rounded-[26px] border-[1.5px] border-nx-ink p-8 shadow-[0_8px_0_#3347FF] md:p-14">
           <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
             <div>
               <h2 className="text-[clamp(36px,5vw,68px)] font-extrabold leading-[0.97]">Talk to <span className="text-nx-gold">a real person.</span></h2>

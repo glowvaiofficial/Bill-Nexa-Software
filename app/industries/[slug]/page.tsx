@@ -81,7 +81,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
             </ul>
           </div>
           <div className="hidden items-center lg:flex" aria-hidden="true">
-            <span className="z-10 -mx-5 grid h-12 w-12 place-items-center rounded-full border-[1.5px] border-nx-ink bg-nx-gold shadow-[3px_3px_0_#0B1026]"><ArrowUpRight className="h-5 w-5 rotate-45" /></span>
+            <span className="z-10 -mx-5 grid h-12 w-12 place-items-center rounded-full border-[1.5px] border-nx-ink bg-nx-gold shadow-[0_3px_0_#0B1026]"><ArrowUpRight className="h-5 w-5 rotate-45" /></span>
           </div>
           <div className="nx-dark rounded-[18px] border-[1.5px] border-nx-ink p-6 lg:rounded-l-none lg:p-8">
             <h3 className="text-[22px] font-extrabold text-nx-gold">How it helps.</h3>
@@ -136,7 +136,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
           <h2 className="mt-4 max-w-[760px] text-[clamp(30px,3.8vw,52px)] font-extrabold leading-[1.02]">From sign-in to first bill.</h2>
           <ol className="relative mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {SETUP_STEPS.map((s, idx) => (
-              <li key={s.title} className="relative rounded-[18px] border-[1.5px] border-nx-ink bg-white p-6 text-nx-ink shadow-[5px_5px_0_#FFB81C]">
+              <li key={s.title} className="relative rounded-[18px] border-[1.5px] border-nx-ink bg-white p-6 text-nx-ink shadow-[0_5px_0_#FFB81C]">
                 <NumBadge n={idx + 1} tone="blue" />
                 <h3 className="mt-4 text-[22px] font-extrabold leading-tight">{s.title}</h3>
                 <p className="mt-2 text-[15px] leading-snug text-nx-ink/75">{s.text}</p>

@@ -35,7 +35,7 @@ export function DemoForm({ businesses, interests, whatsappNumber }: { businesses
     window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
   };
 
-  const field = 'mt-2 w-full rounded-xl border-[1.5px] border-nx-ink bg-white px-4 py-3 text-[16px] text-nx-ink outline-none transition-shadow focus:shadow-[3px_3px_0_#3347FF]';
+  const field = 'mt-2 w-full rounded-xl border-[1.5px] border-nx-ink bg-white px-4 py-3 text-[16px] text-nx-ink outline-none transition-shadow focus:shadow-[0_3px_0_#3347FF]';
   const label = 'block text-[14px] font-bold text-nx-ink';
 
   return (

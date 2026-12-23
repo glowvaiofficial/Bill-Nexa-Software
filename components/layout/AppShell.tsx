@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { Deck } from './Deck';
+import { Depth, useTurn } from './Depth';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAppState } from '@/lib/store';
 import { db, doc, onSnapshot } from '@/lib/firebase';
@@ -30,6 +31,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   const [dismissedAt, setDismissedAt] = useState<string | null>(null);
   const pathname = usePathname();
   const router = useRouter();
+  const turn = useTurn(pathname || '/');
   const { currentUser, userProfile, isAuthLoading, staffList, activeStaff, signOutStaff, dataOwnerId } = useAppState();
   // Owner-role staff profiles are the owner. Only a real staff login (cashier, waiter, kitchen, manager) is "staff" for billing.
   const billingStaff = !!activeStaff && activeStaff.role !== 'owner';
@@ -129,7 +131,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   }, [dataOwnerId]);
 
   if (isPublicRoute) {
-    return <main className="min-h-screen bg-white font-sans">{children}</main>;
+    return <main className="min-h-screen bg-white font-sans"><Depth />{children}</main>;
   }
 
   // Signed in, but the outlet profile has not been confirmed by the server yet. Until it has, nothing
@@ -217,15 +219,16 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
 
   return (
     <div className="nx-app min-h-screen flex flex-col text-nx-ink">
+      <Depth />
       <Deck>
         {showBroadcast && (
-          <div className="flex items-center gap-3 bg-nx-gold text-nx-ink border-b-[1.5px] border-nx-ink px-5 py-3 text-sm font-semibold">
+          <div className="relative z-[1] mx-2 lg:mx-4 flex items-center gap-3 mt-3 rounded-xl bg-nx-gold text-nx-ink px-5 py-2.5 text-sm font-semibold shadow-[0_4px_0_#B77F00]">
             <Megaphone className="w-4 h-4 shrink-0" />
             <span className="flex-1">{broadcast!.message}</span>
             <button type="button" onClick={() => setDismissedAt(broadcast!.at)} className="text-xs opacity-70 hover:opacity-100">Dismiss</button>
           </div>
         )}
-        <main key={pathname} className={`nx-app-main nx-page flex-1 ${pathname === '/place-order' ? 'p-2 sm:p-3 lg:p-4 pb-24 lg:pb-4' : 'p-4 md:p-6 lg:p-8 pb-28'}`}>
+        <main key={pathname} data-turn={turn} className={`nx-app-main nx-page flex-1 ${pathname === '/place-order' ? 'p-2 sm:p-3 lg:p-4 pb-24 lg:pb-4' : 'p-4 md:p-6 lg:p-8 pb-28'}`}>
           {children}
         </main>
       </Deck>

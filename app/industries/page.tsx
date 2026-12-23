@@ -61,7 +61,7 @@ export default function IndustriesPage() {
                         style={{ background: t.bg }}
                       >
                         <span className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full opacity-80" style={{ background: t.soft }} aria-hidden="true" />
-                        <span className="relative grid h-14 w-14 place-items-center rounded-2xl border-[1.5px] border-nx-ink bg-white shadow-[3px_3px_0_#0B1026]" style={{ color: t.fg }} aria-hidden="true">
+                        <span className="relative grid h-14 w-14 place-items-center rounded-2xl border-[1.5px] border-nx-ink bg-white shadow-[0_3px_0_#0B1026]" style={{ color: t.fg }} aria-hidden="true">
                           <Icon className="h-7 w-7" />
                         </span>
                         <span className="relative flex items-end justify-between gap-4">

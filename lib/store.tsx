@@ -1200,7 +1200,21 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           pos_order_numbers: [...(cur.pos_order_numbers || []), newOrder.order_number],
           last_activity: new Date().toISOString(),
         }, { merge: true });
-      }).catch((err) => console.warn('Table record notice:', err));
+      }).catch((err) => {
+        if (err?.code !== 'permission-denied') return console.warn('Table record notice:', err);
+        // A table that has never been used has no record yet, and the rules refuse to read a missing one.
+        // Creating it is allowed, so its first order writes the record directly.
+        return setDoc(sessionRef, {
+          id: sessionRef.id,
+          restaurant_id: dataOwnerId,
+          table_number: selectedTable.table_number,
+          status: 'active',
+          session_token: '',
+          pos_total: newOrder.total,
+          pos_order_numbers: [newOrder.order_number],
+          last_activity: new Date().toISOString(),
+        }, { merge: true }).catch((e) => console.warn('Table record notice:', e));
+      });
     }
 
     return newOrder;

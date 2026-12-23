@@ -36,7 +36,7 @@ export function ShowcaseTabs({ items }: { items: ShowcaseItem[] }) {
               aria-selected={on}
               aria-controls="showcase-panel"
               onClick={() => setI(n)}
-              className={`group flex shrink-0 items-center gap-3 rounded-xl border-[1.5px] border-nx-ink px-4 py-3 text-left transition-all lg:w-full ${on ? 'bg-nx-ink text-white shadow-[4px_4px_0_#FFB81C]' : 'bg-white shadow-[3px_3px_0_#0B1026] hover:-translate-y-0.5'}`}
+              className={`group flex shrink-0 items-center gap-3 rounded-xl border-[1.5px] border-nx-ink px-4 py-3 text-left transition-all lg:w-full ${on ? 'bg-nx-ink text-white shadow-[0_4px_0_#FFB81C]' : 'bg-white shadow-[0_3px_0_#0B1026] hover:-translate-y-0.5'}`}
             >
               <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-md text-[13px] font-extrabold ${on ? 'bg-nx-gold text-nx-ink' : 'bg-nx-blue-tint text-nx-blue'}`}>{n + 1}</span>
               <span className="font-head text-[17px] font-bold tracking-[-0.02em]">{it.tab}</span>

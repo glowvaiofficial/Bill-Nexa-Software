@@ -74,7 +74,7 @@ export default function ForgotPasswordPage() {
                   placeholder="owner@yourrestaurant.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full rounded-xl border-[1.5px] border-nx-ink bg-white py-3 pl-10 pr-3 text-[15px] outline-none transition-shadow focus:shadow-[3px_3px_0_#3347FF]"
+                  className="w-full rounded-xl border-[1.5px] border-nx-ink bg-white py-3 pl-10 pr-3 text-[15px] outline-none transition-shadow focus:shadow-[0_3px_0_#3347FF]"
                 />
               </div>
             </div>

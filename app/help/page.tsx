@@ -35,7 +35,7 @@ export default function HelpPage() {
               const Icon = iconFor(first.feature || first.slug);
               const t = toneFor(c);
               return (
-                <a key={c} href={`#${anchor(c)}`} className="nx-pop group flex items-center gap-3 rounded-xl border-[1.5px] border-white/80 bg-white p-3 text-nx-ink shadow-[4px_4px_0_#FFB81C] transition-transform hover:-translate-y-0.5" style={{ animationDelay: `${i * 60}ms` }}>
+                <a key={c} href={`#${anchor(c)}`} className="nx-pop group flex items-center gap-3 rounded-xl border-[1.5px] border-white/80 bg-white p-3 text-nx-ink shadow-[0_4px_0_#FFB81C] transition-transform hover:-translate-y-0.5" style={{ animationDelay: `${i * 60}ms` }}>
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border-[1.5px] border-nx-ink" style={{ background: t.bg, color: t.fg }}><Icon className="h-5 w-5" /></span>
                   <span className="min-w-0">
                     <span className="block font-head text-[16px] font-bold leading-tight">{c}</span>
@@ -44,7 +44,7 @@ export default function HelpPage() {
                 </a>
               );
             })}
-            <Link href="/faq" className="nx-pop flex items-center gap-3 rounded-xl border-[1.5px] border-white/80 bg-nx-gold p-3 font-head text-[16px] font-bold text-nx-ink shadow-[4px_4px_0_#3347FF] transition-transform hover:-translate-y-0.5"><span className="grid h-11 w-11 place-items-center rounded-lg border-[1.5px] border-nx-ink bg-white"><HelpCircle className="h-5 w-5" /></span>FAQ</Link>
+            <Link href="/faq" className="nx-pop flex items-center gap-3 rounded-xl border-[1.5px] border-white/80 bg-nx-gold p-3 font-head text-[16px] font-bold text-nx-ink shadow-[0_4px_0_#3347FF] transition-transform hover:-translate-y-0.5"><span className="grid h-11 w-11 place-items-center rounded-lg border-[1.5px] border-nx-ink bg-white"><HelpCircle className="h-5 w-5" /></span>FAQ</Link>
           </nav>
         </div>
       </section>
@@ -95,7 +95,7 @@ export default function HelpPage() {
               { href: '/faq', ext: false, Icon: HelpCircle, title: 'FAQ', text: 'Short answers to the questions we hear most.' },
             ].map((c) => {
               const inner = (<><span className="grid h-11 w-11 place-items-center rounded-lg border-[1.5px] border-nx-ink bg-nx-gold"><c.Icon className="h-5 w-5" /></span><p className="mt-4 font-head text-[22px] font-extrabold leading-tight break-words">{c.title}</p><p className="mt-1.5 text-[14.5px] text-nx-ink/75">{c.text}</p></>);
-              const cls = 'nx-card nx-card-hover block p-5 text-nx-ink !shadow-[5px_5px_0_#0B1026]';
+              const cls = 'nx-card nx-card-hover block p-5 text-nx-ink !shadow-[0_5px_0_#0B1026]';
               return c.ext
                 ? <a key={c.title} href={c.href} target="_blank" rel="noopener noreferrer" className={cls}>{inner}</a>
                 : c.href.startsWith('/') ? <Link key={c.title} href={c.href} className={cls}>{inner}</Link> : <a key={c.title} href={c.href} className={cls}>{inner}</a>;

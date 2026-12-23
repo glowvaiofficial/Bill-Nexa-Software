@@ -43,13 +43,13 @@ export default function LoyaltyPage() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">
-        <div className="rounded-2xl border border-gray-200 p-5"><p className="text-[11px] font-bold uppercase tracking-wide text-gray-500">Members</p><p className="mt-2 text-3xl font-black">{loyalty.length}</p></div>
-        <div className="rounded-2xl border border-gray-200 p-5"><p className="text-[11px] font-bold uppercase tracking-wide text-gray-500">Points outstanding</p><p className="mt-2 text-3xl font-black">{totalPoints}</p><p className="text-xs text-gray-500">≈ {money(totalPoints * (userProfile?.loyalty_value_per_point ?? 1))} of future discount</p></div>
-        <div className="rounded-2xl border border-gray-200 p-5"><p className="text-[11px] font-bold uppercase tracking-wide text-gray-500">Earning rate</p><p className="mt-2 text-3xl font-black">{userProfile?.loyalty_earn_per_100 ?? 1}</p><p className="text-xs text-gray-500">points per ₹100 spent</p></div>
+        <div className="rounded-2xl border border-gray-200 bg-white p-5"><p className="text-[11px] font-bold uppercase tracking-wide text-gray-500">Members</p><p className="mt-2 text-3xl font-black">{loyalty.length}</p></div>
+        <div className="rounded-2xl border border-gray-200 bg-white p-5"><p className="text-[11px] font-bold uppercase tracking-wide text-gray-500">Points outstanding</p><p className="mt-2 text-3xl font-black">{totalPoints}</p><p className="text-xs text-gray-500">≈ {money(totalPoints * (userProfile?.loyalty_value_per_point ?? 1))} of future discount</p></div>
+        <div className="rounded-2xl border border-gray-200 bg-white p-5"><p className="text-[11px] font-bold uppercase tracking-wide text-gray-500">Earning rate</p><p className="mt-2 text-3xl font-black">{userProfile?.loyalty_earn_per_100 ?? 1}</p><p className="text-xs text-gray-500">points per ₹100 spent</p></div>
       </div>
 
       {canManage && (
-        <div className="flex flex-wrap items-end gap-3 rounded-2xl border border-gray-200 p-5">
+        <div className="flex flex-wrap items-end gap-3 rounded-2xl border border-gray-200 bg-white p-5">
           <div>
             <label className="text-[11px] text-gray-500">Points earned per ₹100</label>
             <input value={earn} onChange={(e) => setEarn(e.target.value)} inputMode="decimal" className={`${field} block w-40`} />
@@ -63,7 +63,7 @@ export default function LoyaltyPage() {
         </div>
       )}
 
-      <div className="rounded-2xl border border-gray-200 p-5">
+      <div className="rounded-2xl border border-gray-200 bg-white p-5">
         <div className="mb-3 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <p className="text-[11px] font-bold uppercase tracking-wide text-gray-500">Members</p>
           <div className="relative w-full md:w-72">

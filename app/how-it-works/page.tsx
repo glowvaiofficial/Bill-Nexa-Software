@@ -48,7 +48,7 @@ export default function HowItWorksPage() {
             const flip = i % 2 === 1;
             return (
               <li key={s.title} className="relative grid items-center gap-8 sm:pl-20 lg:grid-cols-2 lg:gap-24 lg:pl-0">
-                <span className="absolute left-0 top-0 z-10 grid h-14 w-14 place-items-center rounded-xl border-[1.5px] border-nx-ink bg-nx-gold font-head text-[24px] font-extrabold shadow-[4px_4px_0_#0B1026] lg:left-1/2 lg:-ml-7 lg:top-1/2 lg:-mt-7">{i + 1}</span>
+                <span className="absolute left-0 top-0 z-10 grid h-14 w-14 place-items-center rounded-xl border-[1.5px] border-nx-ink bg-nx-gold font-head text-[24px] font-extrabold shadow-[0_4px_0_#0B1026] lg:left-1/2 lg:-ml-7 lg:top-1/2 lg:-mt-7">{i + 1}</span>
                 <div className={`min-w-0 ${flip ? 'lg:order-2' : ''}`}>
                   <p className="font-head text-[clamp(80px,10vw,140px)] font-extrabold leading-[0.8] tracking-[-0.06em]" style={{ color: t.soft }} aria-hidden="true">0{i + 1}</p>
                   <h3 className="mt-3 text-[clamp(28px,3.4vw,44px)] font-extrabold leading-[1.04]">{s.title}</h3>

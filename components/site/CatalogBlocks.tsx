@@ -33,7 +33,7 @@ export function NumBadge({ n, tone = 'ink' }: { n: number | string; tone?: 'ink'
 // A compact link tile: icon, name, one line.
 export function MiniLink({ href, slug, title, blurb }: { href: string; slug: string; title: string; blurb?: string }) {
   return (
-    <Link href={href} className="nx-card nx-card-hover group flex h-full items-start gap-4 p-5 !shadow-[4px_4px_0_#0B1026]">
+    <Link href={href} className="nx-card nx-card-hover group flex h-full items-start gap-4 p-5 !shadow-[0_4px_0_#0B1026]">
       <IconTile slug={slug} />
       <span className="min-w-0 flex-1">
         <span className="block font-head text-[18px] font-bold leading-tight tracking-[-0.02em]">{title}</span>

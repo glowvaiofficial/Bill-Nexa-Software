@@ -43,7 +43,7 @@ export default function ContactPage() {
             {SITE.fssai && <p className="mt-8 text-[13px] font-semibold text-nx-ink/65">FSSAI Reg No: {SITE.fssai}</p>}
           </div>
 
-          <form onSubmit={handleSend} className="nx-card nx-rise space-y-5 p-6 shadow-[8px_8px_0_#3347FF] md:p-9" style={{ animationDelay: '140ms' }}>
+          <form onSubmit={handleSend} className="nx-card nx-rise space-y-5 p-6 shadow-[0_8px_0_#3347FF] md:p-9" style={{ animationDelay: '140ms' }}>
             <div>
               <label htmlFor="c-name" className={label}>Your name</label>
               <input id="c-name" required value={name} onChange={(e) => setName(e.target.value)} className={field} placeholder="Full name" />

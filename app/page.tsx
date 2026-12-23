@@ -97,7 +97,7 @@ function H2({ children, className = '' }: { children: React.ReactNode; className
 
 function FloatChip({ className, tone, icon: Icon, children, delay = '0s' }: { className: string; tone: string; icon: React.ComponentType<{ className?: string }>; children: React.ReactNode; delay?: string }) {
   return (
-    <div className={`nx-bob absolute z-10 hidden items-center gap-2.5 rounded-xl border-[1.5px] border-nx-ink px-3.5 py-2.5 text-[13px] font-bold shadow-[4px_4px_0_#0B1026] md:flex ${tone} ${className}`} style={{ animationDelay: delay }}>
+    <div className={`nx-bob absolute z-10 hidden items-center gap-2.5 rounded-xl border-[1.5px] border-nx-ink px-3.5 py-2.5 text-[13px] font-bold shadow-[0_4px_0_#0B1026] md:flex ${tone} ${className}`} style={{ animationDelay: delay }}>
       <Icon className="h-4 w-4" />{children}
     </div>
   );
@@ -153,12 +153,14 @@ export default function HomePage() {
           </div>
 
           <div className="nx-rise relative min-w-0 pb-12 pt-4" style={{ animationDelay: '160ms' }}>
+            <div className="nx-stage relative" data-tilt>
             <div className="absolute inset-x-6 bottom-6 top-8 -rotate-2 rounded-[22px] bg-nx-blue" aria-hidden="true" />
-            <div className="relative">
+            <div className="relative [transform:translateZ(30px)]">
               <Shot name="pos" preload sizes="(min-width: 1024px) 56vw, 100vw" />
             </div>
-            <div className="absolute -bottom-2 -right-2 hidden w-[28%] max-w-[190px] sm:block lg:-right-6">
+            <div className="absolute -bottom-2 -right-2 hidden w-[28%] max-w-[190px] [transform:translateZ(90px)] sm:block lg:-right-6">
               <Shot name="receipt" sizes="190px" />
+            </div>
             </div>
             <FloatChip className="-left-4 top-0 lg:-left-8" tone="bg-nx-mint text-nx-ink" icon={BellRing}>Table 4 · sent to kitchen</FloatChip>
             <FloatChip className="-right-2 top-14 lg:-right-8" tone="bg-nx-gold text-nx-ink" icon={MessageCircle} delay="1.2s">Bill shared on WhatsApp</FloatChip>
@@ -273,7 +275,7 @@ export default function HomePage() {
               ))}
             </ul>
           </div>
-          <div className="nx-blue-bg nx-card p-7 shadow-[6px_6px_0_#FFB81C]">
+          <div className="nx-blue-bg nx-card p-7 shadow-[0_6px_0_#FFB81C]">
             <p className="font-head text-[22px] font-bold">With Bill Nexa</p>
             <ul className="mt-5 space-y-3.5">
               {['Bills in a few taps, printed and cut, or sent on WhatsApp', 'Kitchen tickets and a kitchen screen the moment an order is placed', 'Khata with dues and limits by customer', 'Stock with minimum levels and alerts', 'Every void, discount and cash movement on record', 'Gross, commission and net for each platform, every day'].map((t) => (
@@ -392,7 +394,7 @@ export default function HomePage() {
             const Icon = STEP_ICONS[i % STEP_ICONS.length];
             return (
               <li key={s.title} className="nx-card relative p-6 pt-10">
-                <span className="absolute -top-5 left-6 grid h-11 w-11 place-items-center rounded-xl border-[1.5px] border-nx-ink bg-nx-gold font-head text-[20px] font-extrabold shadow-[3px_3px_0_#0B1026]">{i + 1}</span>
+                <span className="absolute -top-5 left-6 grid h-11 w-11 place-items-center rounded-xl border-[1.5px] border-nx-ink bg-nx-gold font-head text-[20px] font-extrabold shadow-[0_3px_0_#0B1026]">{i + 1}</span>
                 <Icon className="absolute right-5 top-5 h-6 w-6 text-nx-blue" />
                 <h3 className="text-[23px] font-bold leading-tight">{s.title}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-nx-ink/70">{s.text}</p>
@@ -418,7 +420,7 @@ export default function HomePage() {
             {PLAN.options.map((o) => {
               const best = o.months === 12;
               return (
-                <div key={o.months} className={`relative rounded-2xl border-[1.5px] border-nx-ink p-5 ${best ? 'bg-nx-blue text-white shadow-[5px_5px_0_#FFB81C]' : 'bg-nx-canvas'}`}>
+                <div key={o.months} className={`relative rounded-2xl border-[1.5px] border-nx-ink p-5 ${best ? 'bg-nx-blue text-white shadow-[0_5px_0_#FFB81C]' : 'bg-nx-canvas'}`}>
                   {best && <span className="absolute -top-3 right-3 rounded-md border-[1.5px] border-nx-ink bg-nx-gold px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-nx-ink">Best value</span>}
                   <p className={`text-[13px] font-bold ${best ? 'text-white/80' : 'text-nx-ink/60'}`}>{o.label}</p>
                   <p className="mt-2 font-head text-[34px] font-extrabold leading-none tracking-[-0.05em]">₹{o.price.toLocaleString('en-IN')}</p>
@@ -475,7 +477,7 @@ export default function HomePage() {
 
       {/* DEMO */}
       <Section className="pt-28">
-        <div className="nx-dark nx-gridbg-dark grid gap-10 overflow-hidden rounded-[26px] border-[1.5px] border-nx-ink p-8 shadow-[8px_8px_0_#3347FF] md:p-14 lg:grid-cols-[1.3fr_1fr] lg:items-center">
+        <div className="nx-dark nx-gridbg-dark grid gap-10 overflow-hidden rounded-[26px] border-[1.5px] border-nx-ink p-8 shadow-[0_8px_0_#3347FF] md:p-14 lg:grid-cols-[1.3fr_1fr] lg:items-center">
           <div>
             <p className="nx-kicker">Free demo</p>
             <h2 className="mt-5 text-[clamp(32px,4vw,56px)] font-extrabold leading-[1]">See it running for <span className="text-nx-gold">your</span> outlet.</h2>

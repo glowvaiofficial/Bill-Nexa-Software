@@ -168,11 +168,11 @@ export default function DueCustomersPage() {
             className="w-full py-3 bg-nx-blue text-white rounded-2xl text-xs font-bold hover:bg-blue-700 transition-colors flex items-center justify-center space-x-2 shadow-xs cursor-pointer"
           >
             <UserPlus className="w-4 h-4" />
-            <span>+ Add Credit/Due Customer</span>
+            <span>Add Credit/Due Customer</span>
           </button>
 
           {/* KPI SUMMARY CARD */}
-          <div className="bg-nx-blue-tint border border-indigo-100 rounded-2xl p-4 shadow-xs space-y-3">
+          <div className="bg-white border border-gray-200 rounded-2xl p-5 space-y-3">
             <div>
               <div className="text-xs font-medium text-gray-600">Total Outstanding Due</div>
               <div className="text-2xl font-bold text-emerald-600 mt-0.5">

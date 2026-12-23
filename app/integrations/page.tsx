@@ -49,7 +49,7 @@ export default function IntegrationsPage() {
             const wide = [0, 1, 5, 6, 7, 8].includes(k) || k > 8;
             return (
               <div key={i.name} className={`nx-card nx-card-hover flex min-w-0 flex-col p-6 ${wide ? 'lg:col-span-3' : 'lg:col-span-2'}`}>
-                <span className="grid h-14 w-14 place-items-center rounded-xl border-[1.5px] border-nx-ink shadow-[3px_3px_0_#0B1026]" style={{ background: t.bg, color: t.fg }}><Icon className="h-6 w-6" /></span>
+                <span className="grid h-14 w-14 place-items-center rounded-xl border-[1.5px] border-nx-ink shadow-[0_3px_0_#0B1026]" style={{ background: t.bg, color: t.fg }}><Icon className="h-6 w-6" /></span>
                 <h3 className="mt-5 text-[24px] font-bold leading-tight">{i.name}</h3>
                 <p className="mt-2 inline-block self-start rounded-md px-2 py-0.5 text-[13.5px] font-bold" style={{ background: t.bg, color: t.fg }}>{i.what}</p>
                 <p className="mt-3 text-[15px] leading-relaxed text-nx-ink/75">{i.detail}</p>
@@ -57,7 +57,7 @@ export default function IntegrationsPage() {
             );
           })}
         </div>
-        <div className="nx-dark mt-12 flex flex-col items-start justify-between gap-4 rounded-[18px] border-[1.5px] border-nx-ink p-7 shadow-[6px_6px_0_#FFB81C] sm:flex-row sm:items-center">
+        <div className="nx-dark mt-12 flex flex-col items-start justify-between gap-4 rounded-[18px] border-[1.5px] border-nx-ink p-7 shadow-[0_6px_0_#FFB81C] sm:flex-row sm:items-center">
           <p className="max-w-[720px] text-[17px]">Need something else connected? <Link href="/contact" className="font-bold text-nx-gold underline underline-offset-4">Tell us</Link>, and we will say honestly whether it is possible.</p>
           <Link href="/contact" className="nx-btn nx-btn-gold nx-btn-sm">Contact us</Link>
         </div>

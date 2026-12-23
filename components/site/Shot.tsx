@@ -22,7 +22,7 @@ export function Shot({
   if (s.kind === 'phone') {
     return (
       <figure className={`mx-auto w-full max-w-[290px] ${className}`}>
-        <div className="rounded-[38px] border-[1.5px] border-nx-ink bg-nx-ink p-[9px] shadow-[6px_6px_0_#3347FF]">
+        <div className="rounded-[38px] border-[1.5px] border-nx-ink bg-nx-ink p-[9px] shadow-[0_6px_0_#3347FF]">
           <div className="relative overflow-hidden rounded-[29px] bg-white">
             <div className="absolute left-1/2 top-2 z-10 h-[18px] w-20 -translate-x-1/2 rounded-full bg-nx-ink" aria-hidden="true" />
             <Image
@@ -40,7 +40,7 @@ export function Shot({
     );
   }
   return (
-    <figure className={`overflow-hidden rounded-[16px] border-[1.5px] border-nx-ink bg-white shadow-[7px_7px_0_#0B1026] ${className}`}>
+    <figure className={`overflow-hidden rounded-[16px] border-[1.5px] border-nx-ink bg-white shadow-[0_7px_0_#0B1026] ${className}`}>
       <div className="flex items-center gap-2 border-b-[1.5px] border-nx-ink bg-nx-gold px-3.5 py-2" aria-hidden="true">
         <span className="h-2.5 w-2.5 rounded-full border border-nx-ink bg-white" />
         <span className="h-2.5 w-2.5 rounded-full border border-nx-ink bg-white" />

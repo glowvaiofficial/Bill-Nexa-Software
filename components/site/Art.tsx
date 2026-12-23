@@ -112,7 +112,7 @@ export function Art({
       <div className="absolute -right-8 -top-10 h-40 w-40 rounded-full" style={{ background: tone.soft }} aria-hidden="true" />
 
       {/* a small mock screen */}
-      <div className="absolute left-[8%] top-[16%] w-[52%] rounded-xl border-[1.5px] border-nx-ink bg-white p-3 shadow-[4px_4px_0_#0B1026]" style={{ transform: `rotate(${(h % 5) - 2}deg)` }}>
+      <div className="absolute left-[8%] top-[16%] w-[52%] rounded-xl border-[1.5px] border-nx-ink bg-white p-3 shadow-[0_4px_0_#0B1026]" style={{ transform: `rotate(${(h % 5) - 2}deg)` }}>
         <div className="flex items-center gap-1.5">
           <span className="h-2 w-2 rounded-full bg-nx-ink/80" /><span className="h-2 w-2 rounded-full bg-nx-ink/30" /><span className="h-2 w-2 rounded-full bg-nx-ink/30" />
         </div>
@@ -128,7 +128,7 @@ export function Art({
 
       {/* the icon tile */}
       <div
-        className="absolute bottom-[12%] right-[9%] grid h-[36%] w-[27%] place-items-center rounded-2xl border-[1.5px] border-nx-ink bg-white shadow-[4px_4px_0_#0B1026]"
+        className="absolute bottom-[12%] right-[9%] grid h-[36%] w-[27%] place-items-center rounded-2xl border-[1.5px] border-nx-ink bg-white shadow-[0_4px_0_#0B1026]"
         style={{ transform: `rotate(${2 - (h % 5)}deg)`, color: tone.fg }}
       >
         <Icon className="h-[48%] w-[48%]" />

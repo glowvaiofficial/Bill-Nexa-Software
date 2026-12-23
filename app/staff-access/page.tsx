@@ -212,7 +212,7 @@ export default function StaffSecurityPage() {
   return (
     <div className="space-y-6 font-sans text-nx-ink">
       <div className="border-b border-gray-200 pb-5">
-        <h1 className="text-xl font-bold">👥 Staff &amp; Security</h1>
+        <h1 className="text-xl font-bold">Staff &amp; Security</h1>
         <p className="text-xs text-gray-600">Give each person a PIN and a role. Staff pick their name and enter their PIN to work. Each bill records who took it.</p>
       </div>
 
@@ -225,7 +225,7 @@ export default function StaffSecurityPage() {
 
       {tab === 'members' && (
         <div className="grid gap-6 lg:grid-cols-[1fr_1.2fr]">
-          <form onSubmit={addStaff} className="space-y-4 rounded-2xl border border-gray-200 p-5">
+          <form onSubmit={addStaff} className="space-y-4 rounded-2xl border border-gray-200 bg-white p-5">
             <p className="text-[11px] font-bold uppercase tracking-wide text-gray-600">Add a person</p>
             <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Full name" className={field} />
             <select value={role} onChange={(e) => setRole(e.target.value as StaffRole)} className={field}>
@@ -243,7 +243,7 @@ export default function StaffSecurityPage() {
             <p className="text-[11px] text-gray-600">Once staff exist, the POS asks who is working. Add yourself as Owner so you can sign in to the POS with your PIN too.</p>
           </form>
 
-          <div className="rounded-2xl border border-gray-200 p-5">
+          <div className="rounded-2xl border border-gray-200 bg-white p-5">
             <p className="text-[11px] font-bold uppercase tracking-wide text-gray-600">Team ({all.length})</p>
             {all.length === 0 ? (
               <p className="mt-4 text-sm text-gray-600">No staff yet. Until you add someone, the POS works without a PIN.</p>
@@ -310,7 +310,7 @@ export default function StaffSecurityPage() {
       {tab === 'audit' && <AuditLogTable initialStaff={activityFor} />}
 
       {tab === 'permissions' && (
-        <div className="space-y-4 rounded-2xl border border-gray-200 p-5">
+        <div className="space-y-4 rounded-2xl border border-gray-200 bg-white p-5">
           <div>
             <h2 className="text-base font-bold">Roles &amp; Permissions</h2>
             <p className="text-xs text-gray-600">Tap a cell to allow or stop that action for a role. Owner rights and the owner-only actions can&apos;t be changed. Defaults match what each role can do today.</p>

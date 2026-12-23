@@ -105,7 +105,7 @@ export function SiteFooter({ cta = true }: { cta?: boolean }) {
     <footer className="nx-dark relative mt-8 overflow-hidden">
       <div className="mx-auto max-w-[1280px] px-5 pt-20 lg:px-10">
         {/* call to action */}
-        {cta && <div className="nx-blue-bg nx-gridbg-dark relative -mb-2 flex flex-col items-start justify-between gap-8 rounded-[24px] border-[1.5px] border-white/80 p-8 shadow-[8px_8px_0_#FFB81C] md:flex-row md:items-center md:p-12">
+        {cta && <div className="nx-blue-bg nx-gridbg-dark relative -mb-2 flex flex-col items-start justify-between gap-8 rounded-[24px] border-[1.5px] border-white/80 p-8 shadow-[0_8px_0_#FFB81C] md:flex-row md:items-center md:p-12">
           <div>
             <p className="font-head text-[clamp(30px,4vw,52px)] font-extrabold leading-[1] tracking-[-0.04em]">Your first bill is <span className="text-nx-gold">seven days free</span>.</p>
             <p className="mt-3 max-w-[520px] text-[16px] text-white/80">No card. No installation. Sign in with Google and load your menu from a photo.</p>

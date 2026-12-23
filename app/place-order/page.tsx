@@ -31,6 +31,7 @@ import { roleCan } from '@/lib/staffPermissions';
 import { StaffPINModal } from '@/components/theft/StaffPINModal';
 import { auth } from '@/lib/firebase';
 import Link from 'next/link';
+import { tossToOrder } from '@/components/layout/Depth';
 import { Toast } from '@/components/ui/Toast';
 
 export default function PlaceOrderPage() {
@@ -96,8 +97,9 @@ export default function PlaceOrderPage() {
     return { ok: false, error: data.error || 'Could not unlock. Try again.' };
   };
   // Adds an item, or says why it cannot be added (unavailable, out of stock).
-  const tryAdd = (item: MenuItem, variant: 'full' | 'half', label: string, okText: string) => {
+  const tryAdd = (item: MenuItem, variant: 'full' | 'half', label: string, okText: string, from?: Element | null) => {
     const why = addToCart(item, variant, label);
+    if (!why) tossToOrder(from ?? null, item.name);
     showToast(why ?? okText);
   };
   // The reason an item cannot be sold right now, counting what is already on this bill.
@@ -249,10 +251,10 @@ export default function PlaceOrderPage() {
   };
 
   return (
-    <div className="w-full flex flex-col lg:flex-row gap-4 bg-white font-sans pb-16 lg:pb-0">
+    <div className="w-full flex flex-col lg:flex-row gap-5 font-sans pb-16 lg:pb-0">
       
       {/* LEFT: Menu Grid & Free Flow Category Filter Bar */}
-      <div className="flex-1 flex flex-col min-w-0 bg-white space-y-3.5 pr-1">
+      <div className="flex-1 flex flex-col min-w-0 space-y-5">
         
         {/* HEADER & FILTER CARD */}
         <div className="bg-white border border-gray-200 rounded-2xl p-4 space-y-3.5 shadow-xs shrink-0">
@@ -260,8 +262,7 @@ export default function PlaceOrderPage() {
           {/* Row 1: Title & Search bar */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h1 className="text-xl font-bold text-nx-ink tracking-tight leading-snug">Place Order (POS)</h1>
-              <p className="text-xs text-gray-500">Select menu items to build bill</p>
+              <h1 className="text-xl font-bold text-nx-ink tracking-tight leading-snug">Place order</h1>
             </div>
 
             <form onSubmit={submitScan} className="relative w-full sm:w-56">
@@ -328,7 +329,7 @@ export default function PlaceOrderPage() {
                 <button
                   type="button"
                   onClick={() => scrollCategories(-220)}
-                  className="p-1.5 rounded-full border border-gray-200 bg-white text-gray-600 hover:bg-gray-100 transition-colors shrink-0 shadow-2xs hidden sm:flex cursor-pointer"
+                  className="p-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:bg-gray-100 transition-colors shrink-0 shadow-2xs hidden sm:flex cursor-pointer"
                   title="Scroll Left"
                 >
                   <ChevronLeft className="w-4 h-4" />
@@ -390,7 +391,7 @@ export default function PlaceOrderPage() {
                 <button
                   type="button"
                   onClick={() => scrollCategories(220)}
-                  className="p-1.5 rounded-full border border-gray-200 bg-white text-gray-600 hover:bg-gray-100 transition-colors shrink-0 shadow-2xs hidden sm:flex cursor-pointer"
+                  className="p-1.5 rounded-lg border border-gray-200 bg-white text-gray-600 hover:bg-gray-100 transition-colors shrink-0 shadow-2xs hidden sm:flex cursor-pointer"
                   title="Scroll Right"
                 >
                   <ChevronRight className="w-4 h-4" />
@@ -422,15 +423,16 @@ export default function PlaceOrderPage() {
             </Link>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5 pb-6 overflow-y-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-4 gap-y-5 px-1 pt-1 pb-8">
             {filteredItems.map((item) => (
               <div
                 key={item.id}
-                className="bg-white border border-gray-200 rounded-xl p-3.5 flex flex-col justify-between hover:border-indigo-300 transition-all shadow-xs group min-w-0 overflow-hidden"
+                data-tilt
+                className="bg-white border border-gray-200 rounded-xl p-4 flex flex-col justify-between group min-w-0"
               >
                 <div className="space-y-1">
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="font-bold text-xs sm:text-sm text-nx-ink line-clamp-2 min-w-0">{item.name}</h3>
+                    <h3 className="font-bold text-sm sm:text-[15px] leading-snug text-nx-ink line-clamp-2 min-w-0">{item.name}</h3>
                     {blockedFor(item) ? (
                       <span className="text-[10px] sm:text-xs px-2 py-0.5 rounded-full font-semibold bg-red-50 text-red-700 border border-red-200 shrink-0">
                         {item.is_available === false ? 'Unavailable' : 'Out of stock'}
@@ -443,23 +445,23 @@ export default function PlaceOrderPage() {
                   </div>
                 </div>
 
-                <div className="mt-3 pt-2.5 border-t border-gray-200 space-y-2.5">
+                <div className="mt-3 space-y-3">
                   {item.half_price ? (
                     <>
                       <div className="flex items-center justify-between text-xs font-bold text-nx-ink">
-                        <span className="text-nx-blue">Half: ₹{item.half_price}</span>
-                        <span className="text-gray-900">Full: ₹{item.price}</span>
+                        <span className="font-head text-lg text-nx-ink">₹{item.price}</span>
+                        <span className="text-gray-600">Half ₹{item.half_price}</span>
                       </div>
 
                       <div className="grid grid-cols-2 gap-1.5">
                         <button
                           type="button"
                           disabled={!!blockedFor(item)}
-                          onClick={() => tryAdd(item, 'half', '1 Person', `Added ${item.name} (1 Person)`)}
-                          className="py-1.5 px-2 bg-blue-50 border border-blue-200 hover:bg-blue-100 text-nx-blue rounded-lg text-[11px] font-bold transition-colors cursor-pointer text-center truncate disabled:opacity-40 disabled:cursor-not-allowed"
+                          onClick={(e) => tryAdd(item, 'half', '1 Person', `Added ${item.name} (1 Person)`, e.currentTarget)}
+                          className="py-1.5 px-2 bg-blue-50 border border-blue-200 hover:bg-blue-100 text-nx-blue rounded-lg text-[13px] font-bold transition-colors cursor-pointer text-center truncate disabled:opacity-40 disabled:cursor-not-allowed"
                           title={`Add 1 Person (Half) - ₹${item.half_price}`}
                         >
-                          + Half (₹{item.half_price})
+                          Half
                         </button>
 
                         <button
@@ -469,24 +471,23 @@ export default function PlaceOrderPage() {
                             setPortionItem(item);
                             setPortionModalOpen(true);
                           }}
-                          className="py-1.5 px-2 disabled:opacity-40 disabled:cursor-not-allowed bg-nx-blue text-white rounded-lg text-[11px] font-bold hover:bg-blue-700 transition-colors flex items-center justify-center space-x-1 cursor-pointer truncate shadow-2xs"
+                          className="py-1.5 px-2 disabled:opacity-40 disabled:cursor-not-allowed bg-nx-blue text-white rounded-lg text-[13px] font-bold hover:bg-blue-700 transition-colors flex items-center justify-center space-x-1 cursor-pointer truncate shadow-2xs"
                         >
                           <Plus className="w-3 h-3 shrink-0" />
-                          <span>+ Add</span>
+                          <span>Add</span>
                         </button>
                       </div>
                     </>
                   ) : (
                     <div className="flex items-center justify-between">
                       <div>
-                        <div className="text-sm sm:text-base font-extrabold text-nx-ink">₹{item.price}</div>
-                        <div className="text-[10px] text-gray-400 font-medium">Standard Portion</div>
+                        <div className="font-head text-lg font-bold text-nx-ink">₹{item.price}</div>
                       </div>
 
                       <button
                         type="button"
                         disabled={!!blockedFor(item)}
-                        onClick={() => tryAdd(item, 'full', '1 Person', `Added ${item.name}`)}
+                        onClick={(e) => tryAdd(item, 'full', '1 Person', `Added ${item.name}`, e.currentTarget)}
                         className="px-3.5 py-1.5 disabled:opacity-40 disabled:cursor-not-allowed bg-nx-blue text-white rounded-lg text-xs font-bold hover:bg-blue-700 transition-colors flex items-center space-x-1 cursor-pointer shrink-0 shadow-2xs"
                       >
                         <Plus className="w-3.5 h-3.5" />
@@ -508,7 +509,7 @@ export default function PlaceOrderPage() {
       </div>
 
       {/* RIGHT: Active Cart & Billing Panel (FIXED LAYOUT - Non-Scrolling Header/Footer, Internal Items Scroll) */}
-      <div className="w-full lg:w-[380px] xl:w-[400px] bg-white border border-gray-200 rounded-2xl flex flex-col justify-between overflow-hidden shadow-xs shrink-0 lg:sticky lg:top-16 lg:h-[calc(100vh-5.5rem)]">
+      <div data-order className="w-full lg:w-[380px] xl:w-[400px] bg-white border border-gray-200 rounded-2xl flex flex-col justify-between overflow-hidden shadow-xs shrink-0 lg:sticky lg:top-20 lg:h-[calc(100vh-9rem)]">
         
         {/* Cart Header (Fixed Top) */}
         <div className="p-3.5 sm:p-4 border-b border-gray-200 bg-white space-y-2.5 shrink-0">
@@ -716,7 +717,7 @@ export default function PlaceOrderPage() {
         item={portionItem}
         isOpen={portionModalOpen}
         onClose={() => setPortionModalOpen(false)}
-        onConfirm={(item, variant, label) => tryAdd(item, variant, label, `Added ${item.name} (${label})`)}
+        onConfirm={(item, variant, label) => tryAdd(item, variant, label, `Added ${item.name} (${label})`, document.activeElement)}
       />
 
       {/* KOT Kitchen Order Ticket Modal */}
