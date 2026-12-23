@@ -155,10 +155,10 @@ export default function HomePage() {
           <div className="nx-rise relative min-w-0 pb-12 pt-4" style={{ animationDelay: '160ms' }}>
             <div className="nx-stage relative" data-tilt>
             <div className="absolute inset-x-6 bottom-6 top-8 -rotate-2 rounded-[22px] bg-nx-blue" aria-hidden="true" />
-            <div className="relative [transform:translateZ(30px)]">
+            <div className="relative">
               <Shot name="pos" preload sizes="(min-width: 1024px) 56vw, 100vw" />
             </div>
-            <div className="absolute -bottom-2 -right-2 hidden w-[28%] max-w-[190px] [transform:translateZ(90px)] sm:block lg:-right-6">
+            <div className="absolute -bottom-2 -right-2 hidden w-[28%] max-w-[190px] sm:block lg:-right-6">
               <Shot name="receipt" sizes="190px" />
             </div>
             </div>

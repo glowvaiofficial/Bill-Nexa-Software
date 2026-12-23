@@ -597,9 +597,10 @@ p, .body-text {
 /* things you can pick up lean toward the pointer (see Depth.tsx) */
 .nx-tilt { transform: perspective(700px) rotateX(calc(var(--ty, 0) * -7deg)) rotateY(calc(var(--tx, 0) * 7deg)) translateY(-3px); transition: transform .08s linear !important; }
 
-/* the landing hero: the POS and its receipt at two depths, turned a little, facing you when you point at them */
+/* the landing hero: turned a little, facing you when you point at it. One flat plane: stacking the
+   pictures at separate depths dropped this page to 2 frames a second on Intel graphics. */
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .nx-stage { transform-style: preserve-3d; transform: perspective(1500px) rotateY(-11deg) rotateX(5deg); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .nx-stage { transform: perspective(1500px) rotateY(-11deg) rotateX(5deg); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
   .nx-stage.nx-tilt { transform: perspective(1500px) rotateX(calc(var(--ty, 0) * -5deg)) rotateY(calc(var(--tx, 0) * 7deg)); transition: transform .25s ease-out !important; }
 }
 

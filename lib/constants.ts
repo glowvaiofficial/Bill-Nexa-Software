@@ -8,7 +8,9 @@ const rawSiteUrl =
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : '') ||
   (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : '');
-export const SITE_URL = (rawSiteUrl || 'https://bill-nexa-software.vercel.app').replace(/\/+$/, '');
+// In the browser only NEXT_PUBLIC_SITE_URL exists, so this fallback is what QR codes and bill links use until it is set.
+// It must be the address that really serves the app.
+export const SITE_URL = (rawSiteUrl || 'https://bill-nexa-software-five.vercel.app').replace(/\/+$/, '');
 
 export const RESTAURANT = {
   name: 'My Restaurant',
